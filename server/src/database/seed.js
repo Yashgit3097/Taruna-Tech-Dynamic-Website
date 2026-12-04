@@ -36,12 +36,12 @@ export async function seedDatabase() {
       brandTagline: 'INSPIRING THE INTELLIGENCE',
       logoUrl: '',
       navLinks: [
-        { label: 'Home', href: '#home' },
-        { label: 'About', href: '#about' },
-        { label: 'Services', href: '#services' },
-        { label: 'Products', href: '#why-choose' },
-        { label: 'Education', href: '#analytics' },
-        { label: 'Global Reach', href: '#global-reach' },
+        { label: 'Home', href: '/' },
+        { label: 'About', href: '/about' },
+        { label: 'Services', href: '/services' },
+        { label: 'Products', href: '/#why-choose' },
+        { label: 'Education', href: '/#analytics' },
+        { label: 'Global Reach', href: '/#global-reach' },
       ],
       navCtaLabel: 'Contact Us',
       navCtaHref: '#consultation',
@@ -96,6 +96,157 @@ export async function seedDatabase() {
       ],
       aboutCardFooterTitle: 'Serving the World, One Digital Solution at a Time',
       aboutCardFooterSubtitle: 'Taruna Technology working with worldwide to deliver excellence',
+
+      aboutHeroBgVideoUrl:
+        'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-monitor-close-up-1728-large.mp4',
+      aboutHeroEyebrow: 'ABOUT TARUNA TECHNOLOGY',
+      aboutHeroTitleLine1: 'Innovating the Future',
+      aboutHeroTitleGradient: 'with Cutting-Edge',
+      aboutHeroTitleLine2: 'Technology.',
+      aboutHeroDescription:
+        'At Taruna Technology, we specialize in developing advanced solutions that transform industries. Our expertise spans custom software, UX/UI design, and scalable cloud solutions.',
+      aboutHeroPills: [
+        { icon: 'Award', label: 'Digital Transformation & Custom Software Solutions' },
+        { icon: 'Globe', label: '6+ Countries Served' },
+        { icon: 'Zap', label: 'Decades of Expertise' },
+      ],
+      aboutHeroCtaLabel: 'CONTACT US',
+      aboutTransformEyebrow: 'DIGITAL TRANSFORMATION & CUSTOM SOFTWARE SOLUTIONS',
+      aboutTransformTitle: 'Innovating the Future with',
+      aboutTransformTitleHighlight: 'Cutting-Edge Technology Solutions.',
+      aboutTransformPara1:
+        'At Taruna Technology, we specialize in delivering custom software development, intuitive UX/UI design, and scalable cloud solutions that drive digital transformation.',
+      aboutTransformPara2:
+        'Our dedicated team of professionals is committed to delivering innovative and reliable technology services tailored to meet your unique needs, positioning your business for long-term success.',
+      aboutTransformPills: [
+        { icon: 'Award', label: 'Digital Transformation & Software Solutions' },
+        { icon: 'TrendingUp', label: '1250+ Clients' },
+        { icon: 'Globe', label: '6+ Countries' },
+        { icon: 'Zap', label: 'Decades of Expertise' },
+      ],
+      aboutCtaTitle: 'Ready to Build Something Better',
+      aboutCtaSubtitle:
+        "Get in touch with our team and let's discuss how we can help your business grow.",
+      aboutCtaButtonLabel: 'CONTACT US',
+
+      servicesHeroBadge: 'TARUNATECH SERVICES',
+      servicesHeroTitle: 'Comprehensive IT Solutions',
+      servicesHeroTitleHighlight: 'Built for Your Business',
+      servicesHeroDescription:
+        'From custom software development to AI solutions, we deliver end-to-end technology services that transform businesses and drive measurable results.',
+      servicesHeroSubnote: 'Enterprise-grade. Scalable. Delivered on time.',
+      servicesPerfStat1Value: '500+',
+      servicesPerfStat1Label: 'Projects Delivered',
+      servicesPerfStat1Sub: '+12% this year',
+      servicesPerfStat2Value: '98%',
+      servicesPerfStat2Label: 'Client Satisfaction',
+      servicesPerfStat2Sub: 'Industry avg 81%',
+      servicesPerfRoi: '3.2x ROI avg',
+      servicesProcessBadge: 'HOW WE WORK',
+      servicesProcessTitle: 'From Idea to Impact,',
+      servicesProcessTitleHighlight: 'We Build With You',
+      servicesProcessSubtitle:
+        'Our proven process combines business understanding, design, technology and continuous support to create solutions that grow with your business.',
+      servicesProcessSteps: [
+        {
+          step: '01',
+          tabLabel: 'Discover',
+          phaseLabel: 'PHASE 01: INCEPTION & DISCOVERY',
+          tags: 'Requirements • Workflow • Goals',
+          title: 'Understand Your Business',
+          description:
+            'We dive deep into your operational processes, pain points, and commercial objectives to blueprint the optimal technology foundation.',
+          pillars: [
+            { title: 'Requirements Audit', desc: 'Comprehensive study of business logic, stakeholder needs, and operational bottlenecks.' },
+            { title: 'Workflow Mapping', desc: 'Diagramming user journeys, role permissions, approval flows, and data handoffs.' },
+            { title: 'Goal & KPI Alignment', desc: 'Defining crystal-clear performance benchmarks, milestone dates, and ROI metrics.' },
+          ],
+          deliverables: [
+            'Scope of Work & Requirements Document',
+            'Technical Feasibility Assessment',
+            'Strategic Project Roadmap',
+          ],
+        },
+        {
+          step: '02',
+          tabLabel: 'Plan',
+          phaseLabel: 'PHASE 02: ARCHITECTURE & PLANNING',
+          tags: 'Stack • Database • Milestones',
+          title: 'Architect for Scale',
+          description:
+            'Our engineers design a resilient system architecture, database schema, and sprint plan tailored for long-term growth.',
+          pillars: [
+            { title: 'System Architecture', desc: 'Selecting cloud-native services, APIs, and security layers built for high availability.' },
+            { title: 'Data Modeling', desc: 'Structuring normalized PostgreSQL schemas and fast indexing strategies.' },
+            { title: 'Sprint Blueprint', desc: 'Breaking delivery into transparent weekly milestones with clear acceptance criteria.' },
+          ],
+          deliverables: ['System Architecture Blueprint', 'Database Schema Design', 'Sprint Delivery Schedule'],
+        },
+        {
+          step: '03',
+          tabLabel: 'Design',
+          phaseLabel: 'PHASE 03: UI/UX & PROTOTYPING',
+          tags: 'Wireframes • Design System • UX',
+          title: 'Craft Intuitive Experiences',
+          description:
+            'We transform complex business workflows into clean, modern, and accessible interfaces that users love.',
+          pillars: [
+            { title: 'Interactive Wireframes', desc: 'Rapid clickable prototypes to validate navigation and user flows early.' },
+            { title: 'Visual Design System', desc: 'Consistent typography, dark/light themes, and reusable component libraries.' },
+            { title: 'Usability Testing', desc: 'Refining interactions for desktop, tablet, and mobile responsiveness.' },
+          ],
+          deliverables: ['Interactive Figma Prototype', 'UI Component Library', 'Responsive Design Specs'],
+        },
+        {
+          step: '04',
+          tabLabel: 'Develop',
+          phaseLabel: 'PHASE 04: AGILE ENGINEERING',
+          tags: 'Frontend • Backend • Integrations',
+          title: 'Build With Precision',
+          description:
+            'Full-stack implementation using modern frameworks, clean modular code, automated tests, and continuous integration.',
+          pillars: [
+            { title: 'Modular Engineering', desc: 'Clean separation of APIs, business services, and reusable UI features.' },
+            { title: 'API & AI Integration', desc: 'Seamless connection with ERPs, payment gateways, and intelligent automation.' },
+            { title: 'Weekly Demos', desc: 'Live staging builds every sprint so you see real progress continuously.' },
+          ],
+          deliverables: ['Production-Ready Codebase', 'REST/GraphQL API Suite', 'Staging Environment Access'],
+        },
+        {
+          step: '05',
+          tabLabel: 'Test & Launch',
+          phaseLabel: 'PHASE 05: QA & DEPLOYMENT',
+          tags: 'Security • Performance • Go-Live',
+          title: 'Verify & Launch Seamlessly',
+          description:
+            'Rigorous automated and manual testing ensures zero-downtime deployment, rock-solid security, and peak speed.',
+          pillars: [
+            { title: 'End-to-End QA', desc: 'Functional, cross-browser, and load testing under real-world traffic.' },
+            { title: 'Security Hardening', desc: 'Auth audits, encrypted transport, and role-based access verification.' },
+            { title: 'Zero-Downtime Rollout', desc: 'Managed cloud deployment, DNS cutover, and live monitoring setup.' },
+          ],
+          deliverables: ['QA & Security Sign-Off', 'Cloud Production Deployment', 'Admin Training & Docs'],
+        },
+        {
+          step: '06',
+          tabLabel: 'Support',
+          phaseLabel: 'PHASE 06: CONTINUOUS GROWTH',
+          tags: 'Monitoring • SLA • Enhancements',
+          title: 'Scale With Confidence',
+          description:
+            'Post-launch monitoring, proactive optimization, and dedicated engineering support as your business evolves.',
+          pillars: [
+            { title: '24/7 Monitoring', desc: 'Real-time uptime alerts, log analytics, and automated backups.' },
+            { title: 'Same-Day Resolution', desc: 'Fast SLA-backed issue resolution and dedicated account support.' },
+            { title: 'Iterative Upgrades', desc: 'Rolling out new features and AI capabilities as your needs grow.' },
+          ],
+          deliverables: ['Dedicated SLA Support', 'Monthly Performance Reports', 'Continuous Feature Roadmap'],
+        },
+      ],
+      servicesCtaTitle: 'Not Sure Which Service You Need?',
+      servicesCtaSubtitle:
+        'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.',
+      servicesCtaButtonLabel: 'Get Your Consultation',
 
       whyEyebrow: 'WHY CHOOSE TARUNA TECHNOLOGY',
       whyTitle: 'Empowering Your Vision',
@@ -159,6 +310,111 @@ export async function seedDatabase() {
         { platform: 'facebook', url: 'https://facebook.com' },
       ],
     });
+  } else {
+    // Backfill newly added Services process steps if empty on existing row
+    const [existing] = await db.select().from(siteSettings);
+    if (existing && (!existing.servicesProcessSteps || existing.servicesProcessSteps.length === 0)) {
+      await db
+        .update(siteSettings)
+        .set({
+          servicesProcessSteps: [
+            {
+              step: '01',
+              tabLabel: 'Discover',
+              phaseLabel: 'PHASE 01: INCEPTION & DISCOVERY',
+              tags: 'Requirements • Workflow • Goals',
+              title: 'Understand Your Business',
+              description:
+                'We dive deep into your operational processes, pain points, and commercial objectives to blueprint the optimal technology foundation.',
+              pillars: [
+                { title: 'Requirements Audit', desc: 'Comprehensive study of business logic, stakeholder needs, and operational bottlenecks.' },
+                { title: 'Workflow Mapping', desc: 'Diagramming user journeys, role permissions, approval flows, and data handoffs.' },
+                { title: 'Goal & KPI Alignment', desc: 'Defining crystal-clear performance benchmarks, milestone dates, and ROI metrics.' },
+              ],
+              deliverables: [
+                'Scope of Work & Requirements Document',
+                'Technical Feasibility Assessment',
+                'Strategic Project Roadmap',
+              ],
+            },
+            {
+              step: '02',
+              tabLabel: 'Plan',
+              phaseLabel: 'PHASE 02: ARCHITECTURE & PLANNING',
+              tags: 'Stack • Database • Milestones',
+              title: 'Architect for Scale',
+              description:
+                'Our engineers design a resilient system architecture, database schema, and sprint plan tailored for long-term growth.',
+              pillars: [
+                { title: 'System Architecture', desc: 'Selecting cloud-native services, APIs, and security layers built for high availability.' },
+                { title: 'Data Modeling', desc: 'Structuring normalized PostgreSQL schemas and fast indexing strategies.' },
+                { title: 'Sprint Blueprint', desc: 'Breaking delivery into transparent weekly milestones with clear acceptance criteria.' },
+              ],
+              deliverables: ['System Architecture Blueprint', 'Database Schema Design', 'Sprint Delivery Schedule'],
+            },
+            {
+              step: '03',
+              tabLabel: 'Design',
+              phaseLabel: 'PHASE 03: UI/UX & PROTOTYPING',
+              tags: 'Wireframes • Design System • UX',
+              title: 'Craft Intuitive Experiences',
+              description:
+                'We transform complex business workflows into clean, modern, and accessible interfaces that users love.',
+              pillars: [
+                { title: 'Interactive Wireframes', desc: 'Rapid clickable prototypes to validate navigation and user flows early.' },
+                { title: 'Visual Design System', desc: 'Consistent typography, dark/light themes, and reusable component libraries.' },
+                { title: 'Usability Testing', desc: 'Refining interactions for desktop, tablet, and mobile responsiveness.' },
+              ],
+              deliverables: ['Interactive Figma Prototype', 'UI Component Library', 'Responsive Design Specs'],
+            },
+            {
+              step: '04',
+              tabLabel: 'Develop',
+              phaseLabel: 'PHASE 04: AGILE ENGINEERING',
+              tags: 'Frontend • Backend • Integrations',
+              title: 'Build With Precision',
+              description:
+                'Full-stack implementation using modern frameworks, clean modular code, automated tests, and continuous integration.',
+              pillars: [
+                { title: 'Modular Engineering', desc: 'Clean separation of APIs, business services, and reusable UI features.' },
+                { title: 'API & AI Integration', desc: 'Seamless connection with ERPs, payment gateways, and intelligent automation.' },
+                { title: 'Weekly Demos', desc: 'Live staging builds every sprint so you see real progress continuously.' },
+              ],
+              deliverables: ['Production-Ready Codebase', 'REST/GraphQL API Suite', 'Staging Environment Access'],
+            },
+            {
+              step: '05',
+              tabLabel: 'Test & Launch',
+              phaseLabel: 'PHASE 05: QA & DEPLOYMENT',
+              tags: 'Security • Performance • Go-Live',
+              title: 'Verify & Launch Seamlessly',
+              description:
+                'Rigorous automated and manual testing ensures zero-downtime deployment, rock-solid security, and peak speed.',
+              pillars: [
+                { title: 'End-to-End QA', desc: 'Functional, cross-browser, and load testing under real-world traffic.' },
+                { title: 'Security Hardening', desc: 'Auth audits, encrypted transport, and role-based access verification.' },
+                { title: 'Zero-Downtime Rollout', desc: 'Managed cloud deployment, DNS cutover, and live monitoring setup.' },
+              ],
+              deliverables: ['QA & Security Sign-Off', 'Cloud Production Deployment', 'Admin Training & Docs'],
+            },
+            {
+              step: '06',
+              tabLabel: 'Support',
+              phaseLabel: 'PHASE 06: CONTINUOUS GROWTH',
+              tags: 'Monitoring • SLA • Enhancements',
+              title: 'Scale With Confidence',
+              description:
+                'Post-launch monitoring, proactive optimization, and dedicated engineering support as your business evolves.',
+              pillars: [
+                { title: '24/7 Monitoring', desc: 'Real-time uptime alerts, log analytics, and automated backups.' },
+                { title: 'Same-Day Resolution', desc: 'Fast SLA-backed issue resolution and dedicated account support.' },
+                { title: 'Iterative Upgrades', desc: 'Rolling out new features and AI capabilities as your needs grow.' },
+              ],
+              deliverables: ['Dedicated SLA Support', 'Monthly Performance Reports', 'Continuous Feature Roadmap'],
+            },
+          ],
+        });
+    }
   }
 
   // 3. Why Choose Items

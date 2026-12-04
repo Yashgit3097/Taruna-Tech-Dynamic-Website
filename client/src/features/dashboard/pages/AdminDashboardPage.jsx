@@ -390,47 +390,163 @@ export default function AdminDashboard() {
           )}
 
           {tab === 'about' && (
-            <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+            <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold text-white">About & Support Hexagons</h2>
+                <h2 className="font-display text-xl font-bold text-white">About Section, About Page & Support</h2>
                 <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
                   <Save className="w-4 h-4" /> Save Changes
                 </button>
               </div>
-              <div className="grid sm:grid-cols-3 gap-4">
-                <Field label="About Eyebrow" value={settings.aboutEyebrow} onChange={(v) => setSettings({ ...settings, aboutEyebrow: v })} />
-                <Field label="About Title" value={settings.aboutTitle} onChange={(v) => setSettings({ ...settings, aboutTitle: v })} />
-                <Field label="About Highlight" value={settings.aboutTitleHighlight} onChange={(v) => setSettings({ ...settings, aboutTitleHighlight: v })} />
+
+              <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-white">About Page Hero Background Video</p>
+                    <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /about hero background</p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" /> Upload Video
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleFileUpload(e.target.files?.[0], (url) =>
+                          setSettings((s) => ({ ...s, aboutHeroBgVideoUrl: url }))
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+                <Field
+                  label="About Hero Video URL"
+                  value={settings.aboutHeroBgVideoUrl}
+                  onChange={(v) => setSettings({ ...settings, aboutHeroBgVideoUrl: v })}
+                />
+                {settings.aboutHeroBgVideoUrl && (
+                  <video
+                    key={settings.aboutHeroBgVideoUrl}
+                    src={settings.aboutHeroBgVideoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-36 object-cover rounded-xl border border-white/10"
+                  />
+                )}
               </div>
-              <TextArea label="Paragraph 1" value={settings.aboutPara1} onChange={(v) => setSettings({ ...settings, aboutPara1: v })} />
-              <TextArea label="Paragraph 2" value={settings.aboutPara2} onChange={(v) => setSettings({ ...settings, aboutPara2: v })} />
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Support Eyebrow" value={settings.supportEyebrow} onChange={(v) => setSettings({ ...settings, supportEyebrow: v })} />
-                <Field label="Support Title" value={settings.supportTitle} onChange={(v) => setSettings({ ...settings, supportTitle: v })} />
+
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Field label="About Hero Eyebrow" value={settings.aboutHeroEyebrow} onChange={(v) => setSettings({ ...settings, aboutHeroEyebrow: v })} />
+                <Field label="About Hero Title 1" value={settings.aboutHeroTitleLine1} onChange={(v) => setSettings({ ...settings, aboutHeroTitleLine1: v })} />
+                <Field label="About Hero Gradient" value={settings.aboutHeroTitleGradient} onChange={(v) => setSettings({ ...settings, aboutHeroTitleGradient: v })} />
+                <Field label="About Hero Title 2" value={settings.aboutHeroTitleLine2} onChange={(v) => setSettings({ ...settings, aboutHeroTitleLine2: v })} />
+                <Field label="About Hero CTA" value={settings.aboutHeroCtaLabel} onChange={(v) => setSettings({ ...settings, aboutHeroCtaLabel: v })} />
+              </div>
+              <TextArea label="About Hero Description" value={settings.aboutHeroDescription} onChange={(v) => setSettings({ ...settings, aboutHeroDescription: v })} />
+
+              <div className="pt-4 border-t border-white/10 space-y-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-purple-300">Digital Transformation Section (/about)</p>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Transform Eyebrow" value={settings.aboutTransformEyebrow} onChange={(v) => setSettings({ ...settings, aboutTransformEyebrow: v })} />
+                  <Field label="Transform Title" value={settings.aboutTransformTitle} onChange={(v) => setSettings({ ...settings, aboutTransformTitle: v })} />
+                  <Field label="Transform Highlight" value={settings.aboutTransformTitleHighlight} onChange={(v) => setSettings({ ...settings, aboutTransformTitleHighlight: v })} />
+                </div>
+                <TextArea label="Transform Paragraph 1" value={settings.aboutTransformPara1} onChange={(v) => setSettings({ ...settings, aboutTransformPara1: v })} />
+                <TextArea label="Transform Paragraph 2" value={settings.aboutTransformPara2} onChange={(v) => setSettings({ ...settings, aboutTransformPara2: v })} />
+              </div>
+
+              <div className="pt-4 border-t border-white/10 space-y-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-purple-300">About Bottom CTA Card (/about)</p>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="CTA Title" value={settings.aboutCtaTitle} onChange={(v) => setSettings({ ...settings, aboutCtaTitle: v })} />
+                  <Field label="CTA Subtitle" value={settings.aboutCtaSubtitle} onChange={(v) => setSettings({ ...settings, aboutCtaSubtitle: v })} />
+                  <Field label="CTA Button Label" value={settings.aboutCtaButtonLabel} onChange={(v) => setSettings({ ...settings, aboutCtaButtonLabel: v })} />
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 space-y-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-purple-300">Home About & Support Hexagons</p>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Home About Eyebrow" value={settings.aboutEyebrow} onChange={(v) => setSettings({ ...settings, aboutEyebrow: v })} />
+                  <Field label="Home About Title" value={settings.aboutTitle} onChange={(v) => setSettings({ ...settings, aboutTitle: v })} />
+                  <Field label="Home About Highlight" value={settings.aboutTitleHighlight} onChange={(v) => setSettings({ ...settings, aboutTitleHighlight: v })} />
+                </div>
+                <TextArea label="Home About Paragraph 1" value={settings.aboutPara1} onChange={(v) => setSettings({ ...settings, aboutPara1: v })} />
+                <TextArea label="Home About Paragraph 2" value={settings.aboutPara2} onChange={(v) => setSettings({ ...settings, aboutPara2: v })} />
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Field label="Support Eyebrow" value={settings.supportEyebrow} onChange={(v) => setSettings({ ...settings, supportEyebrow: v })} />
+                  <Field label="Support Title" value={settings.supportTitle} onChange={(v) => setSettings({ ...settings, supportTitle: v })} />
+                </div>
               </div>
             </form>
           )}
 
           {tab === 'services' && (
-            <CollectionPanel
-              title="IT Services & Solutions"
-              items={content.services}
-              fields={[
-                { key: 'title', label: 'Title' },
-                { key: 'description', label: 'Description' },
-                { key: 'icon', label: 'Icon (Code2, Smartphone, LayoutGrid, Users, TrendingUp, Server, Globe, Layout)' },
-                { key: 'color', label: 'Color (purple, blue, pink, emerald, amber, cyan, violet, sky)' },
-                { key: 'sortOrder', label: 'Order', type: 'number' },
-              ]}
-              defaultNew={{ title: 'New Service', description: 'Service description', icon: 'Code2', color: 'purple', link: '#consultation', sortOrder: 9 }}
-              onCreate={(p) => handleCreate('services', p)}
-              onUpdate={(id, p) => handleUpdate('services', id, p)}
-              onDelete={(id) => handleDelete('services', id)}
-            />
+            <div className="space-y-6">
+              <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-xl font-bold text-white">Services Page Hero &amp; Process Settings</h2>
+                  <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                    <Save className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Hero Badge" value={settings.servicesHeroBadge} onChange={(v) => setSettings({ ...settings, servicesHeroBadge: v })} />
+                  <Field label="Hero Title" value={settings.servicesHeroTitle} onChange={(v) => setSettings({ ...settings, servicesHeroTitle: v })} />
+                  <Field label="Hero Highlight" value={settings.servicesHeroTitleHighlight} onChange={(v) => setSettings({ ...settings, servicesHeroTitleHighlight: v })} />
+                </div>
+                <TextArea label="Hero Description" value={settings.servicesHeroDescription} onChange={(v) => setSettings({ ...settings, servicesHeroDescription: v })} />
+                <div className="grid sm:grid-cols-4 gap-4">
+                  <Field label="Perf Stat 1 Value" value={settings.servicesPerfStat1Value} onChange={(v) => setSettings({ ...settings, servicesPerfStat1Value: v })} />
+                  <Field label="Perf Stat 1 Label" value={settings.servicesPerfStat1Label} onChange={(v) => setSettings({ ...settings, servicesPerfStat1Label: v })} />
+                  <Field label="Perf Stat 2 Value" value={settings.servicesPerfStat2Value} onChange={(v) => setSettings({ ...settings, servicesPerfStat2Value: v })} />
+                  <Field label="Perf Stat 2 Label" value={settings.servicesPerfStat2Label} onChange={(v) => setSettings({ ...settings, servicesPerfStat2Label: v })} />
+                </div>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Process Badge" value={settings.servicesProcessBadge} onChange={(v) => setSettings({ ...settings, servicesProcessBadge: v })} />
+                  <Field label="Process Title" value={settings.servicesProcessTitle} onChange={(v) => setSettings({ ...settings, servicesProcessTitle: v })} />
+                  <Field label="Process Highlight" value={settings.servicesProcessTitleHighlight} onChange={(v) => setSettings({ ...settings, servicesProcessTitleHighlight: v })} />
+                  <Field label="Bottom CTA Title" value={settings.servicesCtaTitle} onChange={(v) => setSettings({ ...settings, servicesCtaTitle: v })} />
+                  <Field label="Bottom CTA Subtitle" value={settings.servicesCtaSubtitle} onChange={(v) => setSettings({ ...settings, servicesCtaSubtitle: v })} />
+                  <Field label="Bottom CTA Button" value={settings.servicesCtaButtonLabel} onChange={(v) => setSettings({ ...settings, servicesCtaButtonLabel: v })} />
+                </div>
+              </form>
+
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
+
+              <CollectionPanel
+                title="IT Services & Solutions"
+                items={content.services}
+                fields={[
+                  { key: 'title', label: 'Title' },
+                  { key: 'description', label: 'Description' },
+                  { key: 'icon', label: 'Icon (Code2, Smartphone, LayoutGrid, Users, TrendingUp, Server, Globe, Layout)' },
+                  { key: 'color', label: 'Color (purple, blue, pink, emerald, amber, cyan, violet, sky)' },
+                  { key: 'sortOrder', label: 'Order', type: 'number' },
+                ]}
+                defaultNew={{ title: 'New Service', description: 'Service description', icon: 'Code2', color: 'purple', link: '#consultation', sortOrder: 9 }}
+                onCreate={(p) => handleCreate('services', p)}
+                onUpdate={(id, p) => handleUpdate('services', id, p)}
+                onDelete={(id) => handleDelete('services', id)}
+              />
+            </div>
           )}
 
           {tab === 'why-stats' && (
             <div className="space-y-6">
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
+
               <CollectionPanel
                 title="Why Choose Cards (01, 02, 03)"
                 items={content.whyChoose}
@@ -446,6 +562,13 @@ export default function AdminDashboard() {
                 onUpdate={(id, p) => handleUpdate('why-choose', id, p)}
                 onDelete={(id) => handleDelete('why-choose', id)}
               />
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
+
               <CollectionPanel
                 title="Accomplishment Stats"
                 items={content.stats}
@@ -465,6 +588,13 @@ export default function AdminDashboard() {
 
           {tab === 'global' && (
             <div className="space-y-6">
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
+
               <CollectionPanel
                 title="Global Reach Countries"
                 items={content.countries}
@@ -478,6 +608,13 @@ export default function AdminDashboard() {
                 onUpdate={(id, p) => handleUpdate('countries', id, p)}
                 onDelete={(id) => handleDelete('countries', id)}
               />
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
+
               <CollectionPanel
                 title="Associate Partners"
                 items={content.partners}
@@ -510,6 +647,13 @@ export default function AdminDashboard() {
                   <Save className="w-4 h-4" /> Save Total
                 </button>
               </form>
+
+              <ProcessStepsEditor
+                steps={settings.servicesProcessSteps || []}
+                saving={saving}
+                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
+                onSave={() => saveSettings()}
+              />
 
               <CollectionPanel
                 title="Visitor Regions"
@@ -722,6 +866,210 @@ function CollectionPanel({ title, items, fields, defaultNew, onCreate, onUpdate,
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function ProcessStepsEditor({ steps, saving, onChange, onSave }) {
+  const [openIdx, setOpenIdx] = useState(0);
+
+  function updateStep(idx, patch) {
+    const next = steps.map((s, i) => (i === idx ? { ...s, ...patch } : s));
+    onChange(next);
+  }
+
+  function addStep() {
+    const num = String(steps.length + 1).padStart(2, '0');
+    const next = [
+      ...steps,
+      {
+        step: num,
+        tabLabel: `Phase ${num}`,
+        phaseLabel: `PHASE ${num}: NEW PHASE`,
+        tags: 'Tag 1 • Tag 2 • Tag 3',
+        title: 'New Phase Title',
+        description: 'Describe what happens in this phase.',
+        pillars: [{ title: 'Key Pillar 1', desc: 'Description of pillar 1' }],
+        deliverables: ['Deliverable 1'],
+      },
+    ];
+    onChange(next);
+    setOpenIdx(next.length - 1);
+  }
+
+  function removeStep(idx) {
+    const next = steps.filter((_, i) => i !== idx);
+    onChange(next);
+    setOpenIdx(Math.max(0, idx - 1));
+  }
+
+  return (
+    <div className="glass-card rounded-2xl p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-white">How We Work — Process Phases</h2>
+          <p className="text-xs text-slate-400">Edit existing phases (Discover, Plan, Design, etc.) or add new phases</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={addStep}
+            className="glass-card px-3.5 py-2 rounded-xl text-xs font-bold text-purple-300 hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add Phase
+          </button>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={onSave}
+            className="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Save className="w-3.5 h-3.5" /> {saving ? 'Saving...' : 'Save Phases'}
+          </button>
+        </div>
+      </div>
+
+      {/* Phase Selector Pills */}
+      <div className="flex flex-wrap gap-2">
+        {steps.map((st, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setOpenIdx(idx)}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
+              openIdx === idx ? 'btn-gradient text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            {st.step} {st.tabLabel}
+          </button>
+        ))}
+      </div>
+
+      {steps[openIdx] && (
+        <div className="rounded-xl bg-white/[0.03] border border-white/10 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
+              Editing Phase {steps[openIdx].step}: {steps[openIdx].tabLabel}
+            </span>
+            <button
+              type="button"
+              onClick={() => removeStep(openIdx)}
+              className="px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs text-rose-300 hover:bg-rose-500/20 inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" /> Remove Phase
+            </button>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <Field label="Step Number" value={steps[openIdx].step} onChange={(v) => updateStep(openIdx, { step: v })} />
+            <Field label="Tab Label" value={steps[openIdx].tabLabel} onChange={(v) => updateStep(openIdx, { tabLabel: v })} />
+            <Field label="Phase Label" value={steps[openIdx].phaseLabel} onChange={(v) => updateStep(openIdx, { phaseLabel: v })} />
+            <Field label="Top Tags" value={steps[openIdx].tags} onChange={(v) => updateStep(openIdx, { tags: v })} />
+          </div>
+
+          <Field label="Phase Title" value={steps[openIdx].title} onChange={(v) => updateStep(openIdx, { title: v })} />
+          <TextArea label="Phase Description" value={steps[openIdx].description} onChange={(v) => updateStep(openIdx, { description: v })} rows={2} />
+
+          {/* Pillars */}
+          <div className="space-y-2.5 pt-2 border-t border-white/10">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-300">Key Focus Pillars</span>
+              <button
+                type="button"
+                onClick={() =>
+                  updateStep(openIdx, {
+                    pillars: [...(steps[openIdx].pillars || []), { title: 'New Pillar', desc: 'Details...' }],
+                  })
+                }
+                className="text-xs text-purple-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Pillar
+              </button>
+            </div>
+            {(steps[openIdx].pillars || []).map((p, pIdx) => (
+              <div key={pIdx} className="grid sm:grid-cols-12 gap-2 items-end">
+                <div className="sm:col-span-4">
+                  <Field
+                    label={`Pillar ${pIdx + 1} Title`}
+                    value={p.title}
+                    onChange={(v) => {
+                      const nextP = steps[openIdx].pillars.map((item, i) => (i === pIdx ? { ...item, title: v } : item));
+                      updateStep(openIdx, { pillars: nextP });
+                    }}
+                  />
+                </div>
+                <div className="sm:col-span-7">
+                  <Field
+                    label="Description"
+                    value={p.desc}
+                    onChange={(v) => {
+                      const nextP = steps[openIdx].pillars.map((item, i) => (i === pIdx ? { ...item, desc: v } : item));
+                      updateStep(openIdx, { pillars: nextP });
+                    }}
+                  />
+                </div>
+                <div className="sm:col-span-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateStep(openIdx, {
+                        pillars: steps[openIdx].pillars.filter((_, i) => i !== pIdx),
+                      })
+                    }
+                    className="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-300 flex items-center justify-center cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Deliverables */}
+          <div className="space-y-2.5 pt-2 border-t border-white/10">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-300">Key Deliverables</span>
+              <button
+                type="button"
+                onClick={() =>
+                  updateStep(openIdx, {
+                    deliverables: [...(steps[openIdx].deliverables || []), 'New Deliverable'],
+                  })
+                }
+                className="text-xs text-emerald-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Deliverable
+              </button>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-2">
+              {(steps[openIdx].deliverables || []).map((del, dIdx) => (
+                <div key={dIdx} className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={del}
+                    onChange={(e) => {
+                      const nextD = steps[openIdx].deliverables.map((item, i) => (i === dIdx ? e.target.value : item));
+                      updateStep(openIdx, { deliverables: nextD });
+                    }}
+                    className="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateStep(openIdx, {
+                        deliverables: steps[openIdx].deliverables.filter((_, i) => i !== dIdx),
+                      })
+                    }
+                    className="p-2 rounded-lg bg-rose-500/10 text-rose-300 cursor-pointer shrink-0"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

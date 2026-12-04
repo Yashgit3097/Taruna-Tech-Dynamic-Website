@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Globe,
   Mail,
-  MessageSquare,
   Phone,
   Send,
   Star,
@@ -14,7 +13,11 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { api } from '../../../app/api/apiClient';
-import BrandLogo, { CircuitTMark } from '../../../components/common/BrandLogo';
+import { useSiteContent } from '../../../hooks/useSiteContent';
+import Navbar from '../../../components/layout/Navbar';
+import Footer from '../../../components/layout/Footer';
+import PageLoader from '../../../components/feedback/PageLoader';
+import { CircuitTMark } from '../../../components/common/BrandLogo';
 import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
@@ -31,10 +34,7 @@ const COLOR_STYLES = {
 };
 
 export default function Home() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [activeNav, setActiveNav] = useState('#home');
+  const { data, loading, error, navigateWithLoader } = useSiteContent();
   const [testimonialIdx, setTestimonialIdx] = useState(0);
 
   // Consultation form state
@@ -42,14 +42,6 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
-
-  useEffect(() => {
-    api
-      .getContent()
-      .then((res) => setData(res))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
 
   const settings = data?.settings;
   const whyChoose = data?.whyChoose || [];
@@ -89,14 +81,7 @@ export default function Home() {
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#070615] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <CircuitTMark className="w-12 h-14 animate-pulse" />
-          <p className="text-xs tracking-[0.25em] uppercase text-slate-400">Loading Experience...</p>
-        </div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (error || !settings) {
@@ -118,46 +103,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
       {/* 1. NAVBAR */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#070615]/85 backdrop-blur-xl border-b border-purple-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <a href="#home" onClick={() => setActiveNav('#home')}>
-            <BrandLogo
-              brandName={settings.brandName}
-              brandSubtext={settings.brandSubtext}
-              brandTagline={settings.brandTagline}
-              logoUrl={settings.logoUrl}
-              compact
-            />
-          </a>
-
-          <nav className="hidden lg:flex items-center gap-1">
-            {(settings.navLinks || []).map((item) => {
-              const isActive = activeNav === item.href;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setActiveNav(item.href)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    isActive
-                      ? 'bg-white/10 border border-white/15 text-white shadow-sm'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          <a
-            href={settings.navCtaHref}
-            className="btn-gradient px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow-lg shadow-pink-500/20"
-          >
-            {settings.navCtaLabel}
-          </a>
-        </div>
-      </header>
+      <Navbar settings={settings} onNavigate={navigateWithLoader} />
 
       {/* 2. HERO SECTION */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -261,13 +207,14 @@ export default function Home() {
               </h2>
               <p className="text-slate-400 leading-relaxed mb-4">{settings.aboutPara1}</p>
               <p className="text-slate-400 leading-relaxed mb-8">{settings.aboutPara2}</p>
-              <a
-                href={settings.aboutCtaHref}
-                className="btn-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-white"
+              <button
+                type="button"
+                onClick={() => navigateWithLoader('/about')}
+                className="btn-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-white cursor-pointer"
               >
                 {settings.aboutCtaLabel}
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
             </Reveal>
           </div>
 
@@ -852,124 +799,7 @@ export default function Home() {
       </section>
 
       {/* 13. FOOTER */}
-      <footer className="border-t border-purple-500/20 bg-[#050411] pt-16 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-4 space-y-4">
-              <BrandLogo
-                brandName={settings.brandName}
-                brandSubtext={settings.brandSubtext}
-                brandTagline={settings.brandTagline}
-                logoUrl={settings.logoUrl}
-              />
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
-                {settings.footerDescription}
-              </p>
-              <div className="flex items-center gap-2.5 pt-2">
-                {(settings.socialLinks || []).map((s, idx) => (
-                  <a
-                    key={idx}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-xs font-bold uppercase text-slate-300 hover:text-white"
-                  >
-                    {s.platform.slice(0, 2)}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-3">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
-                — SERVICES
-              </h4>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
-                {services.map((s) => (
-                  <li key={s.id}>
-                    <a href="#services" className="hover:text-white transition-colors">
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
-                — QUICK LINKS
-              </h4>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
-                {(settings.navLinks || []).map((item) => (
-                  <li key={item.label}>
-                    <a href={item.href} className="hover:text-white transition-colors">
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <Link to="/admin" className="text-purple-400 hover:text-purple-300 transition-colors">
-                    Admin Panel
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
-                — CONTACT US
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-purple-400 shrink-0" />
-                {settings.consultPhone}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                {settings.consultEmail}
-              </p>
-              <div className="text-xs text-slate-400 space-y-1 pt-1">
-                <p className="font-semibold text-white">🇮🇳 India</p>
-                <p className="leading-relaxed">{settings.footerIndiaAddress}</p>
-                <p className="text-pink-400">{settings.footerIndiaPhone}</p>
-              </div>
-              <div className="text-xs text-slate-400 space-y-1 pt-1">
-                <p className="font-semibold text-white">🇺🇸 USA</p>
-                <p className="leading-relaxed">{settings.footerUsaAddress}</p>
-                <p className="text-pink-400">{settings.footerUsaPhone}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <span>{settings.footerCopyright}</span>
-            <span className="tracking-[0.22em] uppercase text-slate-400">
-              • {settings.footerTagline} •
-            </span>
-            <div className="flex items-center gap-4">
-              <a href="#home" className="hover:text-slate-300">
-                Privacy Policy
-              </a>
-              <a href="#home" className="hover:text-slate-300">
-                Terms of Service
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-
-      {/* FLOATING CONSULTATION BUTTON */}
-      <a
-        href="#consultation"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 group"
-        aria-label="Consultation"
-      >
-        <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-[#120f28] border border-white/10 text-xs font-semibold text-white shadow-lg">
-          Consultation
-        </span>
-        <span className="w-12 h-12 rounded-full btn-gradient flex items-center justify-center text-white shadow-xl shadow-purple-500/30 group-hover:scale-110 transition-transform">
-          <MessageSquare className="w-5 h-5" />
-        </span>
-      </a>
+      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
     </div>
   );
 }

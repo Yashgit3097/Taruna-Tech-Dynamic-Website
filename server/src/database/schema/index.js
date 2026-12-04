@@ -56,6 +56,74 @@ export const siteSettings = pgTable('site_settings', {
   aboutCardFooterTitle: text('about_card_footer_title').notNull(),
   aboutCardFooterSubtitle: text('about_card_footer_subtitle').notNull(),
 
+  // Dedicated About Page
+  aboutHeroBgVideoUrl: text('about_hero_bg_video_url').default(''),
+  aboutHeroEyebrow: text('about_hero_eyebrow').default('ABOUT TARUNA TECHNOLOGY'),
+  aboutHeroTitleLine1: text('about_hero_title_line1').default('Innovating the Future'),
+  aboutHeroTitleGradient: text('about_hero_title_gradient').default('with Cutting-Edge'),
+  aboutHeroTitleLine2: text('about_hero_title_line2').default('Technology.'),
+  aboutHeroDescription: text('about_hero_description').default(
+    'At Taruna Technology, we specialize in developing advanced solutions that transform industries. Our expertise spans custom software, UX/UI design, and scalable cloud solutions.'
+  ),
+  aboutHeroPills: jsonb('about_hero_pills').default([
+    { icon: 'Award', label: 'Digital Transformation & Custom Software Solutions' },
+    { icon: 'Globe', label: '6+ Countries Served' },
+    { icon: 'Zap', label: 'Decades of Expertise' },
+  ]),
+  aboutHeroCtaLabel: text('about_hero_cta_label').default('CONTACT US'),
+  aboutTransformEyebrow: text('about_transform_eyebrow').default(
+    'DIGITAL TRANSFORMATION & CUSTOM SOFTWARE SOLUTIONS'
+  ),
+  aboutTransformTitle: text('about_transform_title').default('Innovating the Future with'),
+  aboutTransformTitleHighlight: text('about_transform_title_highlight').default(
+    'Cutting-Edge Technology Solutions.'
+  ),
+  aboutTransformPara1: text('about_transform_para1').default(
+    'At Taruna Technology, we specialize in delivering custom software development, intuitive UX/UI design, and scalable cloud solutions that drive digital transformation.'
+  ),
+  aboutTransformPara2: text('about_transform_para2').default(
+    'Our dedicated team of professionals is committed to delivering innovative and reliable technology services tailored to meet your unique needs, positioning your business for long-term success.'
+  ),
+  aboutTransformPills: jsonb('about_transform_pills').default([
+    { icon: 'Award', label: 'Digital Transformation & Software Solutions' },
+    { icon: 'TrendingUp', label: '1250+ Clients' },
+    { icon: 'Globe', label: '6+ Countries' },
+    { icon: 'Zap', label: 'Decades of Expertise' },
+  ]),
+  aboutCtaTitle: text('about_cta_title').default('Ready to Build Something Better'),
+  aboutCtaSubtitle: text('about_cta_subtitle').default(
+    "Get in touch with our team and let's discuss how we can help your business grow."
+  ),
+  aboutCtaButtonLabel: text('about_cta_button_label').default('CONTACT US'),
+
+  // Dedicated Services Page
+  servicesHeroBadge: text('services_hero_badge').default('TARUNATECH SERVICES'),
+  servicesHeroTitle: text('services_hero_title').default('Comprehensive IT Solutions'),
+  servicesHeroTitleHighlight: text('services_hero_title_highlight').default('Built for Your Business'),
+  servicesHeroDescription: text('services_hero_description').default(
+    'From custom software development to AI solutions, we deliver end-to-end technology services that transform businesses and drive measurable results.'
+  ),
+  servicesHeroSubnote: text('services_hero_subnote').default('Enterprise-grade. Scalable. Delivered on time.'),
+  servicesPerfStat1Value: text('services_perf_stat1_value').default('500+'),
+  servicesPerfStat1Label: text('services_perf_stat1_label').default('Projects Delivered'),
+  servicesPerfStat1Sub: text('services_perf_stat1_sub').default('+12% this year'),
+  servicesPerfStat2Value: text('services_perf_stat2_value').default('98%'),
+  servicesPerfStat2Label: text('services_perf_stat2_label').default('Client Satisfaction'),
+  servicesPerfStat2Sub: text('services_perf_stat2_sub').default('Industry avg 81%'),
+  servicesPerfRoi: text('services_perf_roi').default('3.2x ROI avg'),
+  servicesProcessBadge: text('services_process_badge').default('HOW WE WORK'),
+  servicesProcessTitle: text('services_process_title').default('From Idea to Impact,'),
+  servicesProcessTitleHighlight: text('services_process_title_highlight').default('We Build With You'),
+  servicesProcessSubtitle: text('services_process_subtitle').default(
+    'Our proven process combines business understanding, design, technology and continuous support to create solutions that grow with your business.'
+  ),
+  servicesProcessSteps: jsonb('services_process_steps').default([]),
+  servicesCtaTitle: text('services_cta_title').default('Not Sure Which Service You Need?'),
+  servicesCtaSubtitle: text('services_cta_subtitle').default(
+    'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.'
+  ),
+  servicesCtaButtonLabel: text('services_cta_button_label').default('Get Your Consultation'),
+
   // Why Choose Section
   whyEyebrow: text('why_eyebrow').notNull(),
   whyTitle: text('why_title').notNull(),
