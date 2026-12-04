@@ -12,6 +12,7 @@ import {
   visitorRegions,
   testimonials,
   products,
+  courses,
 } from './schema/index.js';
 
 export async function seedDatabase() {
@@ -41,7 +42,7 @@ export async function seedDatabase() {
         { label: 'About', href: '/about' },
         { label: 'Services', href: '/services' },
         { label: 'Products', href: '/products' },
-        { label: 'Education', href: '/#analytics' },
+        { label: 'Education', href: '/education' },
         { label: 'Global Reach', href: '/#global-reach' },
       ],
       navCtaLabel: 'Contact Us',
@@ -264,6 +265,25 @@ export async function seedDatabase() {
       productsCtaSubtitle:
         'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.',
 
+      eduHeroBgVideoUrl:
+        'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-monitor-close-up-1728-large.mp4',
+      eduHeroBadge: 'TARUNATECH EDUCATION PLATFORM',
+      eduHeroTitleLine1: 'TarunaTech Education —',
+      eduHeroTitleGradient: 'Empowering Global',
+      eduHeroTitleLine2: 'IT Innovators',
+      eduHeroDescription:
+        'Get trained by world-class professionals. Master industry-leading technologies. Earn globally recognized certifications.',
+      eduHeroSubnote: 'Transform your potential, compete globally, lead the future.',
+      eduSectionBadge: 'INDUSTRY-ALIGNED PROGRAMS',
+      eduSectionTitle: 'Our',
+      eduSectionTitleHighlight: 'Featured Courses',
+      eduSectionSubtitle:
+        'Comprehensive, hands-on programs designed to make you job-ready from day one. Real projects, real skills, real careers.',
+      eduCtaBadge: 'START TODAY',
+      eduCtaTitle: 'Start Your Learning Journey',
+      eduCtaSubtitle:
+        'Join hundreds of students who have transformed their careers with Taruna Technology Education. Real skills, real projects, real results.',
+
       whyEyebrow: 'WHY CHOOSE TARUNA TECHNOLOGY',
       whyTitle: 'Empowering Your Vision',
       whyTitleHighlight: 'with Innovation',
@@ -329,6 +349,18 @@ export async function seedDatabase() {
   } else {
     // Backfill newly added Services process steps if empty on existing row
     const [existing] = await db.select().from(siteSettings);
+    if (existing) {
+      const updatedNav = (existing.navLinks || []).map((link) => {
+        const lbl = (link.label || '').trim().toLowerCase();
+        if (lbl === 'home') return { ...link, href: '/' };
+        if (lbl === 'about') return { ...link, href: '/about' };
+        if (lbl === 'services') return { ...link, href: '/services' };
+        if (lbl === 'products') return { ...link, href: '/products' };
+        if (lbl === 'education') return { ...link, href: '/education' };
+        return link;
+      });
+      await db.update(siteSettings).set({ navLinks: updatedNav });
+    }
     if (existing && (!existing.servicesProcessSteps || existing.servicesProcessSteps.length === 0)) {
       await db
         .update(siteSettings)
@@ -735,6 +767,101 @@ export async function seedDatabase() {
           'Analytics Integration',
         ],
         sortOrder: 5,
+      },
+    ]);
+  }
+
+  // 11. Courses
+  const [{ value: coursesCount }] = await db.select({ value: count() }).from(courses);
+  if (coursesCount === 0) {
+    await db.insert(courses).values([
+      {
+        title: 'Full Stack / MERN',
+        badge: 'Most Popular',
+        description: 'Build end-to-end web apps with MongoDB, Express, React & Node.js.',
+        duration: '3 Months',
+        level: 'Beginner Friendly',
+        icon: 'Code2',
+        color: 'purple',
+        tags: ['React.js', 'Node.js', 'MongoDB', 'Express.js'],
+        sortOrder: 1,
+      },
+      {
+        title: 'AI/ML',
+        badge: 'Hot',
+        description: 'Master machine learning, neural networks, and AI model deployment.',
+        duration: '3 Months',
+        level: 'Intermediate Level',
+        icon: 'Sparkles',
+        color: 'violet',
+        tags: ['Python', 'TensorFlow', 'Keras', 'Scikit-learn'],
+        sortOrder: 2,
+      },
+      {
+        title: 'Mobile App Dev',
+        badge: '',
+        description: 'Create cross-platform apps with React Native & Flutter.',
+        duration: '3 Months',
+        level: 'Beginner Friendly',
+        icon: 'Smartphone',
+        color: 'blue',
+        tags: ['React Native', 'Flutter', 'Firebase', 'Dart'],
+        sortOrder: 3,
+      },
+      {
+        title: 'Frontend Development',
+        badge: '',
+        description: 'Master HTML, CSS, JavaScript, and modern frameworks.',
+        duration: '3 Months',
+        level: 'Beginner Friendly',
+        icon: 'Globe',
+        color: 'cyan',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+        sortOrder: 4,
+      },
+      {
+        title: 'Backend Development',
+        badge: '',
+        description: 'Architect scalable APIs, microservices, and PostgreSQL databases.',
+        duration: '3 Months',
+        level: 'Beginner Friendly',
+        icon: 'Zap',
+        color: 'emerald',
+        tags: ['Node.js', 'PostgreSQL', 'Drizzle ORM', 'REST APIs'],
+        sortOrder: 5,
+      },
+      {
+        title: 'React.js',
+        badge: 'Trending',
+        description: 'Build fast, reactive single-page applications with modern React.',
+        duration: '2 Months',
+        level: 'Beginner Friendly',
+        icon: 'Code2',
+        color: 'sky',
+        tags: ['React 19', 'Hooks', 'Router', 'State Management'],
+        sortOrder: 6,
+      },
+      {
+        title: 'Data Analysis',
+        badge: '',
+        description: 'Turn raw data into actionable insights with Python, SQL & BI.',
+        duration: '3 Months',
+        level: 'Beginner Friendly',
+        icon: 'TrendingUp',
+        color: 'amber',
+        tags: ['Python', 'Pandas', 'SQL', 'Power BI'],
+        sortOrder: 7,
+      },
+      {
+        title: 'UI / UX Design',
+        badge: '',
+        description: 'Design stunning, user-centered interfaces and interactive prototypes.',
+        duration: '2 Months',
+        level: 'Beginner Friendly',
+        icon: 'Layout',
+        color: 'pink',
+        tags: ['Figma', 'Wireframing', 'Design Systems', 'Prototyping'],
+        sortOrder: 8,
       },
     ]);
   }

@@ -10,6 +10,7 @@ import {
   visitorRegions,
   testimonials,
   products,
+  courses,
 } from '../../../database/schema/index.js';
 
 const RESOURCE_TABLES = {
@@ -21,6 +22,7 @@ const RESOURCE_TABLES = {
   'visitor-regions': visitorRegions,
   testimonials,
   products,
+  courses,
 };
 
 export const contentRepository = {
@@ -39,6 +41,7 @@ export const contentRepository = {
       regionsList,
       testimonialsList,
       productsList,
+      coursesList,
     ] = await Promise.all([
       db.select().from(whyChooseItems).orderBy(asc(whyChooseItems.sortOrder), asc(whyChooseItems.id)),
       db.select().from(services).orderBy(asc(services.sortOrder), asc(services.id)),
@@ -48,6 +51,7 @@ export const contentRepository = {
       db.select().from(visitorRegions).orderBy(asc(visitorRegions.sortOrder), asc(visitorRegions.id)),
       db.select().from(testimonials).orderBy(asc(testimonials.sortOrder), asc(testimonials.id)),
       db.select().from(products).orderBy(asc(products.sortOrder), asc(products.id)),
+      db.select().from(courses).orderBy(asc(courses.sortOrder), asc(courses.id)),
     ]);
 
     return {
@@ -60,6 +64,7 @@ export const contentRepository = {
       visitorRegions: regionsList,
       testimonials: testimonialsList,
       products: productsList,
+      courses: coursesList,
     };
   },
 

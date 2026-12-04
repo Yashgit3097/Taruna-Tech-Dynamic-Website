@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, Send, X } from 'lucide-react';
 import { api } from '../../../app/api/apiClient';
 
-export default function RequestDemoModal({ product, onClose }) {
+export default function RequestDemoModal({
+  product,
+  onClose,
+  heading = 'Request Demo',
+  contextLabel = 'Product',
+  submitLabel = 'Request Demo',
+}) {
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -59,9 +65,9 @@ export default function RequestDemoModal({ product, onClose }) {
           <X className="w-4 h-4" />
         </button>
 
-        <h3 className="font-display text-xl font-extrabold text-white">Request Demo</h3>
+        <h3 className="font-display text-xl font-extrabold text-white">{heading}</h3>
         <p className="text-xs text-slate-400 mt-1 mb-5">
-          Product: <span className="text-purple-400 font-semibold">{product.title}</span>
+          {contextLabel}: <span className="text-purple-400 font-semibold">{product.title}</span>
         </p>
 
         {submitted ? (
@@ -169,7 +175,7 @@ export default function RequestDemoModal({ product, onClose }) {
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  Request Demo
+                  {submitLabel}
                 </>
               )}
             </button>

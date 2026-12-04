@@ -16,6 +16,9 @@ function normalizeHref(href, label = '') {
   ) {
     return '/products';
   }
+  if (lowerLabel === 'education' || href === '#education' || href === '/#education' || href === '#analytics' || href === '/#analytics') {
+    return '/education';
+  }
   if (href.startsWith('#')) return `/${href}`;
   return href;
 }
@@ -71,6 +74,7 @@ export default function Navbar({ settings, onNavigate }) {
               (target === '/about' && location.pathname === '/about') ||
               (target === '/services' && location.pathname === '/services') ||
               (target === '/products' && location.pathname === '/products') ||
+              (target === '/education' && location.pathname === '/education') ||
               (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1));
 
             return (

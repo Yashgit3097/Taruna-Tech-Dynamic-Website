@@ -141,6 +141,30 @@ export const siteSettings = pgTable('site_settings', {
     'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.'
   ),
 
+  // Dedicated Education Page
+  eduHeroBgVideoUrl: text('edu_hero_bg_video_url').default(''),
+  eduHeroBadge: text('edu_hero_badge').default('TARUNATECH EDUCATION PLATFORM'),
+  eduHeroTitleLine1: text('edu_hero_title_line1').default('TarunaTech Education —'),
+  eduHeroTitleGradient: text('edu_hero_title_gradient').default('Empowering Global'),
+  eduHeroTitleLine2: text('edu_hero_title_line2').default('IT Innovators'),
+  eduHeroDescription: text('edu_hero_description').default(
+    'Get trained by world-class professionals. Master industry-leading technologies. Earn globally recognized certifications.'
+  ),
+  eduHeroSubnote: text('edu_hero_subnote').default(
+    'Transform your potential, compete globally, lead the future.'
+  ),
+  eduSectionBadge: text('edu_section_badge').default('INDUSTRY-ALIGNED PROGRAMS'),
+  eduSectionTitle: text('edu_section_title').default('Our'),
+  eduSectionTitleHighlight: text('edu_section_title_highlight').default('Featured Courses'),
+  eduSectionSubtitle: text('edu_section_subtitle').default(
+    'Comprehensive, hands-on programs designed to make you job-ready from day one. Real projects, real skills, real careers.'
+  ),
+  eduCtaBadge: text('edu_cta_badge').default('START TODAY'),
+  eduCtaTitle: text('edu_cta_title').default('Start Your Learning Journey'),
+  eduCtaSubtitle: text('edu_cta_subtitle').default(
+    'Join hundreds of students who have transformed their careers with Taruna Technology Education. Real skills, real projects, real results.'
+  ),
+
   // Why Choose Section
   whyEyebrow: text('why_eyebrow').notNull(),
   whyTitle: text('why_title').notNull(),
@@ -299,4 +323,17 @@ export const demoRequests = pgTable('demo_requests', {
   message: text('message').default(''),
   status: text('status').notNull().default('new'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export const courses = pgTable('courses', {
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  badge: text('badge').default(''),
+  description: text('description').notNull(),
+  duration: text('duration').notNull().default('3 Months'),
+  level: text('level').notNull().default('Beginner Friendly'),
+  icon: text('icon').notNull().default('Code2'),
+  color: text('color').notNull().default('purple'),
+  tags: jsonb('tags').notNull().default([]),
+  sortOrder: integer('sort_order').notNull().default(0),
 });
