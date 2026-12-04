@@ -13,7 +13,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { api } from '../../../app/api/apiClient';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -34,7 +34,7 @@ const COLOR_STYLES = {
 };
 
 export default function Home() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, loading, error, navigateWithLoader } = usePageData(api.getHome);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
 
   // Consultation form state
@@ -84,7 +84,7 @@ export default function Home() {
     return <PageLoader />;
   }
 
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -103,7 +103,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
       {/* 1. NAVBAR */}
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 2. HERO SECTION */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -675,7 +675,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-xs text-slate-400">Call us</p>
-                    <p className="text-sm font-bold text-white">{settings.consultPhone}</p>
+                    <p className="text-sm font-bold text-white">{contact?.consultPhone}</p>
                   </div>
                 </div>
 
@@ -685,7 +685,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-xs text-slate-400">Email us</p>
-                    <p className="text-sm font-bold text-white">{settings.consultEmail}</p>
+                    <p className="text-sm font-bold text-white">{contact?.consultEmail}</p>
                   </div>
                 </div>
               </div>
@@ -799,7 +799,7 @@ export default function Home() {
       </section>
 
       {/* 13. FOOTER */}
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={services} onNavigate={navigateWithLoader} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { api } from '../../../app/api/apiClient';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -26,7 +27,7 @@ const HERO_SKILLS = [
 ];
 
 export default function EducationPage() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, footerServices, loading, error, navigateWithLoader } = usePageData(api.getEducation);
   const [terminalTab, setTerminalTab] = useState('terminal');
   const [selectedCourse, setSelectedCourse] = useState(null);
 
@@ -35,7 +36,7 @@ export default function EducationPage() {
   }
 
   const settings = data?.settings;
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -50,11 +51,10 @@ export default function EducationPage() {
   }
 
   const courses = data?.courses || [];
-  const services = data?.services || [];
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 1. EDUCATION HERO + INTERACTIVE TERMINAL */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -265,7 +265,7 @@ export default function EducationPage() {
         </Reveal>
       </section>
 
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
 
       {selectedCourse && (
         <RequestDemoModal

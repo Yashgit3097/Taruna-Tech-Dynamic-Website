@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Layers, Search } from 'lucide-react';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { api } from '../../../app/api/apiClient';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -43,7 +44,7 @@ const DEFAULT_STEPS = [
 ];
 
 export default function ServicesPage() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, footerServices, loading, error, navigateWithLoader } = usePageData(api.getServices);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
   if (loading) {
@@ -51,7 +52,7 @@ export default function ServicesPage() {
   }
 
   const settings = data?.settings;
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -74,7 +75,7 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 1. SERVICES HERO + LIVE PERFORMANCE CARD */}
       <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -409,7 +410,7 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>
   );
 }

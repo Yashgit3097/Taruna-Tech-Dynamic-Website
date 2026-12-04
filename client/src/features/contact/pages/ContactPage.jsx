@@ -14,7 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { api } from '../../../app/api/apiClient';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -22,7 +22,7 @@ import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
 export default function ContactPage() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, footerServices, loading, error, navigateWithLoader } = usePageData(api.getContact);
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -39,7 +39,7 @@ export default function ContactPage() {
   }
 
   const settings = data?.settings;
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 1. CONTACT HERO + 2x2 GLOWING STATS */}
       <section className="relative pt-32 pb-20 overflow-hidden">
@@ -414,7 +414,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>
   );
 }

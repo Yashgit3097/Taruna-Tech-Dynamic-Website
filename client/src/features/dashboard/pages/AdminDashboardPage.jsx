@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { api, clearToken } from '../../../app/api/apiClient';
+import { api, clearToken, diffPatch } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
 
 const TABS = [
@@ -62,6 +62,7 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState('hero');
   const [content, setContent] = useState(null);
   const [settings, setSettings] = useState({});
+  const [snapshots, setSnapshots] = useState({});
   const [leads, setLeads] = useState([]);
   const [demoRequests, setDemoRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -78,13 +79,59 @@ export default function AdminDashboard() {
   async function loadAll() {
     setLoading(true);
     try {
-      const [cRes, lRes, dRes] = await Promise.all([
-        api.getContent(),
+      const [
+        brandRes,
+        homeRes,
+        aboutRes,
+        servicesRes,
+        productsRes,
+        eduRes,
+        contactRes,
+        lRes,
+        dRes,
+      ] = await Promise.all([
+        api.getBrand(),
+        api.getHome(),
+        api.getAbout(),
+        api.getServices(),
+        api.getProducts(),
+        api.getEducation(),
+        api.getContact(),
         api.getConsultations(),
         api.getDemoRequests(),
       ]);
-      setContent(cRes);
-      setSettings(cRes.settings || {});
+
+      const domainMap = {
+        brand: brandRes.settings || {},
+        home: homeRes.settings || {},
+        about: aboutRes.settings || {},
+        services: servicesRes.settings || {},
+        products: productsRes.settings || {},
+        education: eduRes.settings || {},
+        contact: contactRes.settings || {},
+      };
+
+      setSnapshots(domainMap);
+      setSettings({
+        ...domainMap.brand,
+        ...domainMap.home,
+        ...domainMap.about,
+        ...domainMap.services,
+        ...domainMap.products,
+        ...domainMap.education,
+        ...domainMap.contact,
+      });
+      setContent({
+        whyChoose: homeRes.whyChoose || [],
+        stats: homeRes.stats || [],
+        countries: homeRes.countries || [],
+        partners: homeRes.partners || [],
+        visitorRegions: homeRes.visitorRegions || [],
+        testimonials: homeRes.testimonials || [],
+        services: servicesRes.services || [],
+        products: productsRes.products || [],
+        courses: eduRes.courses || [],
+      });
       setLeads(lRes.consultations || []);
       setDemoRequests(dRes.demoRequests || []);
     } catch (err) {
@@ -102,9 +149,39 @@ export default function AdminDashboard() {
     if (e) e.preventDefault();
     setSaving(true);
     try {
-      const res = await api.updateSettings(settings);
-      setSettings(res.settings);
-      notify('Site settings saved to PostgreSQL!');
+      const patchers = [
+        ['brand', api.patchBrand],
+        ['home', api.patchHomeSettings],
+        ['about', api.patchAbout],
+        ['services', api.patchServicesSettings],
+        ['products', api.patchProductsSettings],
+        ['education', api.patchEducationSettings],
+        ['contact', api.patchContact],
+      ];
+
+      let updatedCount = 0;
+      const nextSnapshots = { ...snapshots };
+
+      for (const [domain, patchFn] of patchers) {
+        const initialSlice = snapshots[domain] || {};
+        const currentSlice = {};
+        for (const key of Object.keys(initialSlice)) {
+          currentSlice[key] = settings[key];
+        }
+        const patch = diffPatch(initialSlice, currentSlice);
+        if (Object.keys(patch).length > 0) {
+          const res = await patchFn(patch);
+          nextSnapshots[domain] = res.settings;
+          updatedCount += Object.keys(patch).length;
+        }
+      }
+
+      if (updatedCount === 0) {
+        notify('No changes to save');
+      } else {
+        setSnapshots(nextSnapshots);
+        notify(`Saved ${updatedCount} changed field${updatedCount > 1 ? 's' : ''} via PATCH!`);
+      }
     } catch (err) {
       notify(`Error: ${err.message}`);
     } finally {
@@ -128,7 +205,10 @@ export default function AdminDashboard() {
 
   async function handleCreate(resource, payload) {
     try {
-      await api.createItem(resource, payload);
+      if (resource === 'services') await api.createService(payload);
+      else if (resource === 'products') await api.createProduct(payload);
+      else if (resource === 'courses') await api.createCourse(payload);
+      else await api.createHomeItem(resource, payload);
       await loadAll();
       notify('Item added!');
     } catch (err) {
@@ -138,7 +218,10 @@ export default function AdminDashboard() {
 
   async function handleUpdate(resource, id, payload) {
     try {
-      await api.updateItem(resource, id, payload);
+      if (resource === 'services') await api.updateService(id, payload);
+      else if (resource === 'products') await api.updateProduct(id, payload);
+      else if (resource === 'courses') await api.updateCourse(id, payload);
+      else await api.updateHomeItem(resource, id, payload);
       await loadAll();
       notify('Item updated!');
     } catch (err) {
@@ -148,7 +231,10 @@ export default function AdminDashboard() {
 
   async function handleDelete(resource, id) {
     try {
-      await api.deleteItem(resource, id);
+      if (resource === 'services') await api.deleteService(id);
+      else if (resource === 'products') await api.deleteProduct(id);
+      else if (resource === 'courses') await api.deleteCourse(id);
+      else await api.deleteHomeItem(resource, id);
       await loadAll();
       notify('Item deleted!');
     } catch (err) {

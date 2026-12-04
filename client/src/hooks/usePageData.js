@@ -2,8 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../app/api/apiClient';
 
-export function useSiteContent() {
-  const [data, setData] = useState(null);
+/**
+ * Fetches only the specific page's endpoint along with lightweight shared brand/contact layout data.
+ */
+export function usePageData(fetcher) {
+  const [pageData, setPageData] = useState(null);
+  const [layout, setLayout] = useState(null);
   const [loading, setLoading] = useState(true);
   const [tabLoading, setTabLoading] = useState(false);
   const [error, setError] = useState('');
@@ -11,12 +15,28 @@ export function useSiteContent() {
   const location = useLocation();
 
   useEffect(() => {
-    api
-      .getContent()
-      .then((res) => setData(res))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+    let active = true;
+    setLoading(true);
+    Promise.all([fetcher(), api.getBrand(), api.getContact()])
+      .then(([pageRes, brandRes, contactRes]) => {
+        if (!active) return;
+        setPageData(pageRes);
+        setLayout({
+          brand: brandRes.settings,
+          contact: contactRes.settings,
+          services: contactRes.services || [],
+        });
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [fetcher]);
 
   const navigateWithLoader = useCallback(
     (target) => {
@@ -46,7 +66,10 @@ export function useSiteContent() {
   );
 
   return {
-    data,
+    data: pageData,
+    brand: layout?.brand,
+    contact: layout?.contact,
+    footerServices: layout?.services || [],
     loading: loading || tabLoading,
     error,
     navigateWithLoader,

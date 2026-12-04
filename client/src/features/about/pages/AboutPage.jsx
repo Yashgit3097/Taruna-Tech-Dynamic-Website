@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe } from 'lucide-react';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { api } from '../../../app/api/apiClient';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -9,14 +10,14 @@ import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
 export default function AboutPage() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, footerServices, loading, error, navigateWithLoader } = usePageData(api.getAbout);
 
   if (loading) {
     return <PageLoader />;
   }
 
   const settings = data?.settings;
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -31,15 +32,18 @@ export default function AboutPage() {
   }
 
   const whyChoose = data?.whyChoose || [];
-  const services = data?.services || [];
   const countries = data?.countries || [];
   const heroPills = settings.aboutHeroPills || [];
   const transformPills = settings.aboutTransformPills || [];
-  const heroFeatures = (settings.aboutFeatures || []).slice(0, 3);
+  const heroFeatures = [
+    { icon: 'Target', title: 'Personalized Solutions', description: 'Tailored to your unique business needs and workflows.' },
+    { icon: 'Zap', title: 'Innovative Technology', description: 'Leveraging the latest tools to keep you ahead of the curve.' },
+    { icon: 'Users', title: 'Expert Team', description: 'Seasoned professionals passionate about delivering excellence.' },
+  ];
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 1. ABOUT HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -167,10 +171,10 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-xs font-bold tracking-[0.22em] uppercase text-amber-400 mb-3">
-              {settings.whyEyebrow}
+              WHY CHOOSE TARUNA TECHNOLOGY
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
-              {settings.whyTitle} <span className="text-gradient">{settings.whyTitleHighlight}</span>
+              Empowering Your Vision <span className="text-gradient">with Innovation</span>
             </h2>
           </Reveal>
 
@@ -195,10 +199,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white mb-3">
-              {settings.globalTitle}{' '}
-              <span className="text-gradient block sm:inline">{settings.globalTitleHighlight}</span>
+              Serving the World, One Digital{' '}
+              <span className="text-gradient block sm:inline">Solution at a Time</span>
             </h2>
-            <p className="text-sm text-slate-400">{settings.globalSubtitle}</p>
+            <p className="text-sm text-slate-400">Taruna Technology working with worldwide to deliver excellence</p>
           </Reveal>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -241,7 +245,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>
   );
 }

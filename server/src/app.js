@@ -3,9 +3,16 @@ import path from 'path';
 import { corsMiddleware } from './config/cors.js';
 import { errorHandler } from './common/errors/AppError.js';
 import authRoutes from './modules/auth/routes/authRoutes.js';
+import brandRoutes from './modules/brand/routes/brandRoutes.js';
+import homeRoutes from './modules/home/routes/homeRoutes.js';
+import aboutRoutes from './modules/about/routes/aboutRoutes.js';
+import servicesRoutes from './modules/services/routes/servicesRoutes.js';
+import productsRoutes from './modules/products/routes/productsRoutes.js';
+import educationRoutes from './modules/education/routes/educationRoutes.js';
+import contactRoutes from './modules/contact/routes/contactRoutes.js';
 import consultationRoutes from './modules/consultations/routes/consultationRoutes.js';
 import demoRequestRoutes from './modules/demo-requests/routes/demoRequestRoutes.js';
-import contentRoutes from './modules/content/routes/contentRoutes.js';
+import mediaRoutes from './modules/media/routes/mediaRoutes.js';
 
 const app = express();
 
@@ -18,9 +25,16 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api', brandRoutes);
+app.use('/api', homeRoutes);
+app.use('/api', aboutRoutes);
+app.use('/api', servicesRoutes);
+app.use('/api', productsRoutes);
+app.use('/api', educationRoutes);
+app.use('/api', contactRoutes);
 app.use('/api', consultationRoutes);
 app.use('/api', demoRequestRoutes);
-app.use('/api', contentRoutes);
+app.use('/api', mediaRoutes);
 app.use(errorHandler);
 
 export default app;

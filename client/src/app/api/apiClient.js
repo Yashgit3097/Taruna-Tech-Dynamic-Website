@@ -12,6 +12,24 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+/**
+ * Computes a shallow diff object containing only keys whose values changed
+ * compared to initialSnapshot. Used so Admin PATCH requests send only dirty fields.
+ */
+export function diffPatch(initial, current) {
+  if (!initial || !current) return current || {};
+  const patch = {};
+  for (const key of Object.keys(current)) {
+    if (key === 'id' || key === 'updatedAt') continue;
+    const prevVal = initial[key];
+    const nextVal = current[key];
+    if (JSON.stringify(prevVal) !== JSON.stringify(nextVal)) {
+      patch[key] = nextVal;
+    }
+  }
+  return patch;
+}
+
 async function request(path, options = {}) {
   const token = getToken();
   const headers = { ...(options.headers || {}) };
@@ -34,8 +52,16 @@ async function request(path, options = {}) {
 }
 
 export const api = {
-  // Public
-  getContent: () => request('/api/content'),
+  // Public per-page endpoints
+  getBrand: () => request('/api/brand'),
+  getHome: () => request('/api/home'),
+  getAbout: () => request('/api/about'),
+  getServices: () => request('/api/services'),
+  getProducts: () => request('/api/products'),
+  getEducation: () => request('/api/education'),
+  getContact: () => request('/api/contact'),
+
+  // Public submissions
   submitConsultation: (payload) =>
     request('/api/consultations', { method: 'POST', body: JSON.stringify(payload) }),
   submitDemoRequest: (payload) =>
@@ -51,20 +77,60 @@ export const api = {
       body: JSON.stringify({ currentPassword, newPassword }),
     }),
 
-  // Admin
+  // Media upload
   uploadFile: (file) => {
     const formData = new FormData();
     formData.append('file', file);
     return request('/api/admin/upload', { method: 'POST', body: formData });
   },
-  updateSettings: (payload) =>
-    request('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) }),
-  createItem: (resource, payload) =>
-    request(`/api/admin/${resource}`, { method: 'POST', body: JSON.stringify(payload) }),
-  updateItem: (resource, id, payload) =>
-    request(`/api/admin/${resource}/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
-  deleteItem: (resource, id) =>
-    request(`/api/admin/${resource}/${id}`, { method: 'DELETE' }),
+
+  // Admin partial PATCH endpoints (send only changed fields)
+  patchBrand: (patch) =>
+    request('/api/admin/brand', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchHomeSettings: (patch) =>
+    request('/api/admin/home/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchAbout: (patch) =>
+    request('/api/admin/about', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchServicesSettings: (patch) =>
+    request('/api/admin/services/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchProductsSettings: (patch) =>
+    request('/api/admin/products/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchEducationSettings: (patch) =>
+    request('/api/admin/education/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchContact: (patch) =>
+    request('/api/admin/contact', { method: 'PATCH', body: JSON.stringify(patch) }),
+
+  // Admin Home collections CRUD
+  createHomeItem: (collection, payload) =>
+    request(`/api/admin/home/${collection}`, { method: 'POST', body: JSON.stringify(payload) }),
+  updateHomeItem: (collection, id, payload) =>
+    request(`/api/admin/home/${collection}/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteHomeItem: (collection, id) =>
+    request(`/api/admin/home/${collection}/${id}`, { method: 'DELETE' }),
+
+  // Admin Services / Products / Courses CRUD
+  createService: (payload) =>
+    request('/api/admin/services', { method: 'POST', body: JSON.stringify(payload) }),
+  updateService: (id, payload) =>
+    request(`/api/admin/services/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteService: (id) =>
+    request(`/api/admin/services/${id}`, { method: 'DELETE' }),
+
+  createProduct: (payload) =>
+    request('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) }),
+  updateProduct: (id, payload) =>
+    request(`/api/admin/products/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteProduct: (id) =>
+    request(`/api/admin/products/${id}`, { method: 'DELETE' }),
+
+  createCourse: (payload) =>
+    request('/api/admin/courses', { method: 'POST', body: JSON.stringify(payload) }),
+  updateCourse: (id, payload) =>
+    request(`/api/admin/courses/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteCourse: (id) =>
+    request(`/api/admin/courses/${id}`, { method: 'DELETE' }),
+
+  // Admin Leads & Demo Requests
   getConsultations: () => request('/api/admin/consultations'),
   updateConsultationStatus: (id, status) =>
     request(`/api/admin/consultations/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }),

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ChevronRight, Star } from 'lucide-react';
-import { useSiteContent } from '../../../hooks/useSiteContent';
+import { api } from '../../../app/api/apiClient';
+import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
@@ -51,7 +52,7 @@ const HERO_PILLS = [
 ];
 
 export default function ProductsPage() {
-  const { data, loading, error, navigateWithLoader } = useSiteContent();
+  const { data, brand, contact, footerServices, loading, error, navigateWithLoader } = usePageData(api.getProducts);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   if (loading) {
@@ -59,7 +60,7 @@ export default function ProductsPage() {
   }
 
   const settings = data?.settings;
-  if (error || !settings) {
+  if (error || !settings || !brand) {
     return (
       <div className="min-h-screen bg-[#070615] flex items-center justify-center px-6 text-center">
         <div className="glass-card rounded-2xl p-8 max-w-md">
@@ -74,7 +75,6 @@ export default function ProductsPage() {
   }
 
   const products = data?.products || [];
-  const services = data?.services || [];
 
   const scrollToProduct = (idx) => {
     const el = document.getElementById(`product-card-${idx}`);
@@ -83,7 +83,7 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <Navbar settings={settings} onNavigate={navigateWithLoader} />
+      <Navbar settings={brand} onNavigate={navigateWithLoader} />
 
       {/* 1. PRODUCTS HERO SECTION */}
       <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
@@ -275,7 +275,7 @@ export default function ProductsPage() {
         </Reveal>
       </section>
 
-      <Footer settings={settings} services={services} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
 
       {selectedProduct && (
         <RequestDemoModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
