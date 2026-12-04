@@ -1,0 +1,13 @@
+{
+  "name": "taruna-tech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Taruna Technology dynamic full-stack web platform and Admin CMS",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "db:ensure": "npm --prefix server run db:ensure",
+    "db:push": "npm --prefix server run db:push"
+  }
+}

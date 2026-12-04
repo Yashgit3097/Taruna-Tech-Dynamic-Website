@@ -1,0 +1,727 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  CheckCircle2,
+  ExternalLink,
+  LogOut,
+  Plus,
+  Save,
+  Trash2,
+  Upload,
+} from 'lucide-react';
+import { api, clearToken } from '../../../app/api/apiClient';
+import BrandLogo from '../../../components/common/BrandLogo';
+
+const TABS = [
+  { id: 'hero', label: 'Hero & Brand' },
+  { id: 'about', label: 'About & Support' },
+  { id: 'services', label: 'Services' },
+  { id: 'why-stats', label: 'Why Choose & Stats' },
+  { id: 'global', label: 'Global & Partners' },
+  { id: 'analytics', label: 'Visitor Analytics' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'contact', label: 'Contact & Footer' },
+  { id: 'leads', label: 'Leads' },
+  { id: 'security', label: 'Security' },
+];
+
+function Field({ label, value, onChange, type = 'text', placeholder = '' }) {
+  return (
+    <div>
+      <label className="block text-xs font-medium text-slate-300 mb-1.5">{label}</label>
+      <input
+        type={type}
+        value={value ?? ''}
+        onChange={(e) => onChange(type === 'number' ? Number(e.target.value) : e.target.value)}
+        placeholder={placeholder}
+        className="w-full rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+      />
+    </div>
+  );
+}
+
+function TextArea({ label, value, onChange, rows = 3 }) {
+  return (
+    <div>
+      <label className="block text-xs font-medium text-slate-300 mb-1.5">{label}</label>
+      <textarea
+        rows={rows}
+        value={value ?? ''}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400"
+      />
+    </div>
+  );
+}
+
+export default function AdminDashboard() {
+  const navigate = useNavigate();
+  const [tab, setTab] = useState('hero');
+  const [content, setContent] = useState(null);
+  const [settings, setSettings] = useState({});
+  const [leads, setLeads] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState('');
+  const [uploadingField, setUploadingField] = useState('');
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
+
+  const notify = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3200);
+  };
+
+  async function loadAll() {
+    setLoading(true);
+    try {
+      const [cRes, lRes] = await Promise.all([api.getContent(), api.getConsultations()]);
+      setContent(cRes);
+      setSettings(cRes.settings || {});
+      setLeads(lRes.consultations || []);
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadAll();
+  }, []);
+
+  async function saveSettings(e) {
+    if (e) e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await api.updateSettings(settings);
+      setSettings(res.settings);
+      notify('Site settings saved to PostgreSQL!');
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleFileUpload(file, onUrl) {
+    if (!file) return;
+    setUploadingField('uploading');
+    try {
+      const res = await api.uploadFile(file);
+      onUrl(res.url);
+      notify('Media uploaded! Click Save Changes to persist.');
+    } catch (err) {
+      notify(`Upload error: ${err.message}`);
+    } finally {
+      setUploadingField('');
+    }
+  }
+
+  async function handleCreate(resource, payload) {
+    try {
+      await api.createItem(resource, payload);
+      await loadAll();
+      notify('Item added!');
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  async function handleUpdate(resource, id, payload) {
+    try {
+      await api.updateItem(resource, id, payload);
+      await loadAll();
+      notify('Item updated!');
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  async function handleDelete(resource, id) {
+    try {
+      await api.deleteItem(resource, id);
+      await loadAll();
+      notify('Item deleted!');
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  function logout() {
+    clearToken();
+    navigate('/admin/login', { replace: true });
+  }
+
+  if (loading || !content) {
+    return (
+      <div className="min-h-screen bg-[#070615] flex items-center justify-center text-slate-400 text-sm">
+        Loading Admin Dashboard...
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#070615] text-slate-200">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-40 bg-[#0b091e]/90 backdrop-blur-xl border-b border-purple-500/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <BrandLogo compact />
+            <span className="hidden sm:inline-block text-xs px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">
+              Admin CMS
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg glass-card"
+            >
+              View Live Site <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-300 hover:text-rose-200 px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/25 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50 glass-card border-emerald-400/40 px-4 py-3 rounded-xl text-sm text-emerald-300 flex items-center gap-2 shadow-2xl">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          {toast}
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid lg:grid-cols-12 gap-8">
+        {/* Sidebar Tabs */}
+        <aside className="lg:col-span-3 space-y-1.5">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                tab === t.id
+                  ? 'btn-gradient text-white shadow-lg shadow-purple-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              {t.label}
+              {t.id === 'leads' && leads.length > 0 && (
+                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/15">{leads.length}</span>
+              )}
+            </button>
+          ))}
+        </aside>
+
+        {/* Main Content */}
+        <main className="lg:col-span-9 space-y-6">
+          {tab === 'hero' && (
+            <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-white">Hero, Video & Brand Settings</h2>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Field
+                  label="Brand Name"
+                  value={settings.brandName}
+                  onChange={(v) => setSettings({ ...settings, brandName: v })}
+                />
+                <Field
+                  label="Brand Subtext"
+                  value={settings.brandSubtext}
+                  onChange={(v) => setSettings({ ...settings, brandSubtext: v })}
+                />
+                <Field
+                  label="Brand Tagline"
+                  value={settings.brandTagline}
+                  onChange={(v) => setSettings({ ...settings, brandTagline: v })}
+                />
+              </div>
+
+              {/* Custom Logo Upload */}
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold text-white">Custom Logo (optional — leave empty for SVG circuit logo)</p>
+                    <p className="text-[11px] text-slate-400">Upload PNG/SVG or paste URL</p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-purple-500/20 border border-purple-400/30 text-xs font-semibold text-purple-200 cursor-pointer hover:bg-purple-500/30">
+                    <Upload className="w-3.5 h-3.5" />
+                    {uploadingField ? 'Uploading...' : 'Upload Logo'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleFileUpload(e.target.files?.[0], (url) =>
+                          setSettings((s) => ({ ...s, logoUrl: url }))
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+                <Field
+                  label="Logo URL"
+                  value={settings.logoUrl}
+                  onChange={(v) => setSettings({ ...settings, logoUrl: v })}
+                  placeholder="https://... or /uploads/..."
+                />
+              </div>
+
+              {/* Hero Background Video Upload + Preview */}
+              <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-white">Hero Background Video (MP4 / WebM)</p>
+                    <p className="text-xs text-slate-400">Upload a video file from your computer or paste any MP4 URL</p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    Upload Video
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleFileUpload(e.target.files?.[0], (url) =>
+                          setSettings((s) => ({ ...s, heroBgVideoUrl: url }))
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+                <Field
+                  label="Hero Background Video URL"
+                  value={settings.heroBgVideoUrl}
+                  onChange={(v) => setSettings({ ...settings, heroBgVideoUrl: v })}
+                />
+                {settings.heroBgVideoUrl && (
+                  <video
+                    key={settings.heroBgVideoUrl}
+                    src={settings.heroBgVideoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-44 object-cover rounded-xl border border-white/10"
+                  />
+                )}
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field
+                  label="Hero Eyebrow"
+                  value={settings.heroEyebrow}
+                  onChange={(v) => setSettings({ ...settings, heroEyebrow: v })}
+                />
+                <Field
+                  label="Hero Rotating Badge Text"
+                  value={settings.heroBadgeText}
+                  onChange={(v) => setSettings({ ...settings, heroBadgeText: v })}
+                />
+                <Field
+                  label="Hero Title Line 1"
+                  value={settings.heroTitleLine1}
+                  onChange={(v) => setSettings({ ...settings, heroTitleLine1: v })}
+                />
+                <Field
+                  label="Hero Title Line 2"
+                  value={settings.heroTitleLine2}
+                  onChange={(v) => setSettings({ ...settings, heroTitleLine2: v })}
+                />
+                <Field
+                  label="Hero Title Line 3 (Gradient)"
+                  value={settings.heroTitleGradient}
+                  onChange={(v) => setSettings({ ...settings, heroTitleGradient: v })}
+                />
+                <Field
+                  label="Hero CTA Button Label"
+                  value={settings.heroCtaLabel}
+                  onChange={(v) => setSettings({ ...settings, heroCtaLabel: v })}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Field
+                  label="Subtitle Before"
+                  value={settings.heroSubtitleBefore}
+                  onChange={(v) => setSettings({ ...settings, heroSubtitleBefore: v })}
+                />
+                <Field
+                  label="Green Highlight Badge"
+                  value={settings.heroHighlight1}
+                  onChange={(v) => setSettings({ ...settings, heroHighlight1: v })}
+                />
+                <Field
+                  label="Purple Highlight Badge"
+                  value={settings.heroHighlight2}
+                  onChange={(v) => setSettings({ ...settings, heroHighlight2: v })}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field
+                  label="Bottom Stat 1"
+                  value={settings.heroBottomStat1}
+                  onChange={(v) => setSettings({ ...settings, heroBottomStat1: v })}
+                />
+                <Field
+                  label="Bottom Stat 2"
+                  value={settings.heroBottomStat2}
+                  onChange={(v) => setSettings({ ...settings, heroBottomStat2: v })}
+                />
+              </div>
+            </form>
+          )}
+
+          {tab === 'about' && (
+            <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-white">About & Support Hexagons</h2>
+                <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                  <Save className="w-4 h-4" /> Save Changes
+                </button>
+              </div>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Field label="About Eyebrow" value={settings.aboutEyebrow} onChange={(v) => setSettings({ ...settings, aboutEyebrow: v })} />
+                <Field label="About Title" value={settings.aboutTitle} onChange={(v) => setSettings({ ...settings, aboutTitle: v })} />
+                <Field label="About Highlight" value={settings.aboutTitleHighlight} onChange={(v) => setSettings({ ...settings, aboutTitleHighlight: v })} />
+              </div>
+              <TextArea label="Paragraph 1" value={settings.aboutPara1} onChange={(v) => setSettings({ ...settings, aboutPara1: v })} />
+              <TextArea label="Paragraph 2" value={settings.aboutPara2} onChange={(v) => setSettings({ ...settings, aboutPara2: v })} />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Support Eyebrow" value={settings.supportEyebrow} onChange={(v) => setSettings({ ...settings, supportEyebrow: v })} />
+                <Field label="Support Title" value={settings.supportTitle} onChange={(v) => setSettings({ ...settings, supportTitle: v })} />
+              </div>
+            </form>
+          )}
+
+          {tab === 'services' && (
+            <CollectionPanel
+              title="IT Services & Solutions"
+              items={content.services}
+              fields={[
+                { key: 'title', label: 'Title' },
+                { key: 'description', label: 'Description' },
+                { key: 'icon', label: 'Icon (Code2, Smartphone, LayoutGrid, Users, TrendingUp, Server, Globe, Layout)' },
+                { key: 'color', label: 'Color (purple, blue, pink, emerald, amber, cyan, violet, sky)' },
+                { key: 'sortOrder', label: 'Order', type: 'number' },
+              ]}
+              defaultNew={{ title: 'New Service', description: 'Service description', icon: 'Code2', color: 'purple', link: '#consultation', sortOrder: 9 }}
+              onCreate={(p) => handleCreate('services', p)}
+              onUpdate={(id, p) => handleUpdate('services', id, p)}
+              onDelete={(id) => handleDelete('services', id)}
+            />
+          )}
+
+          {tab === 'why-stats' && (
+            <div className="space-y-6">
+              <CollectionPanel
+                title="Why Choose Cards (01, 02, 03)"
+                items={content.whyChoose}
+                fields={[
+                  { key: 'numberLabel', label: 'Number (e.g. 01)' },
+                  { key: 'icon', label: 'Icon (Target, Zap, Users)' },
+                  { key: 'title', label: 'Title' },
+                  { key: 'description', label: 'Description' },
+                  { key: 'sortOrder', label: 'Order', type: 'number' },
+                ]}
+                defaultNew={{ numberLabel: '04', icon: 'Sparkles', title: 'New Advantage:', description: 'Details...', sortOrder: 4 }}
+                onCreate={(p) => handleCreate('why-choose', p)}
+                onUpdate={(id, p) => handleUpdate('why-choose', id, p)}
+                onDelete={(id) => handleDelete('why-choose', id)}
+              />
+              <CollectionPanel
+                title="Accomplishment Stats"
+                items={content.stats}
+                fields={[
+                  { key: 'icon', label: 'Icon (Award, Package, RefreshCw, Globe)' },
+                  { key: 'value', label: 'Value (e.g. 1,250+)' },
+                  { key: 'label', label: 'Label' },
+                  { key: 'sortOrder', label: 'Order', type: 'number' },
+                ]}
+                defaultNew={{ icon: 'Award', value: '500+', label: 'Happy Clients', sortOrder: 5 }}
+                onCreate={(p) => handleCreate('stats', p)}
+                onUpdate={(id, p) => handleUpdate('stats', id, p)}
+                onDelete={(id) => handleDelete('stats', id)}
+              />
+            </div>
+          )}
+
+          {tab === 'global' && (
+            <div className="space-y-6">
+              <CollectionPanel
+                title="Global Reach Countries"
+                items={content.countries}
+                fields={[
+                  { key: 'name', label: 'Country Name' },
+                  { key: 'flagCode', label: 'ISO 2-Letter Code (us, gb, ae, sg, de, in)' },
+                  { key: 'sortOrder', label: 'Order', type: 'number' },
+                ]}
+                defaultNew={{ name: 'Japan', flagCode: 'jp', sortOrder: 9 }}
+                onCreate={(p) => handleCreate('countries', p)}
+                onUpdate={(id, p) => handleUpdate('countries', id, p)}
+                onDelete={(id) => handleDelete('countries', id)}
+              />
+              <CollectionPanel
+                title="Associate Partners"
+                items={content.partners}
+                fields={[
+                  { key: 'name', label: 'Partner Name' },
+                  { key: 'logoUrl', label: 'Logo URL (optional)' },
+                  { key: 'websiteUrl', label: 'Website URL' },
+                  { key: 'rowGroup', label: 'Marquee Row (1 or 2)', type: 'number' },
+                ]}
+                defaultNew={{ name: 'New Partner', logoUrl: '', websiteUrl: '#', rowGroup: 1, sortOrder: 11 }}
+                onCreate={(p) => handleCreate('partners', p)}
+                onUpdate={(id, p) => handleUpdate('partners', id, p)}
+                onDelete={(id) => handleDelete('partners', id)}
+              />
+            </div>
+          )}
+
+          {tab === 'analytics' && (
+            <div className="space-y-6">
+              <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 flex flex-wrap items-end justify-between gap-4">
+                <div className="flex-1 min-w-[200px]">
+                  <Field
+                    label="Total Visitors Counter"
+                    type="number"
+                    value={settings.totalVisitors}
+                    onChange={(v) => setSettings({ ...settings, totalVisitors: v })}
+                  />
+                </div>
+                <button type="submit" disabled={saving} className="btn-gradient px-5 py-2.5 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                  <Save className="w-4 h-4" /> Save Total
+                </button>
+              </form>
+
+              <CollectionPanel
+                title="Visitor Regions"
+                items={content.visitorRegions}
+                fields={[
+                  { key: 'region', label: 'Region Name' },
+                  { key: 'visitorsCount', label: 'Visitors Count', type: 'number' },
+                  { key: 'percentage', label: 'Percentage (%)', type: 'number' },
+                  { key: 'color', label: 'Bar Color Hex (#ec4899)' },
+                ]}
+                defaultNew={{ region: 'Middle East', visitorsCount: 1200, percentage: 5, color: '#a855f7', sortOrder: 5 }}
+                onCreate={(p) => handleCreate('visitor-regions', p)}
+                onUpdate={(id, p) => handleUpdate('visitor-regions', id, p)}
+                onDelete={(id) => handleDelete('visitor-regions', id)}
+              />
+            </div>
+          )}
+
+          {tab === 'testimonials' && (
+            <CollectionPanel
+              title="Client Testimonials"
+              items={content.testimonials}
+              fields={[
+                { key: 'quote', label: 'Quote' },
+                { key: 'authorName', label: 'Author Name' },
+                { key: 'authorRole', label: 'Author Role' },
+                { key: 'initials', label: 'Initials (e.g. SP)' },
+                { key: 'rating', label: 'Rating (1-5)', type: 'number' },
+              ]}
+              defaultNew={{ quote: '“Great service!”', authorName: 'Client Name', authorRole: 'CEO', initials: 'CN', rating: 5, sortOrder: 5 }}
+              onCreate={(p) => handleCreate('testimonials', p)}
+              onUpdate={(id, p) => handleUpdate('testimonials', id, p)}
+              onDelete={(id) => handleDelete('testimonials', id)}
+            />
+          )}
+
+          {tab === 'contact' && (
+            <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-white">Contact & Footer Settings</h2>
+                <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                  <Save className="w-4 h-4" /> Save Changes
+                </button>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Consultation Phone" value={settings.consultPhone} onChange={(v) => setSettings({ ...settings, consultPhone: v })} />
+                <Field label="Consultation Email" value={settings.consultEmail} onChange={(v) => setSettings({ ...settings, consultEmail: v })} />
+                <Field label="India Address" value={settings.footerIndiaAddress} onChange={(v) => setSettings({ ...settings, footerIndiaAddress: v })} />
+                <Field label="India Phone" value={settings.footerIndiaPhone} onChange={(v) => setSettings({ ...settings, footerIndiaPhone: v })} />
+                <Field label="USA Address" value={settings.footerUsaAddress} onChange={(v) => setSettings({ ...settings, footerUsaAddress: v })} />
+                <Field label="USA Phone" value={settings.footerUsaPhone} onChange={(v) => setSettings({ ...settings, footerUsaPhone: v })} />
+                <Field label="Footer Copyright" value={settings.footerCopyright} onChange={(v) => setSettings({ ...settings, footerCopyright: v })} />
+                <Field label="Footer Tagline" value={settings.footerTagline} onChange={(v) => setSettings({ ...settings, footerTagline: v })} />
+              </div>
+              <TextArea label="Footer Description" value={settings.footerDescription} onChange={(v) => setSettings({ ...settings, footerDescription: v })} />
+            </form>
+          )}
+
+          {tab === 'leads' && (
+            <div className="glass-card rounded-2xl p-6 space-y-4">
+              <h2 className="font-display text-xl font-bold text-white">Consultation Leads ({leads.length})</h2>
+              {leads.length === 0 ? (
+                <p className="text-sm text-slate-400">No consultation requests yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {leads.map((lead) => (
+                    <div key={lead.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-bold text-white text-sm">{lead.fullName}</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300">
+                            {lead.service || 'General'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-400">
+                          {lead.email} {lead.phone ? `• ${lead.phone}` : ''}
+                        </p>
+                        {lead.message && <p className="text-xs text-slate-300 pt-1">{lead.message}</p>}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <select
+                          value={lead.status}
+                          onChange={async (e) => {
+                            await api.updateConsultationStatus(lead.id, e.target.value);
+                            await loadAll();
+                            notify('Lead status updated');
+                          }}
+                          className="rounded-lg bg-[#100d24] border border-white/10 px-2.5 py-1.5 text-xs text-white"
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="closed">Closed</option>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await api.deleteConsultation(lead.id);
+                            await loadAll();
+                            notify('Lead deleted');
+                          }}
+                          className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === 'security' && (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  await api.changePassword(pwForm.currentPassword, pwForm.newPassword);
+                  setPwForm({ currentPassword: '', newPassword: '' });
+                  notify('Admin password updated!');
+                } catch (err) {
+                  notify(`Error: ${err.message}`);
+                }
+              }}
+              className="glass-card rounded-2xl p-6 space-y-4 max-w-md"
+            >
+              <h2 className="font-display text-xl font-bold text-white">Change Admin Password</h2>
+              <Field
+                label="Current Password"
+                type="password"
+                value={pwForm.currentPassword}
+                onChange={(v) => setPwForm({ ...pwForm, currentPassword: v })}
+              />
+              <Field
+                label="New Password (min 6 chars)"
+                type="password"
+                value={pwForm.newPassword}
+                onChange={(v) => setPwForm({ ...pwForm, newPassword: v })}
+              />
+              <button type="submit" className="btn-gradient px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
+                Update Password
+              </button>
+            </form>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function CollectionPanel({ title, items, fields, defaultNew, onCreate, onUpdate, onDelete }) {
+  const [drafts, setDrafts] = useState({});
+
+  useEffect(() => {
+    const map = {};
+    items.forEach((it) => {
+      map[it.id] = { ...it };
+    });
+    setDrafts(map);
+  }, [items]);
+
+  return (
+    <div className="glass-card rounded-2xl p-6 space-y-5">
+      <div className="flex items-center justify-between">
+        <h2 className="font-display text-xl font-bold text-white">{title}</h2>
+        <button
+          type="button"
+          onClick={() => onCreate(defaultNew)}
+          className="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" /> Add Item
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        {items.map((item) => {
+          const draft = drafts[item.id] || item;
+          return (
+            <div key={item.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {fields.map((f) => (
+                  <Field
+                    key={f.key}
+                    label={f.label}
+                    type={f.type || 'text'}
+                    value={draft[f.key]}
+                    onChange={(val) =>
+                      setDrafts((prev) => ({ ...prev, [item.id]: { ...draft, [f.key]: val } }))
+                    }
+                  />
+                ))}
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onUpdate(item.id, draft)}
+                  className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5" /> Save
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDelete(item.id)}
+                  className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Delete
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
