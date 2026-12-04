@@ -491,6 +491,44 @@ export default function AdminDashboard() {
                     <Save className="w-4 h-4" /> Save Changes
                   </button>
                 </div>
+
+                <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-bold text-white">Services Page Hero Background Video</p>
+                      <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /services hero background</p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" /> Upload Video
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(e.target.files?.[0], (url) =>
+                            setSettings((s) => ({ ...s, servicesHeroBgVideoUrl: url }))
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <Field
+                    label="Services Hero Video URL"
+                    value={settings.servicesHeroBgVideoUrl}
+                    onChange={(v) => setSettings({ ...settings, servicesHeroBgVideoUrl: v })}
+                  />
+                  {settings.servicesHeroBgVideoUrl && (
+                    <video
+                      key={settings.servicesHeroBgVideoUrl}
+                      src={settings.servicesHeroBgVideoUrl}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-36 object-cover rounded-xl border border-white/10"
+                    />
+                  )}
+                </div>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <Field label="Hero Badge" value={settings.servicesHeroBadge} onChange={(v) => setSettings({ ...settings, servicesHeroBadge: v })} />
                   <Field label="Hero Title" value={settings.servicesHeroTitle} onChange={(v) => setSettings({ ...settings, servicesHeroTitle: v })} />

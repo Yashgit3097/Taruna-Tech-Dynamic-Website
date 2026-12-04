@@ -97,6 +97,7 @@ export const siteSettings = pgTable('site_settings', {
   aboutCtaButtonLabel: text('about_cta_button_label').default('CONTACT US'),
 
   // Dedicated Services Page
+  servicesHeroBgVideoUrl: text('services_hero_bg_video_url').default(''),
   servicesHeroBadge: text('services_hero_badge').default('TARUNATECH SERVICES'),
   servicesHeroTitle: text('services_hero_title').default('Comprehensive IT Solutions'),
   servicesHeroTitleHighlight: text('services_hero_title_highlight').default('Built for Your Business'),

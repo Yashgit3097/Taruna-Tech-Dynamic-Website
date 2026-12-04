@@ -129,6 +129,7 @@ export async function seedDatabase() {
         "Get in touch with our team and let's discuss how we can help your business grow.",
       aboutCtaButtonLabel: 'CONTACT US',
 
+      servicesHeroBgVideoUrl: '',
       servicesHeroBadge: 'TARUNATECH SERVICES',
       servicesHeroTitle: 'Comprehensive IT Solutions',
       servicesHeroTitleHighlight: 'Built for Your Business',

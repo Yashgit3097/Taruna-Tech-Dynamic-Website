@@ -78,6 +78,20 @@ export default function ServicesPage() {
 
       {/* 1. SERVICES HERO + LIVE PERFORMANCE CARD */}
       <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+        {settings.servicesHeroBgVideoUrl ? (
+          <>
+            <video
+              key={settings.servicesHeroBgVideoUrl}
+              src={settings.servicesHeroBgVideoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/80 via-[#0b0820]/70 to-[#070615]" />
+          </>
+        ) : null}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <WireframeGlobe />
         </div>
