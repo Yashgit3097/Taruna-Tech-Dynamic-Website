@@ -38,6 +38,8 @@ export const api = {
   getContent: () => request('/api/content'),
   submitConsultation: (payload) =>
     request('/api/consultations', { method: 'POST', body: JSON.stringify(payload) }),
+  submitDemoRequest: (payload) =>
+    request('/api/demo-requests', { method: 'POST', body: JSON.stringify(payload) }),
 
   // Auth
   login: (username, password) =>
@@ -68,4 +70,9 @@ export const api = {
     request(`/api/admin/consultations/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   deleteConsultation: (id) =>
     request(`/api/admin/consultations/${id}`, { method: 'DELETE' }),
+  getDemoRequests: () => request('/api/admin/demo-requests'),
+  updateDemoRequestStatus: (id, status) =>
+    request(`/api/admin/demo-requests/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  deleteDemoRequest: (id) =>
+    request(`/api/admin/demo-requests/${id}`, { method: 'DELETE' }),
 };

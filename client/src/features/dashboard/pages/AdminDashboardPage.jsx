@@ -16,12 +16,14 @@ const TABS = [
   { id: 'hero', label: 'Hero & Brand' },
   { id: 'about', label: 'About & Support' },
   { id: 'services', label: 'Services' },
+  { id: 'products', label: 'Products' },
   { id: 'why-stats', label: 'Why Choose & Stats' },
   { id: 'global', label: 'Global & Partners' },
   { id: 'analytics', label: 'Visitor Analytics' },
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact & Footer' },
   { id: 'leads', label: 'Leads' },
+  { id: 'demo-requests', label: 'Demo Requests' },
   { id: 'security', label: 'Security' },
 ];
 
@@ -60,6 +62,7 @@ export default function AdminDashboard() {
   const [content, setContent] = useState(null);
   const [settings, setSettings] = useState({});
   const [leads, setLeads] = useState([]);
+  const [demoRequests, setDemoRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState('');
@@ -74,10 +77,15 @@ export default function AdminDashboard() {
   async function loadAll() {
     setLoading(true);
     try {
-      const [cRes, lRes] = await Promise.all([api.getContent(), api.getConsultations()]);
+      const [cRes, lRes, dRes] = await Promise.all([
+        api.getContent(),
+        api.getConsultations(),
+        api.getDemoRequests(),
+      ]);
       setContent(cRes);
       setSettings(cRes.settings || {});
       setLeads(lRes.consultations || []);
+      setDemoRequests(dRes.demoRequests || []);
     } catch (err) {
       notify(`Error: ${err.message}`);
     } finally {
@@ -215,6 +223,9 @@ export default function AdminDashboard() {
               {t.label}
               {t.id === 'leads' && leads.length > 0 && (
                 <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/15">{leads.length}</span>
+              )}
+              {t.id === 'demo-requests' && demoRequests.length > 0 && (
+                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/15">{demoRequests.length}</span>
               )}
             </button>
           ))}
@@ -686,13 +697,6 @@ export default function AdminDashboard() {
                 </button>
               </form>
 
-              <ProcessStepsEditor
-                steps={settings.servicesProcessSteps || []}
-                saving={saving}
-                onChange={(nextSteps) => setSettings({ ...settings, servicesProcessSteps: nextSteps })}
-                onSave={() => saveSettings()}
-              />
-
               <CollectionPanel
                 title="Visitor Regions"
                 items={content.visitorRegions}
@@ -750,6 +754,78 @@ export default function AdminDashboard() {
             </form>
           )}
 
+          {tab === 'products' && (
+            <div className="space-y-6">
+              <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-xl font-bold text-white">Products Page Hero &amp; Settings</h2>
+                  <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                    <Save className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-bold text-white">Products Page Hero Background Video (hero.mp4)</p>
+                      <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /products hero background</p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" /> Upload Video
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(e.target.files?.[0], (url) =>
+                            setSettings((s) => ({ ...s, productsHeroBgVideoUrl: url }))
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <Field
+                    label="Products Hero Video URL"
+                    value={settings.productsHeroBgVideoUrl}
+                    onChange={(v) => setSettings({ ...settings, productsHeroBgVideoUrl: v })}
+                  />
+                  {settings.productsHeroBgVideoUrl && (
+                    <video
+                      key={settings.productsHeroBgVideoUrl}
+                      src={settings.productsHeroBgVideoUrl}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-36 object-cover rounded-xl border border-white/10"
+                    />
+                  )}
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Hero Badge" value={settings.productsHeroBadge} onChange={(v) => setSettings({ ...settings, productsHeroBadge: v })} />
+                  <Field label="Hero Title" value={settings.productsHeroTitle} onChange={(v) => setSettings({ ...settings, productsHeroTitle: v })} />
+                  <Field label="Hero Highlight" value={settings.productsHeroTitleHighlight} onChange={(v) => setSettings({ ...settings, productsHeroTitleHighlight: v })} />
+                </div>
+                <TextArea label="Hero Description" value={settings.productsHeroDescription} onChange={(v) => setSettings({ ...settings, productsHeroDescription: v })} />
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Section Eyebrow" value={settings.productsSectionEyebrow} onChange={(v) => setSettings({ ...settings, productsSectionEyebrow: v })} />
+                  <Field label="Section Title" value={settings.productsSectionTitle} onChange={(v) => setSettings({ ...settings, productsSectionTitle: v })} />
+                  <Field label="Section Highlight" value={settings.productsSectionTitleHighlight} onChange={(v) => setSettings({ ...settings, productsSectionTitleHighlight: v })} />
+                  <Field label="Bottom CTA Title" value={settings.productsCtaTitle} onChange={(v) => setSettings({ ...settings, productsCtaTitle: v })} />
+                  <Field label="Bottom CTA Subtitle" value={settings.productsCtaSubtitle} onChange={(v) => setSettings({ ...settings, productsCtaSubtitle: v })} />
+                </div>
+              </form>
+
+              <ProductsEditor
+                items={content.products || []}
+                onCreate={(p) => handleCreate('products', p)}
+                onUpdate={(id, p) => handleUpdate('products', id, p)}
+                onDelete={(id) => handleDelete('products', id)}
+              />
+            </div>
+          )}
+
           {tab === 'leads' && (
             <div className="glass-card rounded-2xl p-6 space-y-4">
               <h2 className="font-display text-xl font-bold text-white">Consultation Leads ({leads.length})</h2>
@@ -791,6 +867,65 @@ export default function AdminDashboard() {
                             await api.deleteConsultation(lead.id);
                             await loadAll();
                             notify('Lead deleted');
+                          }}
+                          className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === 'demo-requests' && (
+            <div className="glass-card rounded-2xl p-6 space-y-4">
+              <h2 className="font-display text-xl font-bold text-white">Product Demo Requests ({demoRequests.length})</h2>
+              {demoRequests.length === 0 ? (
+                <p className="text-sm text-slate-400">No demo requests submitted yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {demoRequests.map((req) => (
+                    <div key={req.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-bold text-white text-sm">{req.fullName}</span>
+                          <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-semibold">
+                            {req.productName}
+                          </span>
+                          {req.companyName && (
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
+                              {req.companyName}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-400">
+                          {req.email} • {req.phone}
+                        </p>
+                        {req.message && <p className="text-xs text-slate-300 pt-1">{req.message}</p>}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <select
+                          value={req.status}
+                          onChange={async (e) => {
+                            await api.updateDemoRequestStatus(req.id, e.target.value);
+                            await loadAll();
+                            notify('Demo request status updated');
+                          }}
+                          className="rounded-lg bg-[#100d24] border border-white/10 px-2.5 py-1.5 text-xs text-white"
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="closed">Closed</option>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await api.deleteDemoRequest(req.id);
+                            await loadAll();
+                            notify('Demo request deleted');
                           }}
                           className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
                         >
@@ -888,6 +1023,101 @@ function CollectionPanel({ title, items, fields, defaultNew, onCreate, onUpdate,
                 <button
                   type="button"
                   onClick={() => onUpdate(item.id, draft)}
+                  className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5" /> Save
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDelete(item.id)}
+                  className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Delete
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ProductsEditor({ items, onCreate, onUpdate, onDelete }) {
+  const [drafts, setDrafts] = useState({});
+
+  useEffect(() => {
+    const map = {};
+    items.forEach((it) => {
+      map[it.id] = {
+        ...it,
+        featuresText: Array.isArray(it.features) ? it.features.join('\n') : '',
+      };
+    });
+    setDrafts(map);
+  }, [items]);
+
+  return (
+    <div className="glass-card rounded-2xl p-6 space-y-5">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="font-display text-xl font-bold text-white">Products Catalog</h2>
+          <p className="text-xs text-slate-400">Add or edit software solutions shown on /products</p>
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            onCreate({
+              title: 'New Product',
+              badge: '',
+              subtitle: 'Software Solution',
+              description: 'Product description...',
+              icon: 'LayoutGrid',
+              color: 'purple',
+              features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'],
+              sortOrder: items.length + 1,
+            })
+          }
+          className="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" /> Add Product
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        {items.map((item) => {
+          const draft = drafts[item.id] || { ...item, featuresText: (item.features || []).join('\n') };
+          const setDraft = (patch) =>
+            setDrafts((prev) => ({ ...prev, [item.id]: { ...draft, ...patch } }));
+
+          return (
+            <div key={item.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <Field label="Title" value={draft.title} onChange={(v) => setDraft({ title: v })} />
+                <Field label="Badge (e.g. Most Popular)" value={draft.badge} onChange={(v) => setDraft({ badge: v })} />
+                <Field label="Subtitle Pill" value={draft.subtitle} onChange={(v) => setDraft({ subtitle: v })} />
+                <Field label="Icon (LayoutGrid, Users, Code2, Globe)" value={draft.icon} onChange={(v) => setDraft({ icon: v })} />
+                <Field label="Color (purple, pink, blue, amber, cyan)" value={draft.color} onChange={(v) => setDraft({ color: v })} />
+                <Field label="Sort Order" type="number" value={draft.sortOrder} onChange={(v) => setDraft({ sortOrder: v })} />
+              </div>
+              <TextArea label="Description" value={draft.description} onChange={(v) => setDraft({ description: v })} rows={2} />
+              <TextArea
+                label="Key Features (one per line)"
+                value={draft.featuresText}
+                onChange={(v) => setDraft({ featuresText: v })}
+                rows={4}
+              />
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const features = draft.featuresText
+                      .split('\n')
+                      .map((s) => s.trim())
+                      .filter(Boolean);
+                    const { featuresText: _, ...payload } = draft;
+                    onUpdate(item.id, { ...payload, features });
+                  }}
                   className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" /> Save

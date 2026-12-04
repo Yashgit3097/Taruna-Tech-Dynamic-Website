@@ -125,6 +125,22 @@ export const siteSettings = pgTable('site_settings', {
   ),
   servicesCtaButtonLabel: text('services_cta_button_label').default('Get Your Consultation'),
 
+  // Dedicated Products Page
+  productsHeroBgVideoUrl: text('products_hero_bg_video_url').default(''),
+  productsHeroBadge: text('products_hero_badge').default('Our Products & Solutions'),
+  productsHeroTitle: text('products_hero_title').default('Business Solutions'),
+  productsHeroTitleHighlight: text('products_hero_title_highlight').default('Built for Scale'),
+  productsHeroDescription: text('products_hero_description').default(
+    'Powerful, ready-to-deploy software solutions designed to streamline operations, boost productivity, and drive growth — from ERP and CRM to custom software, mobile apps, and AI.'
+  ),
+  productsSectionEyebrow: text('products_section_eyebrow').default('WHAT WE BUILD'),
+  productsSectionTitle: text('products_section_title').default('Our Core'),
+  productsSectionTitleHighlight: text('products_section_title_highlight').default('Software Solutions'),
+  productsCtaTitle: text('products_cta_title').default('Not Sure Which Solution You Need?'),
+  productsCtaSubtitle: text('products_cta_subtitle').default(
+    'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.'
+  ),
+
   // Why Choose Section
   whyEyebrow: text('why_eyebrow').notNull(),
   whyTitle: text('why_title').notNull(),
@@ -256,6 +272,30 @@ export const consultations = pgTable('consultations', {
   email: text('email').notNull(),
   phone: text('phone').default(''),
   service: text('service').default(''),
+  message: text('message').default(''),
+  status: text('status').notNull().default('new'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export const products = pgTable('products', {
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  badge: text('badge').default(''),
+  subtitle: text('subtitle').notNull(),
+  description: text('description').notNull(),
+  icon: text('icon').notNull().default('LayoutGrid'),
+  color: text('color').notNull().default('purple'),
+  features: jsonb('features').notNull().default([]),
+  sortOrder: integer('sort_order').notNull().default(0),
+});
+
+export const demoRequests = pgTable('demo_requests', {
+  id: serial('id').primaryKey(),
+  productName: text('product_name').notNull(),
+  fullName: text('full_name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull(),
+  companyName: text('company_name').default(''),
   message: text('message').default(''),
   status: text('status').notNull().default('new'),
   createdAt: timestamp('created_at').defaultNow().notNull(),

@@ -1,11 +1,21 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo';
 
-function normalizeHref(href) {
+function normalizeHref(href, label = '') {
   if (!href) return '/';
-  if (href === '#home') return '/';
-  if (href === '#about') return '/about';
-  if (href === '#services' || href === '/#services') return '/services';
+  const lowerLabel = label.trim().toLowerCase();
+  if (lowerLabel === 'home' || href === '#home') return '/';
+  if (lowerLabel === 'about' || href === '#about') return '/about';
+  if (lowerLabel === 'services' || href === '#services' || href === '/#services') return '/services';
+  if (
+    lowerLabel === 'products' ||
+    href === '#products' ||
+    href === '/#products' ||
+    href === '#why-choose' ||
+    href === '/#why-choose'
+  ) {
+    return '/products';
+  }
   if (href.startsWith('#')) return `/${href}`;
   return href;
 }
@@ -14,9 +24,9 @@ export default function Navbar({ settings, onNavigate }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  function handleNavClick(e, rawHref) {
+  function handleNavClick(e, rawHref, label = '') {
     e.preventDefault();
-    const target = normalizeHref(rawHref);
+    const target = normalizeHref(rawHref, label);
 
     if (onNavigate) {
       onNavigate(target);
@@ -55,18 +65,19 @@ export default function Navbar({ settings, onNavigate }) {
 
         <nav className="hidden lg:flex items-center gap-1">
           {(settings.navLinks || []).map((item) => {
-            const target = normalizeHref(item.href);
+            const target = normalizeHref(item.href, item.label);
             const isActive =
               (target === '/' && location.pathname === '/' && !location.hash) ||
               (target === '/about' && location.pathname === '/about') ||
               (target === '/services' && location.pathname === '/services') ||
+              (target === '/products' && location.pathname === '/products') ||
               (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1));
 
             return (
               <a
                 key={item.label}
                 href={target}
-                onClick={(e) => handleNavClick(e, item.href)}
+                onClick={(e) => handleNavClick(e, item.href, item.label)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   isActive
                     ? 'bg-white/10 border border-white/15 text-white shadow-sm'

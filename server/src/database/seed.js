@@ -11,6 +11,7 @@ import {
   partners,
   visitorRegions,
   testimonials,
+  products,
 } from './schema/index.js';
 
 export async function seedDatabase() {
@@ -39,7 +40,7 @@ export async function seedDatabase() {
         { label: 'Home', href: '/' },
         { label: 'About', href: '/about' },
         { label: 'Services', href: '/services' },
-        { label: 'Products', href: '/#why-choose' },
+        { label: 'Products', href: '/products' },
         { label: 'Education', href: '/#analytics' },
         { label: 'Global Reach', href: '/#global-reach' },
       ],
@@ -248,6 +249,20 @@ export async function seedDatabase() {
       servicesCtaSubtitle:
         'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.',
       servicesCtaButtonLabel: 'Get Your Consultation',
+
+      productsHeroBgVideoUrl:
+        'https://assets.mixkit.co/videos/preview/mixkit-rotating-planet-earth-in-space-33478-large.mp4',
+      productsHeroBadge: 'Our Products & Solutions',
+      productsHeroTitle: 'Business Solutions',
+      productsHeroTitleHighlight: 'Built for Scale',
+      productsHeroDescription:
+        'Powerful, ready-to-deploy software solutions designed to streamline operations, boost productivity, and drive growth — from ERP and CRM to custom software, mobile apps, and AI.',
+      productsSectionEyebrow: 'WHAT WE BUILD',
+      productsSectionTitle: 'Our Core',
+      productsSectionTitleHighlight: 'Software Solutions',
+      productsCtaTitle: 'Not Sure Which Solution You Need?',
+      productsCtaSubtitle:
+        'Our experts will analyze your business requirements and recommend the perfect solution. Get your consultation today.',
 
       whyEyebrow: 'WHY CHOOSE TARUNA TECHNOLOGY',
       whyTitle: 'Empowering Your Vision',
@@ -613,6 +628,113 @@ export async function seedDatabase() {
         initials: 'RM',
         rating: 5,
         sortOrder: 4,
+      },
+    ]);
+  }
+
+  // 10. Products
+  const [{ value: productsCount }] = await db.select({ value: count() }).from(products);
+  if (productsCount === 0) {
+    await db.insert(products).values([
+      {
+        title: 'ERP Solutions',
+        badge: 'Most Popular',
+        subtitle: 'Enterprise Resource Planning',
+        description:
+          'Enterprise Resource Planning systems to streamline and integrate all business operations. Our ERP solutions connect finance, HR, inventory, procurement, and operations into one unified platform for real-time visibility and control.',
+        icon: 'LayoutGrid',
+        color: 'purple',
+        features: [
+          'Financial Management & Accounting',
+          'Human Resource Management',
+          'Inventory & Warehouse Management',
+          'Purchase & Procurement',
+          'Sales & Distribution',
+          'Production Planning',
+          'Quality Management',
+          'Business Intelligence & Reporting',
+        ],
+        sortOrder: 1,
+      },
+      {
+        title: 'CRM Solutions',
+        badge: '',
+        subtitle: 'Customer Relationship Management',
+        description:
+          'Customer Relationship Management systems to enhance customer engagement and sales. Our CRM solutions help businesses manage leads, automate sales processes, and deliver exceptional customer experiences.',
+        icon: 'Users',
+        color: 'pink',
+        features: [
+          'Lead & Contact Management',
+          'Sales Pipeline Tracking',
+          'Email & Communication Tracking',
+          'Customer Support Management',
+          'Marketing Automation',
+          'Analytics Dashboard',
+          'Mobile Access',
+          'Third-Party Integrations',
+        ],
+        sortOrder: 2,
+      },
+      {
+        title: 'Customized Software',
+        badge: '',
+        subtitle: 'Bespoke Software Development',
+        description:
+          'Tailor-made software solutions built to fit your unique business requirements and workflows. We design and develop custom applications from the ground up, ensuring every feature aligns precisely with your operational needs.',
+        icon: 'Code2',
+        color: 'blue',
+        features: [
+          'Requirements Analysis & Planning',
+          'Custom UI/UX Design',
+          'Scalable Architecture',
+          'API Development & Integration',
+          'Database Design & Optimization',
+          'Quality Assurance & Testing',
+          'Deployment & Cloud Hosting',
+          'Ongoing Maintenance & Support',
+        ],
+        sortOrder: 3,
+      },
+      {
+        title: 'Billing System',
+        badge: '',
+        subtitle: 'Invoice & Payment Management',
+        description:
+          'Generate, manage, and track invoices, payments, and billing operations efficiently. Our billing system automates invoice creation, payment tracking, and financial reporting — helping businesses streamline their revenue operations.',
+        icon: 'LayoutGrid',
+        color: 'amber',
+        features: [
+          'Automated Invoice Generation',
+          'Payment Gateway Integration',
+          'Multi-Currency Support',
+          'Recurring Billing & Subscriptions',
+          'Payment Tracking & Reminders',
+          'Tax Calculation & Compliance',
+          'Expense Management',
+          'Financial Reports & Analytics',
+        ],
+        sortOrder: 4,
+      },
+      {
+        title: 'Dynamic Website',
+        badge: '',
+        subtitle: 'Web Development',
+        description:
+          'Feature-rich dynamic websites with CMS integration and interactive user experiences. Our dynamic websites are built for performance, scalability, and ease of management — giving your business a powerful online presence.',
+        icon: 'Globe',
+        color: 'cyan',
+        features: [
+          'Custom Design & Development',
+          'CMS Integration',
+          'Responsive & Mobile-First',
+          'SEO-Optimized Structure',
+          'E-Commerce Capabilities',
+          'Fast Loading Performance',
+          'Security & SSL',
+          'Analytics Integration',
+        ],
+        sortOrder: 5,
       },
     ]);
   }

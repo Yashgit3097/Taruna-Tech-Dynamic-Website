@@ -6,15 +6,22 @@ export default function Footer({ settings, services = [], onNavigate }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  function go(e, href) {
+  function go(e, href, label = '') {
     e.preventDefault();
+    const lowerLabel = label.trim().toLowerCase();
     const normalized =
-      href === '#home'
+      lowerLabel === 'home' || href === '#home'
         ? '/'
-        : href === '#about'
+        : lowerLabel === 'about' || href === '#about'
         ? '/about'
-        : href === '#services' || href === '/#services'
+        : lowerLabel === 'services' || href === '#services' || href === '/#services'
         ? '/services'
+        : lowerLabel === 'products' ||
+          href === '#products' ||
+          href === '/#products' ||
+          href === '#why-choose' ||
+          href === '/#why-choose'
+        ? '/products'
         : href.startsWith('#')
         ? `/${href}`
         : href;
@@ -85,7 +92,7 @@ export default function Footer({ settings, services = [], onNavigate }) {
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
                 {(settings.navLinks || []).map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} onClick={(e) => go(e, item.href)} className="hover:text-white transition-colors">
+                    <a href={item.href} onClick={(e) => go(e, item.href, item.label)} className="hover:text-white transition-colors">
                       {item.label}
                     </a>
                   </li>
