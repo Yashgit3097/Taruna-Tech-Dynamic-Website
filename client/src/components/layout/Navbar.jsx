@@ -19,6 +19,9 @@ function normalizeHref(href, label = '') {
   if (lowerLabel === 'education' || href === '#education' || href === '/#education' || href === '#analytics' || href === '/#analytics') {
     return '/education';
   }
+  if (lowerLabel === 'contact us' || href === '#contact' || href === '/contact') {
+    return '/contact';
+  }
   if (href.startsWith('#')) return `/${href}`;
   return href;
 }
@@ -95,8 +98,8 @@ export default function Navbar({ settings, onNavigate }) {
         </nav>
 
         <a
-          href={normalizeHref(settings.navCtaHref)}
-          onClick={(e) => handleNavClick(e, settings.navCtaHref || '/#consultation')}
+          href="/contact"
+          onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}
           className="btn-gradient px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow-lg shadow-pink-500/20"
         >
           {settings.navCtaLabel}

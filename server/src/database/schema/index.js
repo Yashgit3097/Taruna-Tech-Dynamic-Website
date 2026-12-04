@@ -165,6 +165,15 @@ export const siteSettings = pgTable('site_settings', {
     'Join hundreds of students who have transformed their careers with Taruna Technology Education. Real skills, real projects, real results.'
   ),
 
+  // Dedicated Contact Page
+  contactMapEmbedUrl: text('contact_map_embed_url').default(
+    'https://www.google.com/maps?q=Broadway+Empire+Nilamber+Circle+Vadodara+Gujarat+391410&output=embed'
+  ),
+  contactMapLinkUrl: text('contact_map_link_url').default(
+    'https://www.google.com/maps/search/?api=1&query=Taruna+Technology+Broadway+Empire+Vadodara'
+  ),
+  contactOfficeHours: text('contact_office_hours').default('Mon–Sat: 10:00 AM – 7:00 PM'),
+
   // Why Choose Section
   whyEyebrow: text('why_eyebrow').notNull(),
   whyTitle: text('why_title').notNull(),

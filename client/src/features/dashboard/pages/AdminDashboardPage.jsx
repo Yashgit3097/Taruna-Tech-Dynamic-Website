@@ -750,7 +750,10 @@ export default function AdminDashboard() {
                 <Field label="USA Phone" value={settings.footerUsaPhone} onChange={(v) => setSettings({ ...settings, footerUsaPhone: v })} />
                 <Field label="Footer Copyright" value={settings.footerCopyright} onChange={(v) => setSettings({ ...settings, footerCopyright: v })} />
                 <Field label="Footer Tagline" value={settings.footerTagline} onChange={(v) => setSettings({ ...settings, footerTagline: v })} />
+                <Field label="Office Hours" value={settings.contactOfficeHours} onChange={(v) => setSettings({ ...settings, contactOfficeHours: v })} />
+                <Field label="Open in Maps Link URL" value={settings.contactMapLinkUrl} onChange={(v) => setSettings({ ...settings, contactMapLinkUrl: v })} />
               </div>
+              <Field label="Google Maps Embed Iframe URL" value={settings.contactMapEmbedUrl} onChange={(v) => setSettings({ ...settings, contactMapEmbedUrl: v })} />
               <TextArea label="Footer Description" value={settings.footerDescription} onChange={(v) => setSettings({ ...settings, footerDescription: v })} />
             </form>
           )}

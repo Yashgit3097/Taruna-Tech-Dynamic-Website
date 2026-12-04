@@ -46,7 +46,7 @@ export async function seedDatabase() {
         { label: 'Global Reach', href: '/#global-reach' },
       ],
       navCtaLabel: 'Contact Us',
-      navCtaHref: '#consultation',
+      navCtaHref: '/contact',
 
       heroEyebrow: 'ENTERPRISE SOFTWARE MADE EASY',
       heroTitleLine1: 'Next-generation',
@@ -283,6 +283,12 @@ export async function seedDatabase() {
       eduCtaTitle: 'Start Your Learning Journey',
       eduCtaSubtitle:
         'Join hundreds of students who have transformed their careers with Taruna Technology Education. Real skills, real projects, real results.',
+
+      contactMapEmbedUrl:
+        'https://www.google.com/maps?q=Broadway+Empire+Nilamber+Circle+Vadodara+Gujarat+391410&output=embed',
+      contactMapLinkUrl:
+        'https://www.google.com/maps/search/?api=1&query=Taruna+Technology+Broadway+Empire+Vadodara',
+      contactOfficeHours: 'Mon–Sat: 10:00 AM – 7:00 PM',
 
       whyEyebrow: 'WHY CHOOSE TARUNA TECHNOLOGY',
       whyTitle: 'Empowering Your Vision',

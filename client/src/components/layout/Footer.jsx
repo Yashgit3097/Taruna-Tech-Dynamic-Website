@@ -24,6 +24,8 @@ export default function Footer({ settings, services = [], onNavigate }) {
         ? '/products'
         : lowerLabel === 'education' || href === '#education' || href === '/#education' || href === '#analytics' || href === '/#analytics'
         ? '/education'
+        : lowerLabel === 'contact us' || href === '#contact' || href === '/contact'
+        ? '/contact'
         : href.startsWith('#')
         ? `/${href}`
         : href;
