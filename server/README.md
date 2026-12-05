@@ -10,7 +10,7 @@ When you run `npm run dev` inside `server/`, here is the exact chain of events:
 
 1. **`src/config/env.js`** loads `.env` (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL`).
 2. **`src/server.js`** starts up and calls **`seedDatabase()`** (`src/database/seed.js`).
-3. **`src/database/db.js`** opens a **`pg.Pool`** connection to your local PostgreSQL (`taruna_tech`) and wraps it with **Drizzle ORM** and all 9 separated schemas (`src/database/schema/index.js`).
+3. **`src/database/db.js`** opens a **`pg.Pool`** connection to PostgreSQL (`taruna_tech` locally, or **Supabase PostgreSQL** with automatic SSL enabled for remote connections) and wraps it with **Drizzle ORM** and all 9 separated schemas (`src/database/schema/index.js`).
 4. **`seedDatabase()`** checks each table (`admins`, `brand_settings`, `home_settings`, `about_settings`, `services_settings`, `products_settings`, `education_settings`, `contact_settings`, `services`, `products`, `courses`, etc.). If a table is empty, it inserts the default data and creates the default admin (`admin` / `123456` hashed with `bcryptjs`).
 5. **`src/app.js`** mounts global middleware (`corsMiddleware`, `express.json()`, `/uploads` static file serving), all 11 feature route modules, and the global `errorHandler`.
 6. **`app.listen(env.port)`** begins listening on `http://localhost:5000`.
