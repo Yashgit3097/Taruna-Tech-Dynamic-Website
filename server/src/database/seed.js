@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { count } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import { db } from './db.js';
 import {
   admins,
@@ -19,6 +19,10 @@ import {
   testimonials,
   products,
   courses,
+  blogSettings,
+  blogPosts,
+  projectsSettings,
+  projects,
 } from './schema/index.js';
 
 export async function seedDatabase() {
@@ -44,7 +48,9 @@ export async function seedDatabase() {
         { label: 'About', href: '/about' },
         { label: 'Services', href: '/services' },
         { label: 'Products', href: '/products' },
+        { label: 'Projects', href: '/projects' },
         { label: 'Education', href: '/education' },
+        { label: 'Blog', href: '/blog' },
         { label: 'Global Reach', href: '/#global-reach' },
       ],
       navCtaLabel: 'Contact Us',
@@ -558,6 +564,313 @@ export async function seedDatabase() {
       { title: 'React.js', badge: 'Trending', description: 'Build fast, reactive single-page applications with modern React.', duration: '2 Months', level: 'Beginner Friendly', icon: 'Code2', color: 'sky', tags: ['React 19', 'Hooks', 'Router', 'State Management'], sortOrder: 6 },
       { title: 'Data Analysis', badge: '', description: 'Turn raw data into actionable insights with Python, SQL & BI.', duration: '3 Months', level: 'Beginner Friendly', icon: 'TrendingUp', color: 'amber', tags: ['Python', 'Pandas', 'SQL', 'Power BI'], sortOrder: 7 },
       { title: 'UI / UX Design', badge: '', description: 'Design stunning, user-centered interfaces and interactive prototypes.', duration: '2 Months', level: 'Beginner Friendly', icon: 'Layout', color: 'pink', tags: ['Figma', 'Wireframing', 'Design Systems', 'Prototyping'], sortOrder: 8 },
+    ]);
+  }
+
+  // Ensure existing brandSettings includes Blog and Projects nav links if missing
+  const [existingBrand] = await db.select().from(brandSettings).where(eq(brandSettings.id, 1));
+  if (existingBrand && Array.isArray(existingBrand.navLinks)) {
+    let changed = false;
+    const nextLinks = [...existingBrand.navLinks];
+
+    const ensureLink = (label, href) => {
+      const exists = nextLinks.some(
+        (link) => link.href === href || String(link.label).trim().toLowerCase() === label.toLowerCase()
+      );
+      if (!exists) {
+        const globalIdx = nextLinks.findIndex((l) => l.href === '/#global-reach');
+        if (globalIdx >= 0) nextLinks.splice(globalIdx, 0, { label, href });
+        else nextLinks.push({ label, href });
+        changed = true;
+      }
+    };
+
+    ensureLink('Projects', '/projects');
+    ensureLink('Blog', '/blog');
+
+    if (changed) {
+      await db
+        .update(brandSettings)
+        .set({ navLinks: nextLinks, updatedAt: new Date() })
+        .where(eq(brandSettings.id, 1));
+    }
+  }
+
+  // Blog Settings
+  const [{ value: blogSettingsCount }] = await db.select({ value: count() }).from(blogSettings);
+  if (blogSettingsCount === 0) {
+    await db.insert(blogSettings).values({
+      id: 1,
+      blogHeroBgVideoUrl: '',
+      blogHeroBadge: 'INSIGHTS, ENGINEERING & INNOVATION',
+      blogHeroTitle: 'Ideas Shaping',
+      blogHeroTitleHighlight: 'Enterprise Software',
+      blogHeroDescription:
+        'Explore deep dives into custom ERP architecture, AI automation, scalable cloud platforms, and modern engineering practices from the Taruna Technology team.',
+      blogFeaturedEyebrow: 'FEATURED STORY',
+      blogSectionEyebrow: 'KNOWLEDGE HUB',
+      blogSectionTitle: 'Latest Articles &',
+      blogSectionTitleHighlight: 'Engineering Guides',
+      blogCtaTitle: 'Have a Software Challenge in Mind?',
+      blogCtaSubtitle:
+        'Partner with our engineering team to architect custom ERPs, AI workflows, and high-performance digital products.',
+    });
+  }
+
+  // Blog Posts
+  const [{ value: blogPostsCount }] = await db.select({ value: count() }).from(blogPosts);
+  if (blogPostsCount === 0) {
+    await db.insert(blogPosts).values([
+      {
+        title: 'Architecting Multi-Tenant Enterprise ERPs for Global Scale',
+        slug: 'architecting-multi-tenant-enterprise-erps',
+        excerpt:
+          'How modern enterprises replace fragmented legacy tools with unified, modular ERP platforms capable of handling millions of transactions across borders.',
+        content: `## Why Legacy ERPs Slow Down Growing Enterprises
+
+Most mid-to-large enterprises outgrow off-the-shelf software faster than expected. Disconnected spreadsheets, brittle third-party plugins, and regional compliance bottlenecks create operational drag.
+
+## Key Pillars of Modern ERP Architecture
+
+When we design custom ERP systems at Taruna Technology, we focus on three foundational principles:
+
+- **Modular Domain Boundaries**: Inventory, finance, HR, and procurement run as decoupled modules sharing a single source of truth.
+- **Role-Based Access & Audit Trails**: Every approval, invoice mutation, and stock transfer is cryptographically traceable.
+- **Real-Time Analytics**: Decision-makers get live dashboards instead of waiting for end-of-month batch exports.
+
+> "A great ERP should adapt to your business workflows — never force your teams to work around rigid software limitations."
+
+### Designing for Zero-Downtime Upgrades
+
+By pairing PostgreSQL schemas with event-driven background workers and automated schema migrations, enterprises can roll out new capabilities across 35+ regions without interrupting daily operations.`,
+        coverImageUrl: '',
+        category: 'Enterprise ERP',
+        tags: ['ERP', 'Architecture', 'PostgreSQL', 'Scalability'],
+        authorName: 'Aarav Mehta',
+        authorRole: 'Principal Solutions Architect',
+        readTime: '6 min read',
+        publishedAt: '2026-11-28',
+        isFeatured: true,
+        isPublished: true,
+        color: 'purple',
+        sortOrder: 1,
+      },
+      {
+        title: 'Practical AI Automation in CRM & Customer Operations',
+        slug: 'practical-ai-automation-in-crm',
+        excerpt:
+          'Beyond hype: how intelligent lead scoring, automated ticket triage, and predictive forecasting measurably boost sales velocity.',
+        content: `## Moving From Dashboards to Autonomous Workflows
+
+Traditional CRMs are passive databases — teams spend hours logging calls and updating deal stages. Modern AI-assisted CRMs invert that model by surfacing next-best actions automatically.
+
+## High-ROI AI Use Cases We Deploy
+
+- **Intelligent Lead Qualification**: Automatically enrich incoming inquiries and route high-intent prospects to the right regional team in seconds.
+- **Predictive Churn Signals**: Spot declining engagement patterns early and trigger proactive account manager check-ins.
+- **Automated Proposal Drafting**: Generate tailored scope summaries directly from discovery call notes.
+
+> "Automation works best when it removes repetitive admin work and gives human teams more time for high-trust conversations."
+
+### Keeping Data Private & Governed
+
+Every enterprise AI pipeline we build enforces strict tenant isolation, PII redaction, and human-in-the-loop review for sensitive customer communications.`,
+        coverImageUrl: '',
+        category: 'AI & Automation',
+        tags: ['AI', 'CRM', 'Automation', 'Enterprise'],
+        authorName: 'Priya Nair',
+        authorRole: 'Head of AI Engineering',
+        readTime: '5 min read',
+        publishedAt: '2026-11-18',
+        isFeatured: false,
+        isPublished: true,
+        color: 'pink',
+        sortOrder: 2,
+      },
+      {
+        title: 'Building Sub-Second Dynamic Websites with React & Edge Caching',
+        slug: 'building-sub-second-dynamic-websites',
+        excerpt:
+          'A practical engineering breakdown of how we combine dynamic CMS-driven backends with modern frontend rendering for instant page loads.',
+        content: `## Speed Is a Brand Experience
+
+Enterprise buyers judge software credibility within the first three seconds of landing on your website. Smooth transitions, crisp typography, and instant responsiveness signal engineering maturity.
+
+## Our Performance Checklist
+
+- **Lean Bundle Splitting**: Load only the JavaScript required for the active route.
+- **Semantic API Payloads**: Serve per-page endpoints so initial renders never wait on unused data.
+- **GPU-Accelerated Motion**: Stick to transform and opacity transitions for silky 60fps animations across desktop and mobile.
+
+### Empowering Marketing Teams Without Sacrificing Speed
+
+With a clean admin CMS, content teams can update hero copy, publish articles, and swap media assets in real time — while developers keep full control over design consistency and Core Web Vitals.`,
+        coverImageUrl: '',
+        category: 'Web Engineering',
+        tags: ['React', 'Performance', 'UX', 'CMS'],
+        authorName: 'Rohan Kulkarni',
+        authorRole: 'Lead Frontend Engineer',
+        readTime: '4 min read',
+        publishedAt: '2026-11-05',
+        isFeatured: false,
+        isPublished: true,
+        color: 'cyan',
+        sortOrder: 3,
+      },
+      {
+        title: 'Cross-Platform Mobile Apps: Choosing the Right Stack in 2026',
+        slug: 'cross-platform-mobile-apps-2026',
+        excerpt:
+          'Comparing native performance, offline-first sync, and shared codebases when launching enterprise field and customer mobile apps.',
+        content: `## One Codebase, Native Feel
+
+Businesses launching mobile apps for field operations, logistics, or customer portals no longer need to maintain two completely separate engineering teams to achieve native-grade polish.
+
+## What Matters Most in Production
+
+- **Offline-First Resilience**: Field teams need reliable local storage that syncs seamlessly once connectivity returns.
+- **Biometric Security & Token Rotation**: Enterprise mobile apps must protect sensitive business data on every device.
+- **Unified Design Systems**: Consistent components accelerate feature delivery across iOS, Android, and Web.
+
+> "The best mobile architecture is the one your team can iterate on weekly without regression risk."`,
+        coverImageUrl: '',
+        category: 'Mobile Apps',
+        tags: ['Mobile', 'React Native', 'Flutter', 'Security'],
+        authorName: 'Sneha Verma',
+        authorRole: 'Mobile Practice Lead',
+        readTime: '5 min read',
+        publishedAt: '2026-10-22',
+        isFeatured: false,
+        isPublished: true,
+        color: 'blue',
+        sortOrder: 4,
+      },
+    ]);
+  }
+
+  // Projects Settings
+  const [{ value: projectsSettingsCount }] = await db.select({ value: count() }).from(projectsSettings);
+  if (projectsSettingsCount === 0) {
+    await db.insert(projectsSettings).values({
+      id: 1,
+      projectsHeroBgVideoUrl: '',
+      projectsHeroBadge: 'PROVEN CASE STUDIES & CLIENT SUCCESS',
+      projectsHeroTitle: 'Real Solutions That',
+      projectsHeroTitleHighlight: 'Transform Businesses',
+      projectsHeroDescription:
+        'Explore how Taruna Technology researches complex operational bottlenecks, engineers custom software, and helps ambitious companies scale globally.',
+      projectsSectionEyebrow: 'OUR WORK & IMPACT',
+      projectsSectionTitle: 'Client Case Studies &',
+      projectsSectionTitleHighlight: 'Business Outcomes',
+      projectsCtaTitle: 'Ready to Build Your Next Success Story?',
+      projectsCtaSubtitle:
+        'Tell us about your operational challenges and our architects will design a tailored roadmap to scale your business.',
+    });
+  }
+
+  // Projects Case Studies
+  const [{ value: projectsCount }] = await db.select({ value: count() }).from(projects);
+  if (projectsCount === 0) {
+    await db.insert(projects).values([
+      {
+        title: 'Global Multi-Warehouse ERP & Supply Chain Platform',
+        slug: 'global-multi-warehouse-erp-supply-chain',
+        clientName: 'ApexLogix Global',
+        clientLogoUrl: '',
+        coverImageUrl: '',
+        industry: 'Logistics & Supply Chain',
+        summary:
+          'Unified 18 regional warehouses under a single real-time ERP, eliminating manual spreadsheet reconciliation and cutting order fulfillment delays by 62%.',
+        challenge:
+          'ApexLogix operated across 12 countries using disconnected legacy accounting tools and manual Excel inventory sheets. Stockouts, delayed customs paperwork, and zero real-time visibility across hubs cost them millions in SLA penalties.',
+        solution:
+          'We engineered a multi-tenant cloud ERP with automated barcode/RFID inventory sync, multi-currency invoicing, role-based warehouse dashboards, and predictive reorder alerts.',
+        businessImpact:
+          'Enabled ApexLogix to onboard 4 new international distribution hubs in 6 months without adding back-office headcount, turning supply chain speed into their #1 competitive advantage.',
+        researchNotes:
+          'Conducted 3 weeks of on-site warehouse shadowing and API latency audits across 4 time zones before finalizing an event-driven PostgreSQL + Node.js microservices architecture.',
+        metrics: [
+          { label: 'Fulfillment Speed', value: '3.2x Faster' },
+          { label: 'Inventory Accuracy', value: '99.7%' },
+          { label: 'Operational Cost Saved', value: '41%' },
+        ],
+        technologies: ['React', 'Node.js', 'PostgreSQL', 'Drizzle ORM', 'Docker', 'AWS'],
+        liveUrl: '',
+        timeline: '16 Weeks',
+        color: 'purple',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 1,
+        seoTitle: 'Global Multi-Warehouse ERP Case Study — ApexLogix | Taruna Technology',
+        seoDescription:
+          'How Taruna Technology built a custom multi-warehouse ERP for ApexLogix Global, achieving 99.7% inventory accuracy and 3.2x faster order fulfillment.',
+      },
+      {
+        title: 'AI-Powered Automated Billing & Revenue Intelligence Suite',
+        slug: 'ai-automated-billing-revenue-intelligence',
+        clientName: 'FinPulse Capital',
+        clientLogoUrl: '',
+        coverImageUrl: '',
+        industry: 'FinTech & SaaS',
+        summary:
+          'Replaced error-prone manual invoicing with an automated subscription billing engine and real-time CFO revenue forecasting dashboard.',
+        challenge:
+          'As FinPulse scaled past 2,500 B2B clients, tiered usage billing, GST/VAT compliance across jurisdictions, and failed-payment dunning overwhelmed their finance team.',
+        solution:
+          'Built a custom Billing & Revenue Management platform with automated tax rules, multi-gateway webhook reconciliation, smart retry workflows, and AI-driven MRR/churn forecasting.',
+        businessImpact:
+          'Recovered $480K+ in involuntary churn within the first year and reduced monthly financial close from 9 days to under 4 hours.',
+        researchNotes:
+          'Audited 18 months of historical payment gateway failure codes and designed idempotent ledger state machines to guarantee zero duplicate charges.',
+        metrics: [
+          { label: 'Monthly Close Time', value: '< 4 Hours' },
+          { label: 'Revenue Recovered', value: '$480K+' },
+          { label: 'Billing Errors', value: '0.01%' },
+        ],
+        technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Stripe API', 'Tailwind CSS'],
+        liveUrl: '',
+        timeline: '12 Weeks',
+        color: 'pink',
+        isFeatured: false,
+        isPublished: true,
+        sortOrder: 2,
+        seoTitle: 'AI Billing & Revenue Suite Case Study — FinPulse Capital | Taruna Technology',
+        seoDescription:
+          'Discover how Taruna Technology automated B2B subscription billing and revenue intelligence for FinPulse Capital, cutting monthly close to under 4 hours.',
+      },
+      {
+        title: 'Omnichannel Retail CRM & Field Sales Mobile App',
+        slug: 'omnichannel-retail-crm-mobile-app',
+        clientName: 'VerveMart Retail Group',
+        clientLogoUrl: '',
+        coverImageUrl: '',
+        industry: 'Retail & E-Commerce',
+        summary:
+          'Connected 140+ retail stores and 300 field representatives with an offline-first mobile CRM and centralized loyalty engine.',
+        challenge:
+          'Store managers and field reps lacked unified customer purchase history, leading to missed upsell opportunities and fragmented regional promotions.',
+        solution:
+          'Delivered a cross-platform mobile app with offline-first local sync, instant QR loyalty scanning, automated WhatsApp/SMS campaign triggers, and a live HQ command center.',
+        businessImpact:
+          'Boosted repeat customer retention by 38% and empowered field sales reps to close B2B restock orders 2.5x faster on the road.',
+        researchNotes:
+          'Field-tested prototype builds in low-connectivity retail basements to optimize SQLite-to-cloud conflict resolution.',
+        metrics: [
+          { label: 'Repeat Retention', value: '+38%' },
+          { label: 'Order Velocity', value: '2.5x' },
+          { label: 'Active Stores', value: '140+' },
+        ],
+        technologies: ['React Native', 'React', 'Express', 'PostgreSQL', 'Firebase'],
+        liveUrl: '',
+        timeline: '14 Weeks',
+        color: 'cyan',
+        isFeatured: false,
+        isPublished: true,
+        sortOrder: 3,
+        seoTitle: 'Omnichannel Retail CRM & Mobile App — VerveMart | Taruna Technology',
+        seoDescription:
+          'How Taruna Technology helped VerveMart Retail Group connect 140+ stores with an offline-first mobile CRM, boosting retention by 38%.',
+      },
     ]);
   }
 }

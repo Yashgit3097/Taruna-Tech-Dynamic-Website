@@ -27,6 +27,10 @@ export default function Footer({ settings, services = [], onNavigate }) {
         ? '/products'
         : lowerLabel === 'education' || href === '#education' || href === '/#education' || href === '#analytics' || href === '/#analytics'
         ? '/education'
+        : lowerLabel === 'blog' || href === '#blog' || href === '/blog'
+        ? '/blog'
+        : lowerLabel === 'projects' || href === '#projects' || href === '/projects'
+        ? '/projects'
         : lowerLabel === 'contact us' || href === '#contact' || href === '/contact'
         ? '/contact'
         : href.startsWith('#')

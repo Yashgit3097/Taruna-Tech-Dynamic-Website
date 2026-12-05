@@ -7,3 +7,5 @@ export * from './products.schema.js';
 export * from './education.schema.js';
 export * from './contact.schema.js';
 export * from './leads.schema.js';
+export * from './blog.schema.js';
+export * from './projects.schema.js';

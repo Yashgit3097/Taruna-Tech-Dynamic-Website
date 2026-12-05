@@ -67,7 +67,11 @@ export const api = {
   getAbout: () => request('/api/about'),
   getServices: () => request('/api/services'),
   getProducts: () => request('/api/products'),
+  getProjects: () => request('/api/projects'),
+  getProject: (slug) => request(`/api/projects/${encodeURIComponent(slug)}`),
   getEducation: () => request('/api/education'),
+  getBlog: () => request('/api/blog'),
+  getBlogPost: (slug) => request(`/api/blog/${encodeURIComponent(slug)}`),
   getContact: () => request('/api/contact'),
 
   // Public submissions
@@ -107,8 +111,26 @@ export const api = {
     request('/api/admin/services/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
   patchProductsSettings: (patch) =>
     request('/api/admin/products/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  getAdminProjects: () => request('/api/admin/projects'),
+  patchProjectsSettings: (patch) =>
+    request('/api/admin/projects/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  createProject: (payload) =>
+    request('/api/admin/projects', { method: 'POST', body: JSON.stringify(payload) }),
+  updateProject: (id, payload) =>
+    request(`/api/admin/projects/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteProject: (id) =>
+    request(`/api/admin/projects/${id}`, { method: 'DELETE' }),
   patchEducationSettings: (patch) =>
     request('/api/admin/education/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  getAdminBlog: () => request('/api/admin/blog'),
+  patchBlogSettings: (patch) =>
+    request('/api/admin/blog/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  createBlogPost: (payload) =>
+    request('/api/admin/blog', { method: 'POST', body: JSON.stringify(payload) }),
+  updateBlogPost: (id, payload) =>
+    request(`/api/admin/blog/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteBlogPost: (id) =>
+    request(`/api/admin/blog/${id}`, { method: 'DELETE' }),
   patchContact: (patch) =>
     request('/api/admin/contact', { method: 'PATCH', body: JSON.stringify(patch) }),
 

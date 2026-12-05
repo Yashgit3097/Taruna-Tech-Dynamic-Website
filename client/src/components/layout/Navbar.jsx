@@ -19,6 +19,12 @@ function normalizeHref(href, label = '') {
   if (lowerLabel === 'education' || href === '#education' || href === '/#education' || href === '#analytics' || href === '/#analytics') {
     return '/education';
   }
+  if (lowerLabel === 'blog' || href === '#blog' || href === '/blog') {
+    return '/blog';
+  }
+  if (lowerLabel === 'projects' || href === '#projects' || href === '/projects') {
+    return '/projects';
+  }
   if (lowerLabel === 'contact us' || href === '#contact' || href === '/contact') {
     return '/contact';
   }
@@ -77,7 +83,9 @@ export default function Navbar({ settings, onNavigate }) {
               (target === '/about' && location.pathname === '/about') ||
               (target === '/services' && location.pathname === '/services') ||
               (target === '/products' && location.pathname === '/products') ||
+              (target === '/projects' && (location.pathname === '/projects' || location.pathname.startsWith('/projects/'))) ||
               (target === '/education' && location.pathname === '/education') ||
+              (target === '/blog' && (location.pathname === '/blog' || location.pathname.startsWith('/blog/'))) ||
               (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1));
 
             return (

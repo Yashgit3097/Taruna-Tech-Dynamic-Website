@@ -15,16 +15,32 @@ export default function SeoHead({
   title,
   description,
   path = '/',
+  image = '',
+  type = 'website',
+  keywords = '',
+  structuredData = null,
   noIndex = false,
 }) {
   useEffect(() => {
     if (title) document.title = title;
     setMeta('name', 'description', description);
+    if (keywords) setMeta('name', 'keywords', keywords);
     setMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+
+    setMeta('property', 'og:type', type);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
+    setMeta('property', 'og:site_name', 'Taruna Technology');
+
+    setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
+
+    if (image) {
+      const absImage = image.startsWith('http') ? image : `${window.location.origin}${image}`;
+      setMeta('property', 'og:image', absImage);
+      setMeta('name', 'twitter:image', absImage);
+    }
 
     const canonicalUrl = `${window.location.origin}${path}`;
     setMeta('property', 'og:url', canonicalUrl);
@@ -35,7 +51,26 @@ export default function SeoHead({
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [title, description, path, noIndex]);
+
+    const ldId = 'seo-json-ld';
+    let ldScript = document.getElementById(ldId);
+    if (structuredData) {
+      if (!ldScript) {
+        ldScript = document.createElement('script');
+        ldScript.id = ldId;
+        ldScript.type = 'application/ld+json';
+        document.head.appendChild(ldScript);
+      }
+      ldScript.textContent = JSON.stringify(structuredData);
+    } else if (ldScript) {
+      ldScript.remove();
+    }
+
+    return () => {
+      const existing = document.getElementById(ldId);
+      if (existing) existing.remove();
+    };
+  }, [title, description, path, image, type, keywords, structuredData, noIndex]);
 
   return null;
 }

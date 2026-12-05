@@ -12,13 +12,17 @@ import {
 import { api, clearToken, diffPatch, resolveMediaUrl } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
 import SeoHead from '../../../components/common/SeoHead';
+import BlogPostsEditor from '../components/BlogPostsEditor';
+import ProjectsEditor from '../components/ProjectsEditor';
 
 const TABS = [
   { id: 'hero', label: 'Hero & Brand' },
   { id: 'about', label: 'About & Support' },
   { id: 'services', label: 'Services' },
   { id: 'products', label: 'Products' },
+  { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
+  { id: 'blog', label: 'Blog' },
   { id: 'why-stats', label: 'Why Choose & Stats' },
   { id: 'global', label: 'Global & Partners' },
   { id: 'analytics', label: 'Visitor Analytics' },
@@ -86,7 +90,9 @@ export default function AdminDashboard() {
         aboutRes,
         servicesRes,
         productsRes,
+        projectsRes,
         eduRes,
+        blogRes,
         contactRes,
         lRes,
         dRes,
@@ -96,7 +102,9 @@ export default function AdminDashboard() {
         api.getAbout(),
         api.getServices(),
         api.getProducts(),
+        api.getAdminProjects(),
         api.getEducation(),
+        api.getAdminBlog(),
         api.getContact(),
         api.getConsultations(),
         api.getDemoRequests(),
@@ -108,7 +116,9 @@ export default function AdminDashboard() {
         about: aboutRes.settings || {},
         services: servicesRes.settings || {},
         products: productsRes.settings || {},
+        projects: projectsRes.settings || {},
         education: eduRes.settings || {},
+        blog: blogRes.settings || {},
         contact: contactRes.settings || {},
       };
 
@@ -119,7 +129,9 @@ export default function AdminDashboard() {
         ...domainMap.about,
         ...domainMap.services,
         ...domainMap.products,
+        ...domainMap.projects,
         ...domainMap.education,
+        ...domainMap.blog,
         ...domainMap.contact,
       });
       setContent({
@@ -131,7 +143,9 @@ export default function AdminDashboard() {
         testimonials: homeRes.testimonials || [],
         services: servicesRes.services || [],
         products: productsRes.products || [],
+        projects: projectsRes.projects || [],
         courses: eduRes.courses || [],
+        blogPosts: blogRes.posts || [],
       });
       setLeads(lRes.consultations || []);
       setDemoRequests(dRes.demoRequests || []);
@@ -156,7 +170,9 @@ export default function AdminDashboard() {
         ['about', api.patchAbout],
         ['services', api.patchServicesSettings],
         ['products', api.patchProductsSettings],
+        ['projects', api.patchProjectsSettings],
         ['education', api.patchEducationSettings],
+        ['blog', api.patchBlogSettings],
         ['contact', api.patchContact],
       ];
 
@@ -208,7 +224,9 @@ export default function AdminDashboard() {
     try {
       if (resource === 'services') await api.createService(payload);
       else if (resource === 'products') await api.createProduct(payload);
+      else if (resource === 'projects') await api.createProject(payload);
       else if (resource === 'courses') await api.createCourse(payload);
+      else if (resource === 'blogPosts') await api.createBlogPost(payload);
       else await api.createHomeItem(resource, payload);
       await loadAll();
       notify('Item added!');
@@ -221,7 +239,9 @@ export default function AdminDashboard() {
     try {
       if (resource === 'services') await api.updateService(id, payload);
       else if (resource === 'products') await api.updateProduct(id, payload);
+      else if (resource === 'projects') await api.updateProject(id, payload);
       else if (resource === 'courses') await api.updateCourse(id, payload);
+      else if (resource === 'blogPosts') await api.updateBlogPost(id, payload);
       else await api.updateHomeItem(resource, id, payload);
       await loadAll();
       notify('Item updated!');
@@ -234,7 +254,9 @@ export default function AdminDashboard() {
     try {
       if (resource === 'services') await api.deleteService(id);
       else if (resource === 'products') await api.deleteProduct(id);
+      else if (resource === 'projects') await api.deleteProject(id);
       else if (resource === 'courses') await api.deleteCourse(id);
+      else if (resource === 'blogPosts') await api.deleteBlogPost(id);
       else await api.deleteHomeItem(resource, id);
       await loadAll();
       notify('Item deleted!');
@@ -918,6 +940,72 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {tab === 'projects' && (
+            <div className="space-y-6">
+              <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-xl font-bold text-white">Projects Page Hero &amp; Settings</h2>
+                  <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                    <Save className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-bold text-white">Projects Hero Background Video</p>
+                      <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /projects hero</p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" /> Upload Video
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(e.target.files?.[0], settings.projectsHeroBgVideoUrl, (url) =>
+                            setSettings((s) => ({ ...s, projectsHeroBgVideoUrl: url }))
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <Field
+                    label="Projects Hero Video URL"
+                    value={settings.projectsHeroBgVideoUrl}
+                    onChange={(v) => setSettings({ ...settings, projectsHeroBgVideoUrl: v })}
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Hero Badge" value={settings.projectsHeroBadge} onChange={(v) => setSettings({ ...settings, projectsHeroBadge: v })} />
+                  <Field label="Hero Title" value={settings.projectsHeroTitle} onChange={(v) => setSettings({ ...settings, projectsHeroTitle: v })} />
+                  <Field label="Hero Title Highlight" value={settings.projectsHeroTitleHighlight} onChange={(v) => setSettings({ ...settings, projectsHeroTitleHighlight: v })} />
+                </div>
+                <TextArea label="Hero Description" value={settings.projectsHeroDescription} onChange={(v) => setSettings({ ...settings, projectsHeroDescription: v })} rows={2} />
+
+                <div className="grid sm:grid-cols-3 gap-4 pt-3 border-t border-white/10">
+                  <Field label="Section Eyebrow" value={settings.projectsSectionEyebrow} onChange={(v) => setSettings({ ...settings, projectsSectionEyebrow: v })} />
+                  <Field label="Section Title" value={settings.projectsSectionTitle} onChange={(v) => setSettings({ ...settings, projectsSectionTitle: v })} />
+                  <Field label="Section Highlight" value={settings.projectsSectionTitleHighlight} onChange={(v) => setSettings({ ...settings, projectsSectionTitleHighlight: v })} />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                  <Field label="Bottom CTA Title" value={settings.projectsCtaTitle} onChange={(v) => setSettings({ ...settings, projectsCtaTitle: v })} />
+                  <Field label="Bottom CTA Subtitle" value={settings.projectsCtaSubtitle} onChange={(v) => setSettings({ ...settings, projectsCtaSubtitle: v })} />
+                </div>
+              </form>
+
+              <ProjectsEditor
+                items={content.projects || []}
+                onCreate={(p) => handleCreate('projects', p)}
+                onUpdate={(id, p) => handleUpdate('projects', id, p)}
+                onDelete={(id) => handleDelete('projects', id)}
+                onNotify={notify}
+              />
+            </div>
+          )}
+
           {tab === 'education' && (
             <div className="space-y-6">
               <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
@@ -994,6 +1082,84 @@ export default function AdminDashboard() {
                 onCreate={(p) => handleCreate('courses', p)}
                 onUpdate={(id, p) => handleUpdate('courses', id, p)}
                 onDelete={(id) => handleDelete('courses', id)}
+              />
+            </div>
+          )}
+
+          {tab === 'blog' && (
+            <div className="space-y-6">
+              <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-xl font-bold text-white">Blog Page Hero &amp; Settings</h2>
+                  <button type="submit" disabled={saving} className="btn-gradient px-5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
+                    <Save className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-xl bg-purple-500/[0.06] border border-purple-500/25 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-bold text-white">Blog Hero Background Video</p>
+                      <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /blog hero</p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-gradient text-xs font-bold text-white cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" /> Upload Video
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(e.target.files?.[0], settings.blogHeroBgVideoUrl, (url) =>
+                            setSettings((s) => ({ ...s, blogHeroBgVideoUrl: url }))
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <Field
+                    label="Blog Hero Video URL"
+                    value={settings.blogHeroBgVideoUrl}
+                    onChange={(v) => setSettings({ ...settings, blogHeroBgVideoUrl: v })}
+                  />
+                  {settings.blogHeroBgVideoUrl && (
+                    <video
+                      key={settings.blogHeroBgVideoUrl}
+                      src={resolveMediaUrl(settings.blogHeroBgVideoUrl)}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-36 object-cover rounded-xl border border-white/10"
+                    />
+                  )}
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <Field label="Hero Badge" value={settings.blogHeroBadge} onChange={(v) => setSettings({ ...settings, blogHeroBadge: v })} />
+                  <Field label="Hero Title" value={settings.blogHeroTitle} onChange={(v) => setSettings({ ...settings, blogHeroTitle: v })} />
+                  <Field label="Hero Title Highlight" value={settings.blogHeroTitleHighlight} onChange={(v) => setSettings({ ...settings, blogHeroTitleHighlight: v })} />
+                </div>
+                <TextArea label="Hero Description" value={settings.blogHeroDescription} onChange={(v) => setSettings({ ...settings, blogHeroDescription: v })} rows={2} />
+
+                <div className="grid sm:grid-cols-4 gap-4 pt-3 border-t border-white/10">
+                  <Field label="Featured Eyebrow" value={settings.blogFeaturedEyebrow} onChange={(v) => setSettings({ ...settings, blogFeaturedEyebrow: v })} />
+                  <Field label="Section Eyebrow" value={settings.blogSectionEyebrow} onChange={(v) => setSettings({ ...settings, blogSectionEyebrow: v })} />
+                  <Field label="Section Title" value={settings.blogSectionTitle} onChange={(v) => setSettings({ ...settings, blogSectionTitle: v })} />
+                  <Field label="Section Highlight" value={settings.blogSectionTitleHighlight} onChange={(v) => setSettings({ ...settings, blogSectionTitleHighlight: v })} />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                  <Field label="Bottom CTA Title" value={settings.blogCtaTitle} onChange={(v) => setSettings({ ...settings, blogCtaTitle: v })} />
+                  <Field label="Bottom CTA Subtitle" value={settings.blogCtaSubtitle} onChange={(v) => setSettings({ ...settings, blogCtaSubtitle: v })} />
+                </div>
+              </form>
+
+              <BlogPostsEditor
+                items={content.blogPosts || []}
+                onCreate={(p) => handleCreate('blogPosts', p)}
+                onUpdate={(id, p) => handleUpdate('blogPosts', id, p)}
+                onDelete={(id) => handleDelete('blogPosts', id)}
+                onNotify={notify}
               />
             </div>
           )}

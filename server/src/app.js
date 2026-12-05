@@ -13,6 +13,8 @@ import contactRoutes from './modules/contact/routes/contactRoutes.js';
 import consultationRoutes from './modules/consultations/routes/consultationRoutes.js';
 import demoRequestRoutes from './modules/demo-requests/routes/demoRequestRoutes.js';
 import mediaRoutes from './modules/media/routes/mediaRoutes.js';
+import blogRoutes from './modules/blog/routes/blogRoutes.js';
+import projectsRoutes from './modules/projects/routes/projectsRoutes.js';
 
 const app = express();
 
@@ -35,6 +37,8 @@ app.use('/api', contactRoutes);
 app.use('/api', consultationRoutes);
 app.use('/api', demoRequestRoutes);
 app.use('/api', mediaRoutes);
+app.use('/api', blogRoutes);
+app.use('/api', projectsRoutes);
 app.use(errorHandler);
 
 export default app;
