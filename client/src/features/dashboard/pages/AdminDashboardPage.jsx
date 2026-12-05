@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { api, clearToken, diffPatch } from '../../../app/api/apiClient';
+import { api, clearToken, diffPatch, resolveMediaUrl } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
 
 const TABS = [
@@ -411,7 +411,7 @@ export default function AdminDashboard() {
                 {settings.heroBgVideoUrl && (
                   <video
                     key={settings.heroBgVideoUrl}
-                    src={settings.heroBgVideoUrl}
+                    src={resolveMediaUrl(settings.heroBgVideoUrl)}
                     autoPlay
                     muted
                     loop
@@ -524,7 +524,7 @@ export default function AdminDashboard() {
                 {settings.aboutHeroBgVideoUrl && (
                   <video
                     key={settings.aboutHeroBgVideoUrl}
-                    src={settings.aboutHeroBgVideoUrl}
+                    src={resolveMediaUrl(settings.aboutHeroBgVideoUrl)}
                     autoPlay
                     muted
                     loop
@@ -618,7 +618,7 @@ export default function AdminDashboard() {
                   {settings.servicesHeroBgVideoUrl && (
                     <video
                       key={settings.servicesHeroBgVideoUrl}
-                      src={settings.servicesHeroBgVideoUrl}
+                      src={resolveMediaUrl(settings.servicesHeroBgVideoUrl)}
                       autoPlay
                       muted
                       loop
@@ -882,7 +882,7 @@ export default function AdminDashboard() {
                   {settings.productsHeroBgVideoUrl && (
                     <video
                       key={settings.productsHeroBgVideoUrl}
-                      src={settings.productsHeroBgVideoUrl}
+                      src={resolveMediaUrl(settings.productsHeroBgVideoUrl)}
                       autoPlay
                       muted
                       loop
@@ -954,7 +954,7 @@ export default function AdminDashboard() {
                   {settings.eduHeroBgVideoUrl && (
                     <video
                       key={settings.eduHeroBgVideoUrl}
-                      src={settings.eduHeroBgVideoUrl}
+                      src={resolveMediaUrl(settings.eduHeroBgVideoUrl)}
                       autoPlay
                       muted
                       loop

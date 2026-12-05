@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Layers, Search } from 'lucide-react';
-import { api } from '../../../app/api/apiClient';
+import { api, resolveMediaUrl } from '../../../app/api/apiClient';
 import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
@@ -83,7 +83,7 @@ export default function ServicesPage() {
           <>
             <video
               key={settings.servicesHeroBgVideoUrl}
-              src={settings.servicesHeroBgVideoUrl}
+              src={resolveMediaUrl(settings.servicesHeroBgVideoUrl)}
               autoPlay
               muted
               loop

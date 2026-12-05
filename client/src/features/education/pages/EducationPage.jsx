@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { api } from '../../../app/api/apiClient';
+import { api, resolveMediaUrl } from '../../../app/api/apiClient';
 import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
@@ -61,7 +61,7 @@ export default function EducationPage() {
         {settings.eduHeroBgVideoUrl ? (
           <video
             key={settings.eduHeroBgVideoUrl}
-            src={settings.eduHeroBgVideoUrl}
+            src={resolveMediaUrl(settings.eduHeroBgVideoUrl)}
             autoPlay
             muted
             loop

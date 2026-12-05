@@ -12,7 +12,7 @@ import {
   Zap,
   CheckCircle2,
 } from 'lucide-react';
-import { api } from '../../../app/api/apiClient';
+import { api, resolveMediaUrl } from '../../../app/api/apiClient';
 import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
@@ -110,8 +110,8 @@ export default function Home() {
         {settings.heroBgVideoUrl ? (
           <video
             key={settings.heroBgVideoUrl}
-            src={settings.heroBgVideoUrl}
-            poster={settings.heroBgPosterUrl || undefined}
+            src={resolveMediaUrl(settings.heroBgVideoUrl)}
+            poster={resolveMediaUrl(settings.heroBgPosterUrl) || undefined}
             autoPlay
             muted
             loop
@@ -409,7 +409,7 @@ export default function Home() {
                   className="glass-card rounded-2xl w-64 h-40 p-5 flex flex-col items-center justify-center gap-3 shrink-0"
                 >
                   {p.logoUrl ? (
-                    <img src={p.logoUrl} alt={p.name} className="h-14 w-auto object-contain rounded" />
+                    <img src={resolveMediaUrl(p.logoUrl)} alt={p.name} className="h-14 w-auto object-contain rounded" />
                   ) : (
                     <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/30 to-pink-500/30 border border-white/10 flex items-center justify-center font-display font-bold text-lg text-white">
                       {p.name.slice(0, 2).toUpperCase()}
@@ -432,7 +432,7 @@ export default function Home() {
                   className="glass-card rounded-2xl w-64 h-40 p-5 flex flex-col items-center justify-center gap-3 shrink-0"
                 >
                   {p.logoUrl ? (
-                    <img src={p.logoUrl} alt={p.name} className="h-14 w-auto object-contain rounded" />
+                    <img src={resolveMediaUrl(p.logoUrl)} alt={p.name} className="h-14 w-auto object-contain rounded" />
                   ) : (
                     <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center font-display font-bold text-lg text-white">
                       {p.name.slice(0, 2).toUpperCase()}

@@ -1,4 +1,12 @@
+import { env } from '../../config/env';
+
 const TOKEN_KEY = 'taruna_admin_token';
+
+export function resolveMediaUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('/uploads/')) return `${env.apiBaseUrl}${url}`;
+  return url;
+}
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -40,7 +48,8 @@ async function request(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const url = path.startsWith('http') ? path : `${env.apiBaseUrl}${path}`;
+  const res = await fetch(url, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && token) {

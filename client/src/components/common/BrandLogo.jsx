@@ -1,3 +1,5 @@
+import { resolveMediaUrl } from '../../app/api/apiClient';
+
 export function CircuitTMark({ className = 'w-10 h-10' }) {
   return (
     <svg viewBox="0 0 64 72" fill="none" className={className} aria-hidden="true">
@@ -63,7 +65,7 @@ export default function BrandLogo({
   if (logoUrl) {
     return (
       <div className="flex items-center gap-3">
-        <img src={logoUrl} alt={brandName} className={compact ? 'h-9 w-auto object-contain' : 'h-12 w-auto object-contain'} />
+        <img src={resolveMediaUrl(logoUrl)} alt={brandName} className={compact ? 'h-9 w-auto object-contain' : 'h-12 w-auto object-contain'} />
       </div>
     );
   }
