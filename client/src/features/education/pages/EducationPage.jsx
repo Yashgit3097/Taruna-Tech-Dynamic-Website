@@ -6,6 +6,7 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines } from '../../../components/ui/BackgroundEffects';
 import { Reveal } from '../../../components/ui/Reveal';
 import SpotlightCourseCard from '../components/SpotlightCourseCard';
@@ -54,7 +55,13 @@ export default function EducationPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="Education & IT Training — Taruna Technology | MERN, AI/ML, Mobile & Cloud"
+        description="Industry-aligned IT training courses at TarunaTech Education: Full Stack MERN, AI/ML, Mobile App Dev, Frontend, Backend, React.js, Data Analysis, and UI/UX Design."
+        path="/education"
+      />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 1. EDUCATION HERO + INTERACTIVE TERMINAL */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -264,6 +271,7 @@ export default function EducationPage() {
           </div>
         </Reveal>
       </section>
+      </main>
 
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
 

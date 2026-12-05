@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { api, clearToken, diffPatch, resolveMediaUrl } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
+import SeoHead from '../../../components/common/SeoHead';
 
 const TABS = [
   { id: 'hero', label: 'Hero & Brand' },
@@ -189,13 +190,13 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleFileUpload(file, onUrl) {
+  async function handleFileUpload(file, previousUrl, onUrl) {
     if (!file) return;
     setUploadingField('uploading');
     try {
-      const res = await api.uploadFile(file);
+      const res = await api.uploadFile(file, previousUrl);
       onUrl(res.url);
-      notify('Media uploaded! Click Save Changes to persist.');
+      notify('Media uploaded (old file removed)! Click Save Changes to persist.');
     } catch (err) {
       notify(`Upload error: ${err.message}`);
     } finally {
@@ -257,6 +258,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200">
+      <SeoHead title="Admin CMS — Taruna Technology" description="Admin CMS Dashboard" path="/admin" noIndex />
       {/* Top Bar */}
       <header className="sticky top-0 z-40 bg-[#0b091e]/90 backdrop-blur-xl border-b border-purple-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -366,7 +368,7 @@ export default function AdminDashboard() {
                       accept="image/*"
                       className="hidden"
                       onChange={(e) =>
-                        handleFileUpload(e.target.files?.[0], (url) =>
+                        handleFileUpload(e.target.files?.[0], settings.logoUrl, (url) =>
                           setSettings((s) => ({ ...s, logoUrl: url }))
                         )
                       }
@@ -396,7 +398,7 @@ export default function AdminDashboard() {
                       accept="video/mp4,video/webm"
                       className="hidden"
                       onChange={(e) =>
-                        handleFileUpload(e.target.files?.[0], (url) =>
+                        handleFileUpload(e.target.files?.[0], settings.heroBgVideoUrl, (url) =>
                           setSettings((s) => ({ ...s, heroBgVideoUrl: url }))
                         )
                       }
@@ -509,7 +511,7 @@ export default function AdminDashboard() {
                       accept="video/mp4,video/webm"
                       className="hidden"
                       onChange={(e) =>
-                        handleFileUpload(e.target.files?.[0], (url) =>
+                        handleFileUpload(e.target.files?.[0], settings.aboutHeroBgVideoUrl, (url) =>
                           setSettings((s) => ({ ...s, aboutHeroBgVideoUrl: url }))
                         )
                       }
@@ -603,7 +605,7 @@ export default function AdminDashboard() {
                         accept="video/mp4,video/webm"
                         className="hidden"
                         onChange={(e) =>
-                          handleFileUpload(e.target.files?.[0], (url) =>
+                          handleFileUpload(e.target.files?.[0], settings.servicesHeroBgVideoUrl, (url) =>
                             setSettings((s) => ({ ...s, servicesHeroBgVideoUrl: url }))
                           )
                         }
@@ -867,7 +869,7 @@ export default function AdminDashboard() {
                         accept="video/mp4,video/webm"
                         className="hidden"
                         onChange={(e) =>
-                          handleFileUpload(e.target.files?.[0], (url) =>
+                          handleFileUpload(e.target.files?.[0], settings.productsHeroBgVideoUrl, (url) =>
                             setSettings((s) => ({ ...s, productsHeroBgVideoUrl: url }))
                           )
                         }
@@ -939,7 +941,7 @@ export default function AdminDashboard() {
                         accept="video/mp4,video/webm"
                         className="hidden"
                         onChange={(e) =>
-                          handleFileUpload(e.target.files?.[0], (url) =>
+                          handleFileUpload(e.target.files?.[0], settings.eduHeroBgVideoUrl, (url) =>
                             setSettings((s) => ({ ...s, eduHeroBgVideoUrl: url }))
                           )
                         }

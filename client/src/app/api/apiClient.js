@@ -86,9 +86,12 @@ export const api = {
       body: JSON.stringify({ currentPassword, newPassword }),
     }),
 
-  // Media upload
-  uploadFile: (file) => {
+  // Media upload (optionally deletes previous /uploads/ file when replacing)
+  uploadFile: (file, previousUrl = '') => {
     const formData = new FormData();
+    if (previousUrl) {
+      formData.append('previousUrl', previousUrl);
+    }
     formData.append('file', file);
     return request('/api/admin/upload', { method: 'POST', body: formData });
   },

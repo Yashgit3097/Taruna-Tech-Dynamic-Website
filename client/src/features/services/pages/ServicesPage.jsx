@@ -6,6 +6,7 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
 import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
@@ -75,7 +76,13 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="IT Services & Solutions — Taruna Technology | ERP, CRM, Mobile & Web"
+        description="Explore end-to-end IT services from Taruna Technology: customized software, mobile apps, ERP, CRM, SEO marketing, web hosting, and agile product delivery."
+        path="/services"
+      />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 1. SERVICES HERO + LIVE PERFORMANCE CARD */}
       <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -409,6 +416,7 @@ export default function ServicesPage() {
           </div>
         </Reveal>
       </section>
+      </main>
 
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>

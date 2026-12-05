@@ -5,6 +5,7 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines, ParticleConstellation } from '../../../components/ui/BackgroundEffects';
 import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
@@ -43,7 +44,13 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="About Us — Taruna Technology | Digital Transformation & Custom Software"
+        description="Learn how Taruna Technology delivers custom software development, intuitive UX/UI design, and scalable cloud solutions across India, USA, UK, UAE, Germany & Singapore."
+        path="/about"
+      />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 1. ABOUT HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -244,6 +251,7 @@ export default function AboutPage() {
           </div>
         </Reveal>
       </section>
+      </main>
 
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>

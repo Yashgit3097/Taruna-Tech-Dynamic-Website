@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, MessageSquare, Phone } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
+import ConsultationModal from '../feedback/ConsultationModal';
 
 export default function Footer({ settings, services = [], onNavigate }) {
+  const [consultOpen, setConsultOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -152,11 +155,11 @@ export default function Footer({ settings, services = [], onNavigate }) {
       </footer>
 
       {/* FLOATING CONSULTATION BUTTON */}
-      <a
-        href="/#consultation"
-        onClick={(e) => go(e, '/#consultation')}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 group"
-        aria-label="Consultation"
+      <button
+        type="button"
+        onClick={() => setConsultOpen(true)}
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 group cursor-pointer"
+        aria-label="Open Consultation Form"
       >
         <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-[#120f28] border border-white/10 text-xs font-semibold text-white shadow-lg">
           Consultation
@@ -164,7 +167,9 @@ export default function Footer({ settings, services = [], onNavigate }) {
         <span className="w-12 h-12 rounded-full btn-gradient flex items-center justify-center text-white shadow-xl shadow-purple-500/30 group-hover:scale-110 transition-transform">
           <MessageSquare className="w-5 h-5" />
         </span>
-      </a>
+      </button>
+
+      <ConsultationModal open={consultOpen} onClose={() => setConsultOpen(false)} services={services} />
     </>
   );
 }

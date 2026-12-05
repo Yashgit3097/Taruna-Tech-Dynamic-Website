@@ -6,6 +6,7 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 import RequestDemoModal from '../components/RequestDemoModal';
@@ -83,7 +84,13 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="Software Products — Taruna Technology | ERP, CRM, Billing & Custom Apps"
+        description="Ready-to-deploy enterprise software products built for scale: ERP Solutions, CRM Solutions, Billing System, Customized Software, and Dynamic Websites."
+        path="/products"
+      />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 1. PRODUCTS HERO SECTION */}
       <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
@@ -274,6 +281,7 @@ export default function ProductsPage() {
           </div>
         </Reveal>
       </section>
+      </main>
 
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
 

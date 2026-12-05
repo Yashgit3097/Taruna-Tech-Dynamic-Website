@@ -18,6 +18,7 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
@@ -81,7 +82,13 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="Contact Us — Taruna Technology | Get Your IT Quote Today"
+        description="Contact Taruna Technology for custom software, ERP, CRM, mobile app, and AI consultancy. Offices in Vadodara (India) and Houston (USA)."
+        path="/contact"
+      />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 1. CONTACT HERO + 2x2 GLOWING STATS */}
       <section className="relative pt-32 pb-20 overflow-hidden">
@@ -413,6 +420,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>

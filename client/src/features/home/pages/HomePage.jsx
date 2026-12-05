@@ -8,6 +8,7 @@ import {
   Mail,
   Phone,
   Send,
+  ShieldCheck,
   Star,
   Zap,
   CheckCircle2,
@@ -17,20 +18,53 @@ import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
+import SeoHead from '../../../components/common/SeoHead';
 import { CircuitTMark } from '../../../components/common/BrandLogo';
 import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
 const COLOR_STYLES = {
-  purple: { bg: 'bg-purple-500/15 text-purple-400', link: 'text-purple-400' },
-  blue: { bg: 'bg-blue-500/15 text-blue-400', link: 'text-blue-400' },
-  pink: { bg: 'bg-pink-500/15 text-pink-400', link: 'text-pink-400' },
-  emerald: { bg: 'bg-emerald-500/15 text-emerald-400', link: 'text-emerald-400' },
-  amber: { bg: 'bg-amber-500/15 text-amber-400', link: 'text-amber-400' },
-  cyan: { bg: 'bg-cyan-500/15 text-cyan-400', link: 'text-cyan-400' },
-  violet: { bg: 'bg-violet-500/15 text-violet-400', link: 'text-violet-400' },
-  sky: { bg: 'bg-sky-500/15 text-sky-400', link: 'text-sky-400' },
+  purple: {
+    bg: 'bg-purple-500/15 text-purple-400',
+    link: 'text-purple-400',
+    hover: 'hover:border-purple-400/50 hover:shadow-[0_12px_40px_-10px_rgba(168,85,247,0.35)]',
+  },
+  blue: {
+    bg: 'bg-blue-500/15 text-blue-400',
+    link: 'text-blue-400',
+    hover: 'hover:border-blue-400/50 hover:shadow-[0_12px_40px_-10px_rgba(59,130,246,0.35)]',
+  },
+  pink: {
+    bg: 'bg-pink-500/15 text-pink-400',
+    link: 'text-pink-400',
+    hover: 'hover:border-pink-400/50 hover:shadow-[0_12px_40px_-10px_rgba(236,72,153,0.35)]',
+  },
+  emerald: {
+    bg: 'bg-emerald-500/15 text-emerald-400',
+    link: 'text-emerald-400',
+    hover: 'hover:border-emerald-400/50 hover:shadow-[0_12px_40px_-10px_rgba(16,185,129,0.35)]',
+  },
+  amber: {
+    bg: 'bg-amber-500/15 text-amber-400',
+    link: 'text-amber-400',
+    hover: 'hover:border-amber-400/50 hover:shadow-[0_12px_40px_-10px_rgba(245,158,11,0.35)]',
+  },
+  cyan: {
+    bg: 'bg-cyan-500/15 text-cyan-400',
+    link: 'text-cyan-400',
+    hover: 'hover:border-cyan-400/50 hover:shadow-[0_12px_40px_-10px_rgba(6,182,212,0.35)]',
+  },
+  violet: {
+    bg: 'bg-violet-500/15 text-violet-400',
+    link: 'text-violet-400',
+    hover: 'hover:border-violet-400/50 hover:shadow-[0_12px_40px_-10px_rgba(139,92,246,0.35)]',
+  },
+  sky: {
+    bg: 'bg-sky-500/15 text-sky-400',
+    link: 'text-sky-400',
+    hover: 'hover:border-sky-400/50 hover:shadow-[0_12px_40px_-10px_rgba(14,165,233,0.35)]',
+  },
 };
 
 export default function Home() {
@@ -102,8 +136,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
+      <SeoHead
+        title="Taruna Technology — Custom ERP, Software, Mobile Apps & AI Solutions"
+        description="Taruna Technology helps businesses build faster and scale effortlessly with custom ERPs, mobile apps, CRM, web solutions, and intelligent AI software across 35+ countries."
+        path="/"
+      />
       {/* 1. NAVBAR */}
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <main>
 
       {/* 2. HERO SECTION */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -162,7 +202,7 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={300}>
-            <div className="mt-14 pt-6 border-t border-white/10 max-w-xl mx-auto flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-300">
+            <div className="mt-14 pt-6 border-t border-white/10 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm text-slate-300">
               <span className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-purple-400" />
                 {settings.heroBottomStat1}
@@ -171,6 +211,11 @@ export default function Home() {
               <span className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-pink-400" />
                 {settings.heroBottomStat2}
+              </span>
+              <span className="text-white/20">|</span>
+              <span className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                99.8% Client Satisfaction
               </span>
             </div>
           </Reveal>
@@ -299,7 +344,7 @@ export default function Home() {
               const style = COLOR_STYLES[svc.color] || COLOR_STYLES.purple;
               return (
                 <Reveal key={svc.id} delay={(idx % 4) * 80}>
-                  <div className="glass-card rounded-2xl p-6 h-full flex flex-col justify-between group hover:-translate-y-1">
+                  <div className={`glass-card rounded-2xl p-6 h-full flex flex-col justify-between group hover:-translate-y-1 ${style.hover}`}>
                     <div>
                       <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5`}>
                         <IconResolver name={svc.icon} className="w-5 h-5" />
@@ -797,6 +842,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* 13. FOOTER */}
       <Footer settings={{ ...brand, ...contact }} services={services} onNavigate={navigateWithLoader} />

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Lock, User, ArrowLeft } from 'lucide-react';
 import { api, setToken } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
+import SeoHead from '../../../components/common/SeoHead';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-[#070615] flex flex-col items-center justify-center px-4 relative overflow-hidden">
+      <SeoHead title="Admin Login — Taruna Technology" description="Admin CMS login" path="/admin/login" noIndex />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.18),transparent_55%)] pointer-events-none" />
 
       <div className="w-full max-w-md glass-card rounded-2xl p-8 relative z-10">
