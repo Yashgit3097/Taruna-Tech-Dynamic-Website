@@ -1,4 +1,5 @@
 import { AppError } from '../../../common/errors/AppError.js';
+import { resendService } from '../../../common/email/resendService.js';
 import { demoRequestRepository } from '../repositories/demoRequestRepository.js';
 
 export const demoRequestService = {
@@ -6,7 +7,7 @@ export const demoRequestService = {
     if (!productName || !fullName || !email || !phone) {
       throw new AppError('Product, full name, email, and phone number are required', 400);
     }
-    return demoRequestRepository.create({
+    const created = await demoRequestRepository.create({
       productName: productName.trim(),
       fullName: fullName.trim(),
       email: email.trim(),
@@ -14,6 +15,8 @@ export const demoRequestService = {
       companyName: companyName?.trim() || '',
       message: message?.trim() || '',
     });
+    resendService.notifyDemoRequest(created);
+    return created;
   },
   getAll() {
     return demoRequestRepository.findAll();

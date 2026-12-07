@@ -3,6 +3,7 @@ import path from 'path';
 import zlib from 'zlib';
 import { promisify } from 'util';
 import { AppError } from '../../../common/errors/AppError.js';
+import { resendService } from '../../../common/email/resendService.js';
 import { buildPartialPatch } from '../../../common/utils/patchHelper.js';
 import { resumeUploadDir } from '../../../common/middleware/uploadMiddleware.js';
 import { careersRepository } from '../repositories/careersRepository.js';
@@ -103,7 +104,7 @@ export const careersService = {
 
     await fs.promises.writeFile(destPath, finalBuffer);
 
-    return careersRepository.createApplication({
+    const created = await careersRepository.createApplication({
       jobId: jobId ? Number(jobId) : null,
       jobTitle: jobTitle.trim(),
       fullName: fullName.trim(),
@@ -119,6 +120,9 @@ export const careersService = {
       isCompressed: useCompressed,
       status: 'new',
     });
+
+    resendService.notifyCareerApplication(created, file.buffer);
+    return created;
   },
 
   async updateApplicationStatus(id, status) {

@@ -1,4 +1,5 @@
 import { AppError } from '../../../common/errors/AppError.js';
+import { resendService } from '../../../common/email/resendService.js';
 import { consultationRepository } from '../repositories/consultationRepository.js';
 
 export const consultationService = {
@@ -6,13 +7,15 @@ export const consultationService = {
     if (!fullName || !email) {
       throw new AppError('Full name and email are required', 400);
     }
-    return consultationRepository.create({
+    const created = await consultationRepository.create({
       fullName: fullName.trim(),
       email: email.trim(),
       phone: phone?.trim() || '',
       service: service?.trim() || '',
       message: message?.trim() || '',
     });
+    resendService.notifyConsultationLead(created);
+    return created;
   },
   getAll() {
     return consultationRepository.findAll();
