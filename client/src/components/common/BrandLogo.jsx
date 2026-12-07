@@ -64,28 +64,22 @@ export default function BrandLogo({
 }) {
   if (logoUrl) {
     return (
-      <div
-        className={`relative inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-purple-500/15 via-white/[0.08] to-pink-500/15 border border-purple-400/25 backdrop-blur-md shadow-[0_0_22px_rgba(168,85,247,0.22)] hover:border-purple-400/45 hover:shadow-[0_0_28px_rgba(236,72,153,0.3)] transition-all duration-300 ${
-          compact ? 'px-3 py-1.5' : 'px-4 py-2'
-        }`}
-      >
+      <div className="inline-flex items-center justify-center">
         <img
           src={resolveMediaUrl(logoUrl)}
           alt={brandName}
-          className={compact ? 'h-11 sm:h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]' : 'h-14 sm:h-16 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'}
+          className={
+            compact
+              ? 'h-11 sm:h-12 w-auto object-contain'
+              : 'h-14 sm:h-16 w-auto object-contain'
+          }
         />
       </div>
     );
   }
 
   return (
-    <div
-      className={`inline-flex items-center gap-3 select-none ${
-        compact
-          ? 'px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-500/12 via-white/[0.05] to-blue-500/12 border border-purple-400/20 backdrop-blur-md shadow-[0_0_20px_rgba(168,85,247,0.18)] hover:border-purple-400/40 transition-all duration-300'
-          : ''
-      }`}
-    >
+    <div className="inline-flex items-center gap-3 select-none">
       <CircuitTMark className={compact ? 'w-11 h-12' : 'w-12 h-14'} />
       <div className="flex flex-col leading-none">
         <span
