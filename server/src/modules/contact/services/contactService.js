@@ -11,6 +11,8 @@ const ALLOWED_KEYS = [
   'contactMapEmbedUrl',
   'contactMapLinkUrl',
   'contactOfficeHours',
+  'termsOfService',
+  'privacyPolicy',
 ];
 
 export const contactService = {

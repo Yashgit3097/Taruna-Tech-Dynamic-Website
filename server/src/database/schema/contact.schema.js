@@ -1,4 +1,4 @@
-import { integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
 export const contactSettings = pgTable('contact_settings', {
   id: integer('id').primaryKey().default(1),
@@ -11,5 +11,7 @@ export const contactSettings = pgTable('contact_settings', {
   contactMapEmbedUrl: text('contact_map_embed_url').notNull(),
   contactMapLinkUrl: text('contact_map_link_url').notNull(),
   contactOfficeHours: text('contact_office_hours').notNull(),
+  termsOfService: jsonb('terms_of_service').notNull().default({}),
+  privacyPolicy: jsonb('privacy_policy').notNull().default({}),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });

@@ -31,6 +31,12 @@ export async function seedDatabase() {
   await db.execute(
     sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '{}'::jsonb`
   );
+  await db.execute(
+    sql`ALTER TABLE contact_settings ADD COLUMN IF NOT EXISTS terms_of_service jsonb NOT NULL DEFAULT '{}'::jsonb`
+  );
+  await db.execute(
+    sql`ALTER TABLE contact_settings ADD COLUMN IF NOT EXISTS privacy_policy jsonb NOT NULL DEFAULT '{}'::jsonb`
+  );
 
   // 1. Admin (admin / 123456)
   const [{ value: adminCount }] = await db.select({ value: count() }).from(admins);

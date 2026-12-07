@@ -3,9 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, MessageSquare, Phone } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import ConsultationModal from '../feedback/ConsultationModal';
+import LegalModal from '../feedback/LegalModal';
 
 export default function Footer({ settings, services = [], onNavigate }) {
   const [consultOpen, setConsultOpen] = useState(false);
+  const [legalType, setLegalType] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -161,12 +163,20 @@ export default function Footer({ settings, services = [], onNavigate }) {
               • {settings.footerTagline} •
             </span>
             <div className="flex items-center gap-4">
-              <a href="/" onClick={(e) => go(e, '/')} className="hover:text-slate-300">
+              <button
+                type="button"
+                onClick={() => setLegalType('privacy')}
+                className="hover:text-slate-300 transition-colors cursor-pointer"
+              >
                 Privacy Policy
-              </a>
-              <a href="/" onClick={(e) => go(e, '/')} className="hover:text-slate-300">
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalType('terms')}
+                className="hover:text-slate-300 transition-colors cursor-pointer"
+              >
                 Terms of Service
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -188,6 +198,7 @@ export default function Footer({ settings, services = [], onNavigate }) {
       </button>
 
       <ConsultationModal open={consultOpen} onClose={() => setConsultOpen(false)} services={services} />
+      {legalType && <LegalModal type={legalType} settings={settings} onClose={() => setLegalType(null)} />}
     </>
   );
 }

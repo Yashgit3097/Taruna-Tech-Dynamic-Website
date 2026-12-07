@@ -43,7 +43,7 @@ function normalizeHref(href, label = '') {
   return href;
 }
 
-export default function Navbar({ settings, onNavigate }) {
+export default function Navbar({ settings, onNavigate, onApplyNow }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -70,7 +70,7 @@ export default function Navbar({ settings, onNavigate }) {
       (target === '/services' && (location.pathname === '/services' || location.pathname.startsWith('/services/'))) ||
       (target === '/products' && location.pathname === '/products') ||
       (target === '/projects' && (location.pathname === '/projects' || location.pathname.startsWith('/projects/'))) ||
-      (target === '/education' && location.pathname === '/education') ||
+      (target === '/education' && (location.pathname === '/education' || location.pathname.startsWith('/education/'))) ||
       (target === '/global' && location.pathname === '/global') ||
       (target === '/blog' && (location.pathname === '/blog' || location.pathname.startsWith('/blog/'))) ||
       (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1))
@@ -105,6 +105,7 @@ export default function Navbar({ settings, onNavigate }) {
   }
 
   const navLinks = settings.navLinks || [];
+  const isEducationPage = location.pathname === '/education' || location.pathname.startsWith('/education/');
 
   return (
     <>
@@ -145,6 +146,21 @@ export default function Navbar({ settings, onNavigate }) {
 
           {/* Desktop CTA + Mobile Hamburger */}
           <div className="flex items-center gap-2.5 shrink-0">
+            {isEducationPage && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (onApplyNow) {
+                    onApplyNow();
+                  } else {
+                    handleNavClick({ preventDefault: () => {} }, '/education#courses-grid', 'Education');
+                  }
+                }}
+                className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 px-4 lg:px-5 py-2.5 rounded-lg text-xs lg:text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+              >
+                Apply Now
+              </button>
+            )}
             <a
               href="/contact"
               onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}
@@ -225,6 +241,22 @@ export default function Navbar({ settings, onNavigate }) {
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-3">
+              {isEducationPage && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    if (onApplyNow) {
+                      onApplyNow();
+                    } else {
+                      handleNavClick({ preventDefault: () => {} }, '/education#courses-grid', 'Education');
+                    }
+                  }}
+                  className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 px-5 py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 cursor-pointer"
+                >
+                  Apply Now <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
               <a
                 href="/contact"
                 onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}

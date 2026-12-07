@@ -72,7 +72,11 @@ export default function CourseDetailPage() {
         description={course.description}
         path={`/education/${detail.slug}`}
       />
-      <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <Navbar
+        settings={brand}
+        onNavigate={navigateWithLoader}
+        onApplyNow={() => setEnrollOpen(true)}
+      />
 
       <main>
         {/* 1. HERO SECTION */}

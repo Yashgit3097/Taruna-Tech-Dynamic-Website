@@ -33,6 +33,7 @@ import SeoHead from '../../../components/common/SeoHead';
 import BlogPostsEditor from '../components/BlogPostsEditor';
 import ProjectsEditor from '../components/ProjectsEditor';
 import CoursesEditor from '../components/CoursesEditor';
+import LegalPoliciesEditor from '../components/LegalPoliciesEditor';
 import AdminOverview from '../components/AdminOverview';
 import AdminSectionBanner from '../components/AdminSectionBanner';
 import AdminSearchBar from '../components/AdminSearchBar';
@@ -1115,6 +1116,7 @@ export default function AdminDashboard() {
               </div>
               <Field label="Google Maps Embed Iframe URL" value={settings.contactMapEmbedUrl} onChange={(v) => setSettings({ ...settings, contactMapEmbedUrl: v })} />
               <TextArea label="Footer Description" value={settings.footerDescription} onChange={(v) => setSettings({ ...settings, footerDescription: v })} />
+              <LegalPoliciesEditor settings={settings} onChange={setSettings} />
             </form>
           )}
 

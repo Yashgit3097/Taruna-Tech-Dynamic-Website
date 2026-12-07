@@ -61,7 +61,11 @@ export default function EducationPage() {
         description="Industry-aligned IT training courses at TarunaTech Education: Full Stack MERN, AI/ML, Mobile App Dev, Frontend, Backend, React.js, Data Analysis, and UI/UX Design."
         path="/education"
       />
-      <Navbar settings={brand} onNavigate={navigateWithLoader} />
+      <Navbar
+        settings={brand}
+        onNavigate={navigateWithLoader}
+        onApplyNow={() => setSelectedCourse({ title: courses[0]?.title || 'IT Training Program' })}
+      />
       <main>
 
       {/* 1. EDUCATION HERO + INTERACTIVE TERMINAL */}
