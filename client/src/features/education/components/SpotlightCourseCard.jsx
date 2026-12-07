@@ -85,14 +85,23 @@ export default function SpotlightCourseCard({ course, onExplore }) {
   return (
     <div
       ref={cardRef}
+      role="button"
+      tabIndex={0}
+      onClick={() => onExplore?.(course)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onExplore?.(course);
+        }
+      }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         boxShadow: hovered ? theme.shadow : 'none',
-        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
+        transform: hovered ? 'translateY(-6px) scale(1.03)' : 'translateY(0) scale(1)',
       }}
-      className="relative rounded-2xl bg-[#100d24]/80 backdrop-blur-xl border border-white/10 p-6 h-full flex flex-col justify-between overflow-hidden transition-all duration-300 group"
+      className="relative rounded-2xl bg-[#100d24]/80 backdrop-blur-xl border border-white/10 p-6 h-full flex flex-col justify-between overflow-hidden transition-all duration-300 group cursor-pointer"
     >
       {/* Mouse-tracking glossy radial spotlight */}
       <div
@@ -149,13 +158,11 @@ export default function SpotlightCourseCard({ course, onExplore }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => onExplore(course)}
-        className={`relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold ${theme.link} group-hover:gap-2.5 transition-all cursor-pointer`}
+      <span
+        className={`relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold ${theme.link} group-hover:gap-2.5 transition-all`}
       >
         Explore Course <ArrowRight className="w-3.5 h-3.5" />
-      </button>
+      </span>
     </div>
   );
 }
