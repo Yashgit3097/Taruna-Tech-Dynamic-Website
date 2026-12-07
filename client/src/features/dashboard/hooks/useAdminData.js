@@ -74,6 +74,11 @@ export function useAdminTabData(activeTab) {
 
   const isTabInitialLoading = needed.some((d) => queryMap[d]?.isLoading && !queryMap[d]?.data);
   const isTabFetching = needed.some((d) => queryMap[d]?.isFetching);
+  const failedQuery = needed.map((d) => queryMap[d]).find((q) => q?.isError);
+  const tabError = failedQuery?.error || null;
+  const refetchTab = () => {
+    needed.forEach((d) => queryMap[d]?.refetch());
+  };
 
   // Optimistic mutation for consultation lead status
   const updateLeadStatusMutation = useMutation({
@@ -206,6 +211,8 @@ export function useAdminTabData(activeTab) {
     demoRequests: demosQ.data?.demoRequests || [],
     isTabInitialLoading,
     isTabFetching,
+    tabError,
+    refetchTab,
     invalidateDomain,
     updateLeadStatus: (id, status) => updateLeadStatusMutation.mutateAsync({ id, status }),
     deleteLead: (id) => deleteLeadMutation.mutateAsync(id),
