@@ -29,5 +29,6 @@ export const courses = pgTable('courses', {
   icon: text('icon').notNull().default('Code2'),
   color: text('color').notNull().default('purple'),
   tags: jsonb('tags').notNull().default([]),
+  details: jsonb('details').notNull().default({}),
   sortOrder: integer('sort_order').notNull().default(0),
 });

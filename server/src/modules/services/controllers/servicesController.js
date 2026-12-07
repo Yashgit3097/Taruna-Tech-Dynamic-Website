@@ -8,6 +8,13 @@ export const servicesController = {
       next(err);
     }
   },
+  async getBySlug(req, res, next) {
+    try {
+      res.json(await servicesService.getBySlug(req.params.slug));
+    } catch (err) {
+      next(err);
+    }
+  },
   async patchSettings(req, res, next) {
     try {
       res.json({ settings: await servicesService.patchSettings(req.body) });

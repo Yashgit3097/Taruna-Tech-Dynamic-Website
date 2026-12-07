@@ -41,36 +41,42 @@ function Input({ label, value, onChange, type = 'text', placeholder = '' }) {
   );
 }
 
-export default function ProjectsEditor({ items = [], onCreate, onUpdate, onDelete, onNotify }) {
-  const [editingId, setEditingId] = useState(null);
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+function buildDraftFromProject(proj) {
+  if (!proj) return EMPTY_DRAFT;
+  return {
+    title: proj.title || '',
+    slug: proj.slug || '',
+    clientName: proj.clientName || '',
+    industry: proj.industry || 'Enterprise Software',
+    timeline: proj.timeline || '12 Weeks',
+    liveUrl: proj.liveUrl || '',
+    color: proj.color || 'purple',
+    sortOrder: proj.sortOrder ?? 0,
+    isFeatured: Boolean(proj.isFeatured),
+    isPublished: proj.isPublished !== false,
+    clientLogoUrl: proj.clientLogoUrl || '',
+    coverImageUrl: proj.coverImageUrl || '',
+    summary: proj.summary || '',
+    challenge: proj.challenge || '',
+    solution: proj.solution || '',
+    businessImpact: proj.businessImpact || '',
+    researchNotes: proj.researchNotes || '',
+    technologiesText: Array.isArray(proj.technologies) ? proj.technologies.join(', ') : '',
+    metrics: Array.isArray(proj.metrics) && proj.metrics.length ? proj.metrics : [{ label: '', value: '' }],
+    seoTitle: proj.seoTitle || '',
+    seoDescription: proj.seoDescription || '',
+  };
+}
+
+export default function ProjectsEditor({ items = [], initialEditId = null, onCreate, onUpdate, onDelete, onNotify }) {
+  const initialItem = initialEditId ? items.find((p) => p.id === initialEditId) : null;
+  const [editingId, setEditingId] = useState(initialItem ? initialItem.id : null);
+  const [draft, setDraft] = useState(() => buildDraftFromProject(initialItem));
   const [uploading, setUploading] = useState(false);
 
   function startEdit(proj) {
     setEditingId(proj.id);
-    setDraft({
-      title: proj.title || '',
-      slug: proj.slug || '',
-      clientName: proj.clientName || '',
-      industry: proj.industry || 'Enterprise Software',
-      timeline: proj.timeline || '12 Weeks',
-      liveUrl: proj.liveUrl || '',
-      color: proj.color || 'purple',
-      sortOrder: proj.sortOrder ?? 0,
-      isFeatured: Boolean(proj.isFeatured),
-      isPublished: proj.isPublished !== false,
-      clientLogoUrl: proj.clientLogoUrl || '',
-      coverImageUrl: proj.coverImageUrl || '',
-      summary: proj.summary || '',
-      challenge: proj.challenge || '',
-      solution: proj.solution || '',
-      businessImpact: proj.businessImpact || '',
-      researchNotes: proj.researchNotes || '',
-      technologiesText: Array.isArray(proj.technologies) ? proj.technologies.join(', ') : '',
-      metrics: Array.isArray(proj.metrics) && proj.metrics.length ? proj.metrics : [{ label: '', value: '' }],
-      seoTitle: proj.seoTitle || '',
-      seoDescription: proj.seoDescription || '',
-    });
+    setDraft(buildDraftFromProject(proj));
   }
 
   function resetForm() {

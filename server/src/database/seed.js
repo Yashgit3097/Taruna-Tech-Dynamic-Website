@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { count, eq } from 'drizzle-orm';
+import { count, eq, sql } from 'drizzle-orm';
 import { db } from './db.js';
 import {
   admins,
@@ -23,9 +23,15 @@ import {
   blogPosts,
   projectsSettings,
   projects,
+  globalSettings,
 } from './schema/index.js';
 
 export async function seedDatabase() {
+  // Ensure new JSONB columns exist on existing databases before querying
+  await db.execute(
+    sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '{}'::jsonb`
+  );
+
   // 1. Admin (admin / 123456)
   const [{ value: adminCount }] = await db.select({ value: count() }).from(admins);
   if (adminCount === 0) {
@@ -51,7 +57,7 @@ export async function seedDatabase() {
         { label: 'Projects', href: '/projects' },
         { label: 'Education', href: '/education' },
         { label: 'Blog', href: '/blog' },
-        { label: 'Global Reach', href: '/#global-reach' },
+        { label: 'Global Reach', href: '/global' },
       ],
       navCtaLabel: 'Contact Us',
       navCtaHref: '/contact',
@@ -567,18 +573,24 @@ export async function seedDatabase() {
     ]);
   }
 
-  // Ensure existing brandSettings includes Blog and Projects nav links if missing
+  // Ensure existing brandSettings includes Blog, Projects, and /global nav links
   const [existingBrand] = await db.select().from(brandSettings).where(eq(brandSettings.id, 1));
   if (existingBrand && Array.isArray(existingBrand.navLinks)) {
     let changed = false;
-    const nextLinks = [...existingBrand.navLinks];
+    const nextLinks = existingBrand.navLinks.map((link) => {
+      if (link.href === '/#global-reach' || link.href === '#global-reach') {
+        changed = true;
+        return { ...link, href: '/global' };
+      }
+      return link;
+    });
 
     const ensureLink = (label, href) => {
       const exists = nextLinks.some(
         (link) => link.href === href || String(link.label).trim().toLowerCase() === label.toLowerCase()
       );
       if (!exists) {
-        const globalIdx = nextLinks.findIndex((l) => l.href === '/#global-reach');
+        const globalIdx = nextLinks.findIndex((l) => l.href === '/global');
         if (globalIdx >= 0) nextLinks.splice(globalIdx, 0, { label, href });
         else nextLinks.push({ label, href });
         changed = true;
@@ -587,6 +599,7 @@ export async function seedDatabase() {
 
     ensureLink('Projects', '/projects');
     ensureLink('Blog', '/blog');
+    ensureLink('Global Reach', '/global');
 
     if (changed) {
       await db
@@ -872,5 +885,271 @@ Businesses launching mobile apps for field operations, logistics, or customer po
           'How Taruna Technology helped VerveMart Retail Group connect 140+ stores with an offline-first mobile CRM, boosting retention by 38%.',
       },
     ]);
+  }
+
+  // Global Reach Settings
+  const [{ value: globalCount }] = await db.select({ value: count() }).from(globalSettings);
+  if (globalCount === 0) {
+    await db.insert(globalSettings).values({
+      id: 1,
+      heroBgVideoUrl: '',
+      heroBadge: 'GLOBAL REACH — SOFTWARE COMPANY IN INDIA',
+      heroTitle1: 'Delivering Custom',
+      heroTitleHighlight: 'Software Solutions',
+      heroTitle2: 'Worldwide',
+      heroDesc1:
+        'Taruna Technology is a leading custom software development company in India delivering innovative digital solutions for businesses across the USA, Europe, the Middle East, Asia-Pacific, and beyond.',
+      heroDesc2:
+        'From custom ERP development to CRM solutions, business automation, and enterprise software — our team is built for global delivery, no matter where in the world your business operates.',
+      heroPills: [
+        { icon: 'Building2', text: 'Based in India' },
+        { icon: 'Globe', text: '35+ Countries Served' },
+        { icon: 'Package', text: '870+ Projects Delivered' },
+      ],
+      presenceEyebrow: 'INTERNATIONAL SOFTWARE COMPANY',
+      presenceTitle: 'Global Presence',
+      presenceTitleHighlight: 'Across 35+ Countries',
+      presenceSubtitle:
+        'From our headquarters in India, Taruna Technology delivers world-class software solutions to clients across six continents — building long-term technology partnerships with businesses that demand excellence.',
+      presenceHubs: [
+        {
+          name: 'India',
+          subtitle: 'Headquarters & Innovation Center',
+          flag: '🇮🇳',
+          flagUrl: 'https://flagcdn.com/w160/in.png',
+          color: 'purple',
+          status: 'ACTIVE',
+          description:
+            'Taruna Technology is headquartered in Vadodara, India — our primary innovation hub where our engineering, design, and delivery teams collaborate to serve clients across the globe.',
+        },
+        {
+          name: 'USA',
+          subtitle: 'North American Business Hub',
+          flag: '🇺🇸',
+          flagUrl: 'https://flagcdn.com/w160/us.png',
+          color: 'blue',
+          status: 'ACTIVE',
+          description:
+            'A key market for Taruna Technology, the United States represents one of our strongest client bases — spanning startups, mid-market companies, and large enterprises across multiple industries.',
+        },
+        {
+          name: 'United Kingdom',
+          subtitle: 'Strategic Technology Partner Network',
+          flag: '🇬🇧',
+          flagUrl: 'https://flagcdn.com/w160/gb.png',
+          color: 'cyan',
+          status: 'ACTIVE',
+          description:
+            'The United Kingdom is a significant part of our European footprint. We collaborate closely with UK organisations to deliver technology solutions aligned with British business and compliance standards.',
+        },
+        {
+          name: 'Germany',
+          subtitle: 'Enterprise Client Operations',
+          flag: '🇩🇪',
+          flagUrl: 'https://flagcdn.com/w160/de.png',
+          color: 'emerald',
+          status: 'ACTIVE',
+          description:
+            'Germany is home to some of our most established enterprise partnerships. We deliver precision-engineered digital solutions that meet the high standards expected by European industrial and corporate clients.',
+        },
+        {
+          name: 'Singapore',
+          subtitle: 'Asia-Pacific Business Hub',
+          flag: '🇸🇬',
+          flagUrl: 'https://flagcdn.com/w160/sg.png',
+          color: 'amber',
+          status: 'ACTIVE',
+          description:
+            'Singapore serves as our gateway to the Asia-Pacific region. Our presence here enables us to serve clients across South-East Asia with rapid, reliable, and culturally aligned digital solutions.',
+        },
+        {
+          name: 'UAE',
+          subtitle: 'Middle East Business Presence',
+          flag: '🇦🇪',
+          flagUrl: 'https://flagcdn.com/w160/ae.png',
+          color: 'pink',
+          status: 'ACTIVE',
+          description:
+            'The UAE represents our Middle East operations hub. From Dubai to Abu Dhabi, we partner with forward-looking businesses to accelerate their digital transformation in one of the world’s fastest-growing economies.',
+        },
+      ],
+      servicesEyebrow: 'ENTERPRISE SOFTWARE DEVELOPMENT',
+      servicesTitle: 'Global Software',
+      servicesTitleHighlight: 'Services & Solutions',
+      servicesSubtitle:
+        'Taruna Technology delivers the full spectrum of enterprise software capabilities — every solution built to global quality standards and deployed for clients across industries and time zones worldwide.',
+      globalServices: [
+        {
+          title: 'Custom Software Development',
+          description:
+            'Full-cycle bespoke software engineered around your unique workflows — from concept and architecture through to cloud deployment and ongoing support.',
+          icon: 'Code2',
+          color: 'purple',
+        },
+        {
+          title: 'Enterprise ERP Solutions',
+          description:
+            'Integrated enterprise resource planning platforms that unify finance, HR, inventory, procurement, and operations across your entire organisation.',
+          icon: 'LayoutGrid',
+          color: 'emerald',
+        },
+        {
+          title: 'CRM & Sales Platforms',
+          description:
+            'Customer relationship management systems built to streamline pipelines, automate follow-ups, and maximise client retention for growth-focused businesses.',
+          icon: 'Users',
+          color: 'amber',
+        },
+        {
+          title: 'Business Process Automation',
+          description:
+            'Smart automation solutions that eliminate repetitive manual tasks, reduce operational overhead, and accelerate decision-making across your business.',
+          icon: 'Workflow',
+          color: 'pink',
+        },
+        {
+          title: 'Web Application Development',
+          description:
+            'High-performance, responsive web platforms and client portals engineered with modern frameworks for global speed and enterprise reliability.',
+          icon: 'Globe',
+          color: 'blue',
+        },
+        {
+          title: 'Mobile App Development',
+          description:
+            'Cross-platform iOS and Android applications built for seamless user experiences, offline resilience, and scalable enterprise integrations.',
+          icon: 'Smartphone',
+          color: 'cyan',
+        },
+        {
+          title: 'Quotation & Order Management',
+          description:
+            'End-to-end quotation, invoicing, and order tracking platforms designed to simplify complex multi-currency B2B sales cycles.',
+          icon: 'FileText',
+          color: 'purple',
+        },
+        {
+          title: 'Inventory & Supply Chain Software',
+          description:
+            'Real-time multi-warehouse inventory tracking, barcode/RFID sync, and supplier management tailored for global logistics.',
+          icon: 'Package',
+          color: 'blue',
+        },
+      ],
+      standardsEyebrow: 'WHY GLOBAL CLIENTS CHOOSE TARUNA TECHNOLOGY',
+      standardsTitle: 'Built for Global',
+      standardsTitleHighlight: 'Enterprise Standards',
+      standardsSubtitle:
+        'Clients across the USA, Europe, the Middle East, and Asia-Pacific choose Taruna Technology for our uncompromising quality, reliable delivery, and long-term partnership approach.',
+      globalStandards: [
+        {
+          number: '01',
+          title: 'Tailor-Made Solutions',
+          description:
+            "Every product we build is crafted specifically around each client's unique business requirements, workflows, and growth goals — never a generic off-the-shelf template.",
+          icon: 'Code2',
+          color: 'purple',
+        },
+        {
+          number: '02',
+          title: 'Global Collaboration',
+          description:
+            'Our structured communication process and agile project management ensure efficient delivery across multiple time zones — from India to the USA, Germany, UAE, and beyond.',
+          icon: 'Globe',
+          color: 'blue',
+        },
+        {
+          number: '03',
+          title: 'Secure & Scalable Development',
+          description:
+            'We engineer reliable, future-ready software architectures following industry-leading security standards and best practices, so your platform grows with your business.',
+          icon: 'ShieldCheck',
+          color: 'emerald',
+        },
+        {
+          number: '04',
+          title: 'Long-Term Support',
+          description:
+            'Our partnership does not end at launch. We provide continuous maintenance, version updates, performance monitoring, and dedicated technical assistance after every deployment.',
+          icon: 'Clock',
+          color: 'amber',
+        },
+      ],
+      impactEyebrow: 'GLOBAL IMPACT',
+      impactTitle: 'Numbers That Reflect Our',
+      impactTitleHighlight: 'Worldwide Commitment',
+      impactStats: [
+        { value: '35+', label: 'Across 35+ Countries', icon: 'Globe' },
+        { value: '870+', label: 'Successful Projects Delivered', icon: 'Package' },
+        { value: '1,250+', label: 'Business Solutions Developed', icon: 'Lightbulb' },
+        { value: '99%', label: 'Client Satisfaction Focus', icon: 'Star' },
+        { value: '24/7', label: 'Global Support Available', icon: 'RefreshCw' },
+      ],
+      partnerEyebrow: 'SOFTWARE COMPANY IN INDIA — SERVING THE WORLD',
+      partnerTitle: 'Trusted Global Software',
+      partnerTitleHighlight: 'Development Partner',
+      partnerPillars: [
+        {
+          title: 'Custom ERP Development',
+          description:
+            'As a specialist ERP development company, we build fully integrated enterprise resource planning systems for businesses across multiple continents — connecting finance, HR, inventory, procurement, and operations on a single unified platform.',
+          color: 'purple',
+        },
+        {
+          title: 'Custom CRM Development',
+          description:
+            "Our CRM development services help businesses worldwide manage customer relationships, automate sales pipelines, and maximise retention through intelligent, purpose-built platforms tailored to each client's unique sales process.",
+          color: 'blue',
+        },
+        {
+          title: 'Business Process Automation',
+          description:
+            'We design and deploy business automation solutions that eliminate manual effort, reduce operational errors, and accelerate decision-making for enterprises operating across multiple regions and time zones.',
+          color: 'emerald',
+        },
+        {
+          title: 'Mobile App Development',
+          description:
+            'From React Native to Flutter, our mobile app development team delivers cross-platform applications for iOS and Android used by global businesses in over 35 countries, supporting millions of end-users worldwide.',
+          color: 'amber',
+        },
+      ],
+      ctaBadge: 'Consultation Available',
+      ctaTitle: "Let's Build Your Next",
+      ctaTitleHighlight: 'Software Solution',
+      ctaSubtitle:
+        'Looking for a trusted software development company to transform your business operations? Our team is ready to build custom software, ERP systems, CRM solutions, and enterprise applications tailored to your unique needs — no matter where you are in the world.',
+      ctaPills: ['35+ Countries', '870+ Projects', '1250+ Clients', '24/7 Support'],
+    });
+  } else {
+    // Ensure existing globalSettings hubs include flagUrl images
+    const [existingGlobal] = await db.select().from(globalSettings).where(eq(globalSettings.id, 1));
+    if (existingGlobal && Array.isArray(existingGlobal.presenceHubs)) {
+      const flagMap = {
+        india: 'https://flagcdn.com/w160/in.png',
+        usa: 'https://flagcdn.com/w160/us.png',
+        'united kingdom': 'https://flagcdn.com/w160/gb.png',
+        germany: 'https://flagcdn.com/w160/de.png',
+        singapore: 'https://flagcdn.com/w160/sg.png',
+        uae: 'https://flagcdn.com/w160/ae.png',
+      };
+      let updated = false;
+      const nextHubs = existingGlobal.presenceHubs.map((hub) => {
+        if (!hub.flagUrl) {
+          const fallback = flagMap[String(hub.name || '').trim().toLowerCase()];
+          if (fallback) {
+            updated = true;
+            return { ...hub, flagUrl: fallback };
+          }
+        }
+        return hub;
+      });
+      if (updated) {
+        await db
+          .update(globalSettings)
+          .set({ presenceHubs: nextHubs, updatedAt: new Date() })
+          .where(eq(globalSettings.id, 1));
+      }
+    }
   }
 }

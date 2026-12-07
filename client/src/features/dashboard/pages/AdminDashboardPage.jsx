@@ -1,37 +1,184 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  Award,
+  BarChart3,
+  BookOpen,
+  Briefcase,
   CheckCircle2,
   ExternalLink,
+  Globe,
+  GraduationCap,
+  Home,
+  Inbox,
+  Info,
+  LayoutDashboard,
+  LayoutGrid,
   LogOut,
+  Menu,
+  MessageSquare,
+  Phone,
   Plus,
+  Quote,
   Save,
+  Shield,
   Trash2,
   Upload,
+  Wrench,
+  X,
 } from 'lucide-react';
 import { api, clearToken, diffPatch, resolveMediaUrl } from '../../../app/api/apiClient';
 import BrandLogo from '../../../components/common/BrandLogo';
 import SeoHead from '../../../components/common/SeoHead';
 import BlogPostsEditor from '../components/BlogPostsEditor';
 import ProjectsEditor from '../components/ProjectsEditor';
+import CoursesEditor from '../components/CoursesEditor';
+import AdminOverview from '../components/AdminOverview';
+import AdminSectionBanner from '../components/AdminSectionBanner';
+import AdminSearchBar from '../components/AdminSearchBar';
+import GlobalReachEditor from '../components/GlobalReachEditor';
+import { useAdminTabData } from '../hooks/useAdminData';
+import { useEffect } from 'react';
 
-const TABS = [
-  { id: 'hero', label: 'Hero & Brand' },
-  { id: 'about', label: 'About & Support' },
-  { id: 'services', label: 'Services' },
-  { id: 'products', label: 'Products' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'why-stats', label: 'Why Choose & Stats' },
-  { id: 'global', label: 'Global & Partners' },
-  { id: 'analytics', label: 'Visitor Analytics' },
-  { id: 'testimonials', label: 'Testimonials' },
-  { id: 'contact', label: 'Contact & Footer' },
-  { id: 'leads', label: 'Leads' },
-  { id: 'demo-requests', label: 'Demo Requests' },
-  { id: 'security', label: 'Security' },
+const NAV_GROUPS = [
+  {
+    group: 'Start Here',
+    items: [{ id: 'overview', label: 'Overview & Guide', icon: LayoutDashboard }],
+  },
+  {
+    group: 'Website Pages',
+    items: [
+      { id: 'hero', label: 'Home & Brand', icon: Home },
+      { id: 'about', label: 'About & Support', icon: Info },
+      { id: 'services', label: 'Services', icon: Wrench },
+      { id: 'products', label: 'Products', icon: LayoutGrid },
+      { id: 'projects', label: 'Projects & Cases', icon: Briefcase },
+      { id: 'education', label: 'Education', icon: GraduationCap },
+      { id: 'global-page', label: 'Global Reach Page', icon: Globe },
+      { id: 'blog', label: 'Blog & Articles', icon: BookOpen },
+      { id: 'contact', label: 'Contact & Footer', icon: Phone },
+    ],
+  },
+  {
+    group: 'Homepage Sections',
+    items: [
+      { id: 'why-stats', label: 'Why Choose & Stats', icon: Award },
+      { id: 'global', label: 'Global & Partners', icon: Globe },
+      { id: 'analytics', label: 'Visitor Analytics', icon: BarChart3 },
+      { id: 'testimonials', label: 'Testimonials', icon: Quote },
+    ],
+  },
+  {
+    group: 'Customer Inquiries',
+    items: [
+      { id: 'leads', label: 'Consultation Leads', icon: Inbox },
+      { id: 'demo-requests', label: 'Demo Requests', icon: MessageSquare },
+    ],
+  },
+  {
+    group: 'Account',
+    items: [{ id: 'security', label: 'Security & Password', icon: Shield }],
+  },
 ];
+
+const TAB_INFO = {
+  hero: {
+    title: 'Home Page Hero & Brand Identity',
+    description: 'Update your company name, logo, top menu links, main welcome headline, and hero background video.',
+    locationLabel: 'Top Header (All Pages) & Home Page (/)',
+    livePath: '/',
+  },
+  about: {
+    title: 'About Us & 24/7 Support',
+    description: 'Edit your company story, mission statement, and customer support highlights.',
+    locationLabel: 'About Page (/about) & Home Page About Section',
+    livePath: '/about',
+  },
+  services: {
+    title: 'IT Services',
+    description: 'Customize the Services page headline and add, edit, or remove the services you offer.',
+    locationLabel: 'Services Page (/services) & Home Services Grid',
+    livePath: '/services',
+  },
+  products: {
+    title: 'Software Products',
+    description: 'Manage your ERP, CRM, Billing, and custom software product cards and features.',
+    locationLabel: 'Products Page (/products)',
+    livePath: '/products',
+  },
+  projects: {
+    title: 'Projects & Client Case Studies',
+    description: 'Showcase worked projects, client logos, research notes, solutions solved, and business impact.',
+    locationLabel: 'Projects Page (/projects) & Case Study Pages',
+    livePath: '/projects',
+  },
+  education: {
+    title: 'Education & Training Courses',
+    description: 'Update your training hero, spotlight card, and course catalog.',
+    locationLabel: 'Education Page (/education)',
+    livePath: '/education',
+  },
+  'global-page': {
+    title: 'Global Reach Page',
+    description: 'Customize your international presence hubs, global services, standards, impact numbers, and CTA.',
+    locationLabel: 'Global Reach Page (/global)',
+    livePath: '/global',
+  },
+  blog: {
+    title: 'Blog & Articles',
+    description: 'Write and publish articles with cover images, categories, and tags, or save them as drafts.',
+    locationLabel: 'Blog Page (/blog) & Article Pages',
+    livePath: '/blog',
+  },
+  'why-stats': {
+    title: 'Why Choose Us & Key Numbers',
+    description: 'Edit the trust highlights and animated counter numbers shown on the homepage.',
+    locationLabel: 'Home Page (/) — Why Choose & Stats Sections',
+    livePath: '/',
+  },
+  global: {
+    title: 'Global Reach & Partner Logos',
+    description: 'Manage the countries you serve and the scrolling partner logo strips.',
+    locationLabel: 'Home Page (/) — Global Reach & Partners',
+    livePath: '/#global-reach',
+  },
+  analytics: {
+    title: 'Visitor Analytics Showcase',
+    description: 'Update the regional visitor breakdown displayed on your homepage.',
+    locationLabel: 'Home Page (/) — Visitor Analytics Section',
+    livePath: '/',
+  },
+  testimonials: {
+    title: 'Client Testimonials',
+    description: 'Add or update client reviews, ratings, and quotes.',
+    locationLabel: 'Home Page (/) — Client Testimonials',
+    livePath: '/',
+  },
+  contact: {
+    title: 'Contact Details & Footer',
+    description: 'Update phone numbers, email addresses, India & USA office addresses, and social media links.',
+    locationLabel: 'Contact Page (/contact) & Bottom Footer (All Pages)',
+    livePath: '/contact',
+  },
+  leads: {
+    title: 'Consultation Leads',
+    description: 'View and track visitors who requested a free consultation from your website.',
+    locationLabel: 'Submitted via Contact & Consultation Forms',
+    livePath: '/contact',
+  },
+  'demo-requests': {
+    title: 'Product Demo Requests',
+    description: 'Review and follow up with prospects who requested a software product demo.',
+    locationLabel: 'Submitted via Products Page (/products)',
+    livePath: '/products',
+  },
+  security: {
+    title: 'Admin Security & Password',
+    description: 'Change your admin login password to keep your website manager secure.',
+    locationLabel: 'Admin Login (/admin/login)',
+    livePath: '',
+  },
+};
 
 function Field({ label, value, onChange, type = 'text', placeholder = '' }) {
   return (
@@ -64,101 +211,70 @@ function TextArea({ label, value, onChange, rows = 3 }) {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const [tab, setTab] = useState('hero');
-  const [content, setContent] = useState(null);
-  const [settings, setSettings] = useState({});
-  const [snapshots, setSnapshots] = useState({});
-  const [leads, setLeads] = useState([]);
-  const [demoRequests, setDemoRequests] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState('overview');
+  const [editTarget, setEditTarget] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [draftEdits, setDraftEdits] = useState({});
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState('');
   const [uploadingField, setUploadingField] = useState('');
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
 
+  const {
+    snapshots,
+    content,
+    leads,
+    demoRequests,
+    isTabInitialLoading,
+    isTabFetching,
+    invalidateDomain,
+    updateLeadStatus,
+    deleteLead,
+    updateDemoStatus,
+    deleteDemo,
+  } = useAdminTabData(tab);
+
+  const serverSettings = useMemo(
+    () => ({
+      ...snapshots.brand,
+      ...snapshots.home,
+      ...snapshots.about,
+      ...snapshots.services,
+      ...snapshots.products,
+      ...snapshots.projects,
+      ...snapshots.education,
+      ...snapshots.global,
+      ...snapshots.blog,
+      ...snapshots.contact,
+    }),
+    [snapshots]
+  );
+
+  const settings = useMemo(
+    () => ({ ...serverSettings, ...draftEdits }),
+    [serverSettings, draftEdits]
+  );
+
+  const setSettings = (updater) => {
+    setDraftEdits((prev) => {
+      const currentMerged = { ...serverSettings, ...prev };
+      const nextFull = typeof updater === 'function' ? updater(currentMerged) : updater;
+      const nextDraft = { ...prev };
+      for (const k of Object.keys(nextFull)) {
+        if (JSON.stringify(nextFull[k]) !== JSON.stringify(serverSettings[k])) {
+          nextDraft[k] = nextFull[k];
+        } else {
+          delete nextDraft[k];
+        }
+      }
+      return nextDraft;
+    });
+  };
+
   const notify = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3200);
   };
-
-  async function loadAll() {
-    setLoading(true);
-    try {
-      const [
-        brandRes,
-        homeRes,
-        aboutRes,
-        servicesRes,
-        productsRes,
-        projectsRes,
-        eduRes,
-        blogRes,
-        contactRes,
-        lRes,
-        dRes,
-      ] = await Promise.all([
-        api.getBrand(),
-        api.getHome(),
-        api.getAbout(),
-        api.getServices(),
-        api.getProducts(),
-        api.getAdminProjects(),
-        api.getEducation(),
-        api.getAdminBlog(),
-        api.getContact(),
-        api.getConsultations(),
-        api.getDemoRequests(),
-      ]);
-
-      const domainMap = {
-        brand: brandRes.settings || {},
-        home: homeRes.settings || {},
-        about: aboutRes.settings || {},
-        services: servicesRes.settings || {},
-        products: productsRes.settings || {},
-        projects: projectsRes.settings || {},
-        education: eduRes.settings || {},
-        blog: blogRes.settings || {},
-        contact: contactRes.settings || {},
-      };
-
-      setSnapshots(domainMap);
-      setSettings({
-        ...domainMap.brand,
-        ...domainMap.home,
-        ...domainMap.about,
-        ...domainMap.services,
-        ...domainMap.products,
-        ...domainMap.projects,
-        ...domainMap.education,
-        ...domainMap.blog,
-        ...domainMap.contact,
-      });
-      setContent({
-        whyChoose: homeRes.whyChoose || [],
-        stats: homeRes.stats || [],
-        countries: homeRes.countries || [],
-        partners: homeRes.partners || [],
-        visitorRegions: homeRes.visitorRegions || [],
-        testimonials: homeRes.testimonials || [],
-        services: servicesRes.services || [],
-        products: productsRes.products || [],
-        projects: projectsRes.projects || [],
-        courses: eduRes.courses || [],
-        blogPosts: blogRes.posts || [],
-      });
-      setLeads(lRes.consultations || []);
-      setDemoRequests(dRes.demoRequests || []);
-    } catch (err) {
-      notify(`Error: ${err.message}`);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    loadAll();
-  }, []);
 
   async function saveSettings(e) {
     if (e) e.preventDefault();
@@ -172,23 +288,26 @@ export default function AdminDashboard() {
         ['products', api.patchProductsSettings],
         ['projects', api.patchProjectsSettings],
         ['education', api.patchEducationSettings],
+        ['global', api.patchGlobalSettings],
         ['blog', api.patchBlogSettings],
         ['contact', api.patchContact],
       ];
 
       let updatedCount = 0;
-      const nextSnapshots = { ...snapshots };
+      const savedKeys = new Set();
 
       for (const [domain, patchFn] of patchers) {
         const initialSlice = snapshots[domain] || {};
+        if (Object.keys(initialSlice).length === 0) continue;
         const currentSlice = {};
         for (const key of Object.keys(initialSlice)) {
           currentSlice[key] = settings[key];
         }
         const patch = diffPatch(initialSlice, currentSlice);
         if (Object.keys(patch).length > 0) {
-          const res = await patchFn(patch);
-          nextSnapshots[domain] = res.settings;
+          await patchFn(patch);
+          invalidateDomain(domain);
+          Object.keys(patch).forEach((k) => savedKeys.add(k));
           updatedCount += Object.keys(patch).length;
         }
       }
@@ -196,8 +315,12 @@ export default function AdminDashboard() {
       if (updatedCount === 0) {
         notify('No changes to save');
       } else {
-        setSnapshots(nextSnapshots);
-        notify(`Saved ${updatedCount} changed field${updatedCount > 1 ? 's' : ''} via PATCH!`);
+        setDraftEdits((prev) => {
+          const next = { ...prev };
+          savedKeys.forEach((k) => delete next[k]);
+          return next;
+        });
+        notify(`Saved ${updatedCount} update${updatedCount > 1 ? 's' : ''} to your live website!`);
       }
     } catch (err) {
       notify(`Error: ${err.message}`);
@@ -220,6 +343,15 @@ export default function AdminDashboard() {
     }
   }
 
+  const domainForResource = (resource) => {
+    if (resource === 'services') return 'services';
+    if (resource === 'products') return 'products';
+    if (resource === 'projects') return 'projects';
+    if (resource === 'courses') return 'education';
+    if (resource === 'blogPosts') return 'blog';
+    return 'home';
+  };
+
   async function handleCreate(resource, payload) {
     try {
       if (resource === 'services') await api.createService(payload);
@@ -228,7 +360,7 @@ export default function AdminDashboard() {
       else if (resource === 'courses') await api.createCourse(payload);
       else if (resource === 'blogPosts') await api.createBlogPost(payload);
       else await api.createHomeItem(resource, payload);
-      await loadAll();
+      invalidateDomain(domainForResource(resource));
       notify('Item added!');
     } catch (err) {
       notify(`Error: ${err.message}`);
@@ -243,7 +375,7 @@ export default function AdminDashboard() {
       else if (resource === 'courses') await api.updateCourse(id, payload);
       else if (resource === 'blogPosts') await api.updateBlogPost(id, payload);
       else await api.updateHomeItem(resource, id, payload);
-      await loadAll();
+      invalidateDomain(domainForResource(resource));
       notify('Item updated!');
     } catch (err) {
       notify(`Error: ${err.message}`);
@@ -258,7 +390,7 @@ export default function AdminDashboard() {
       else if (resource === 'courses') await api.deleteCourse(id);
       else if (resource === 'blogPosts') await api.deleteBlogPost(id);
       else await api.deleteHomeItem(resource, id);
-      await loadAll();
+      invalidateDomain(domainForResource(resource));
       notify('Item deleted!');
     } catch (err) {
       notify(`Error: ${err.message}`);
@@ -270,12 +402,59 @@ export default function AdminDashboard() {
     navigate('/admin/login', { replace: true });
   }
 
-  if (loading || !content) {
-    return (
-      <div className="min-h-screen bg-[#070615] flex items-center justify-center text-slate-400 text-sm">
-        Loading Admin Dashboard...
-      </div>
-    );
+  const dirtyCount = useMemo(() => Object.keys(draftEdits).length, [draftEdits]);
+
+  const activeBanner = TAB_INFO[tab];
+
+  const renderSidebarNav = (isMobile = false) => (
+    <div className="space-y-5">
+      {NAV_GROUPS.map((grp) => (
+        <div key={grp.group} className="space-y-1">
+          <div className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            {grp.group}
+          </div>
+          {grp.items.map((t) => {
+            const Icon = t.icon;
+            const isActive = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setTab(t.id);
+                  if (isMobile) setMobileMenuOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${isActive
+                    ? 'btn-gradient text-white shadow-lg shadow-purple-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+              >
+                <span className="flex items-center gap-2.5 truncate">
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-purple-400/80'}`} />
+                  <span className="truncate">{t.label}</span>
+                </span>
+                {t.id === 'leads' && leads.length > 0 && (
+                  <span className={`text-[11px] px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-purple-500/20 text-purple-300'}`}>
+                    {leads.length}
+                  </span>
+                )}
+                {t.id === 'demo-requests' && demoRequests.length > 0 && (
+                  <span className={`text-[11px] px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-pink-500/20 text-pink-300'}`}>
+                    {demoRequests.length}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+
+  function handleSearchNavigate(item) {
+    setTab(item.tab);
+    setEditTarget(item.editTarget ? { ...item.editTarget, ts: Date.now() } : null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
@@ -283,67 +462,138 @@ export default function AdminDashboard() {
       <SeoHead title="Admin CMS — Taruna Technology" description="Admin CMS Dashboard" path="/admin" noIndex />
       {/* Top Bar */}
       <header className="sticky top-0 z-40 bg-[#0b091e]/90 backdrop-blur-xl border-b border-purple-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-2 rounded-lg glass-card text-slate-200 hover:text-white cursor-pointer"
+              aria-label="Toggle Menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
             <BrandLogo compact />
-            <span className="hidden sm:inline-block text-xs px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">
-              Admin CMS
-            </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="hidden md:flex flex-1 justify-center px-2">
+            <AdminSearchBar
+              content={content}
+              leads={leads}
+              demoRequests={demoRequests}
+              onNavigateResult={handleSearchNavigate}
+            />
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {isTabFetching && (
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-purple-300 px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+                Syncing
+              </span>
+            )}
+            {dirtyCount > 0 && (
+              <button
+                type="button"
+                onClick={() => saveSettings()}
+                disabled={saving}
+                className="btn-gradient px-3.5 py-2 rounded-lg text-xs font-bold text-white inline-flex items-center gap-1.5 shadow-lg shadow-pink-500/25 cursor-pointer animate-fade-slide-up"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>{saving ? 'Saving...' : `Save ${dirtyCount} Change${dirtyCount > 1 ? 's' : ''}`}</span>
+              </button>
+            )}
             <Link
               to="/"
               target="_blank"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg glass-card"
             >
-              View Live Site <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">View Live Site</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </Link>
             <button
               type="button"
               onClick={logout}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-300 hover:text-rose-200 px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/25 cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" /> Logout
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
         </div>
+        {/* Mobile Search Bar */}
+        <div className="md:hidden px-4 pb-3">
+          <AdminSearchBar
+            content={content}
+            leads={leads}
+            demoRequests={demoRequests}
+            onNavigateResult={handleSearchNavigate}
+          />
+        </div>
       </header>
 
+      {/* Mobile Slide-over Sidebar */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[82vw] h-full bg-[#0b091e] border-r border-purple-500/25 p-5 overflow-y-auto">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+              <span className="font-display font-bold text-white text-base">Menu</span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 rounded-lg bg-white/5 text-slate-300"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {renderSidebarNav(true)}
+          </aside>
+        </div>
+      )}
+
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 glass-card border-emerald-400/40 px-4 py-3 rounded-xl text-sm text-emerald-300 flex items-center gap-2 shadow-2xl">
+        <div className="fixed bottom-5 right-5 z-50 glass-card border-emerald-400/40 px-4 py-3 rounded-xl text-sm text-emerald-300 flex items-center gap-2 shadow-2xl animate-fade-slide-up">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           {toast}
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid lg:grid-cols-12 gap-8">
-        {/* Sidebar Tabs */}
-        <aside className="lg:col-span-3 space-y-1.5">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                tab === t.id
-                  ? 'btn-gradient text-white shadow-lg shadow-purple-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              {t.label}
-              {t.id === 'leads' && leads.length > 0 && (
-                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/15">{leads.length}</span>
-              )}
-              {t.id === 'demo-requests' && demoRequests.length > 0 && (
-                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/15">{demoRequests.length}</span>
-              )}
-            </button>
-          ))}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid lg:grid-cols-12 gap-8">
+        {/* Desktop Sticky Sidebar */}
+        <aside className="hidden lg:block lg:col-span-3">
+          <div className="sticky top-24 glass-card rounded-2xl p-4 border border-white/10 max-h-[calc(100vh-7rem)] overflow-y-auto">
+            {renderSidebarNav(false)}
+          </div>
         </aside>
 
         {/* Main Content */}
-        <main className="lg:col-span-9 space-y-6">
+        <main className="lg:col-span-9 space-y-6 min-w-0">
+          {tab === 'overview' && (
+            <AdminOverview
+              content={content}
+              leads={leads}
+              demoRequests={demoRequests}
+              onSelectTab={(nextTab) => setTab(nextTab)}
+            />
+          )}
+
+          {activeBanner && (
+            <AdminSectionBanner
+              title={activeBanner.title}
+              description={activeBanner.description}
+              locationLabel={activeBanner.locationLabel}
+              livePath={activeBanner.livePath}
+            />
+          )}
+
+          {isTabInitialLoading && (
+            <div className="glass-card rounded-2xl p-8 text-center text-sm text-slate-400 animate-pulse">
+              Loading section data...
+            </div>
+          )}
           {tab === 'hero' && (
             <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-6">
               <div className="flex items-center justify-between">
@@ -997,6 +1247,8 @@ export default function AdminDashboard() {
               </form>
 
               <ProjectsEditor
+                key={`projects-${editTarget?.type === 'project' ? `${editTarget.id}-${editTarget.ts}` : 'default'}`}
+                initialEditId={editTarget?.type === 'project' ? editTarget.id : null}
                 items={content.projects || []}
                 onCreate={(p) => handleCreate('projects', p)}
                 onUpdate={(id, p) => handleUpdate('projects', id, p)}
@@ -1086,6 +1338,16 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {tab === 'global-page' && (
+            <GlobalReachEditor
+              settings={settings}
+              setSettings={setSettings}
+              saving={saving}
+              onSave={saveSettings}
+              onUpload={handleFileUpload}
+            />
+          )}
+
           {tab === 'blog' && (
             <div className="space-y-6">
               <form onSubmit={saveSettings} className="glass-card rounded-2xl p-6 space-y-5">
@@ -1155,6 +1417,8 @@ export default function AdminDashboard() {
               </form>
 
               <BlogPostsEditor
+                key={`blog-${editTarget?.type === 'blog' ? `${editTarget.id}-${editTarget.ts}` : 'default'}`}
+                initialEditId={editTarget?.type === 'blog' ? editTarget.id : null}
                 items={content.blogPosts || []}
                 onCreate={(p) => handleCreate('blogPosts', p)}
                 onUpdate={(id, p) => handleUpdate('blogPosts', id, p)}
@@ -1189,9 +1453,12 @@ export default function AdminDashboard() {
                         <select
                           value={lead.status}
                           onChange={async (e) => {
-                            await api.updateConsultationStatus(lead.id, e.target.value);
-                            await loadAll();
-                            notify('Lead status updated');
+                            try {
+                              await updateLeadStatus(lead.id, e.target.value);
+                              notify('Lead status updated');
+                            } catch (err) {
+                              notify(`Error: ${err.message}`);
+                            }
                           }}
                           className="rounded-lg bg-[#100d24] border border-white/10 px-2.5 py-1.5 text-xs text-white"
                         >
@@ -1202,9 +1469,12 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={async () => {
-                            await api.deleteConsultation(lead.id);
-                            await loadAll();
-                            notify('Lead deleted');
+                            try {
+                              await deleteLead(lead.id);
+                              notify('Lead deleted');
+                            } catch (err) {
+                              notify(`Error: ${err.message}`);
+                            }
                           }}
                           className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
                         >
@@ -1248,9 +1518,12 @@ export default function AdminDashboard() {
                         <select
                           value={req.status}
                           onChange={async (e) => {
-                            await api.updateDemoRequestStatus(req.id, e.target.value);
-                            await loadAll();
-                            notify('Demo request status updated');
+                            try {
+                              await updateDemoStatus(req.id, e.target.value);
+                              notify('Demo request status updated');
+                            } catch (err) {
+                              notify(`Error: ${err.message}`);
+                            }
                           }}
                           className="rounded-lg bg-[#100d24] border border-white/10 px-2.5 py-1.5 text-xs text-white"
                         >
@@ -1261,9 +1534,12 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={async () => {
-                            await api.deleteDemoRequest(req.id);
-                            await loadAll();
-                            notify('Demo request deleted');
+                            try {
+                              await deleteDemo(req.id);
+                              notify('Demo request deleted');
+                            } catch (err) {
+                              notify(`Error: ${err.message}`);
+                            }
                           }}
                           className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
                         >
@@ -1361,98 +1637,6 @@ function CollectionPanel({ title, items, fields, defaultNew, onCreate, onUpdate,
                 <button
                   type="button"
                   onClick={() => onUpdate(item.id, draft)}
-                  className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Save className="w-3.5 h-3.5" /> Save
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onDelete(item.id)}
-                  className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" /> Delete
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function CoursesEditor({ items, onCreate, onUpdate, onDelete }) {
-  const [drafts, setDrafts] = useState({});
-
-  useEffect(() => {
-    const map = {};
-    items.forEach((it) => {
-      map[it.id] = {
-        ...it,
-        tagsText: Array.isArray(it.tags) ? it.tags.join(', ') : '',
-      };
-    });
-    setDrafts(map);
-  }, [items]);
-
-  return (
-    <div className="glass-card rounded-2xl p-6 space-y-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="font-display text-xl font-bold text-white">Featured Courses</h2>
-          <p className="text-xs text-slate-400">Add or edit courses shown on /education</p>
-        </div>
-        <button
-          type="button"
-          onClick={() =>
-            onCreate({
-              title: 'New Course',
-              badge: '',
-              description: 'Hands-on training program...',
-              duration: '3 Months',
-              level: 'Beginner Friendly',
-              icon: 'Code2',
-              color: 'purple',
-              tags: ['Skill 1', 'Skill 2', 'Skill 3'],
-              sortOrder: items.length + 1,
-            })
-          }
-          className="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" /> Add Course
-        </button>
-      </div>
-
-      <div className="space-y-4">
-        {items.map((item) => {
-          const draft = drafts[item.id] || { ...item, tagsText: (item.tags || []).join(', ') };
-          const setDraft = (patch) =>
-            setDrafts((prev) => ({ ...prev, [item.id]: { ...draft, ...patch } }));
-
-          return (
-            <div key={item.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <Field label="Title" value={draft.title} onChange={(v) => setDraft({ title: v })} />
-                <Field label="Badge (Most Popular, Hot, Trending)" value={draft.badge} onChange={(v) => setDraft({ badge: v })} />
-                <Field label="Duration" value={draft.duration} onChange={(v) => setDraft({ duration: v })} />
-                <Field label="Level" value={draft.level} onChange={(v) => setDraft({ level: v })} />
-                <Field label="Icon (Code2, Sparkles, Smartphone, Globe, Zap, TrendingUp, Layout)" value={draft.icon} onChange={(v) => setDraft({ icon: v })} />
-                <Field label="Color (purple, violet, blue, cyan, emerald, sky, amber, pink)" value={draft.color} onChange={(v) => setDraft({ color: v })} />
-                <Field label="Tags (comma-separated)" value={draft.tagsText} onChange={(v) => setDraft({ tagsText: v })} />
-                <Field label="Order" type="number" value={draft.sortOrder} onChange={(v) => setDraft({ sortOrder: v })} />
-              </div>
-              <TextArea label="Description" value={draft.description} onChange={(v) => setDraft({ description: v })} rows={2} />
-              <div className="flex items-center justify-end gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const tags = draft.tagsText
-                      .split(',')
-                      .map((s) => s.trim())
-                      .filter(Boolean);
-                    const { tagsText: _, ...payload } = draft;
-                    onUpdate(item.id, { ...payload, tags });
-                  }}
                   className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" /> Save
@@ -1634,9 +1818,8 @@ function ProcessStepsEditor({ steps, saving, onChange, onSave }) {
             key={idx}
             type="button"
             onClick={() => setOpenIdx(idx)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
-              openIdx === idx ? 'btn-gradient text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
-            }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${openIdx === idx ? 'btn-gradient text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+              }`}
           >
             {st.step} {st.tabLabel}
           </button>

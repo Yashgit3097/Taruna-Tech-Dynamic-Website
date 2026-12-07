@@ -31,6 +31,12 @@ export default function Footer({ settings, services = [], onNavigate }) {
         ? '/blog'
         : lowerLabel === 'projects' || href === '#projects' || href === '/projects'
         ? '/projects'
+        : lowerLabel === 'global' ||
+          lowerLabel === 'global reach' ||
+          href === '#global-reach' ||
+          href === '/#global-reach' ||
+          href === '/global'
+        ? '/global'
         : lowerLabel === 'contact us' || href === '#contact' || href === '/contact'
         ? '/contact'
         : href.startsWith('#')
@@ -86,13 +92,26 @@ export default function Footer({ settings, services = [], onNavigate }) {
                 — SERVICES
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
-                {services.map((s) => (
-                  <li key={s.id}>
-                    <a href="/#services" onClick={(e) => go(e, '/#services')} className="hover:text-white transition-colors">
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
+                {services.map((s) => {
+                  const sSlug =
+                    s.slug ||
+                    String(s.title || s.id)
+                      .toLowerCase()
+                      .trim()
+                      .replace(/[^a-z0-9\s-]/g, '')
+                      .replace(/\s+/g, '-');
+                  return (
+                    <li key={s.id}>
+                      <Link
+                        to={`/services/${sSlug}`}
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+                        className="hover:text-white transition-colors"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -108,11 +127,6 @@ export default function Footer({ settings, services = [], onNavigate }) {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <Link to="/admin" className="text-purple-400 hover:text-purple-300 transition-colors">
-                    Admin Panel
-                  </Link>
-                </li>
               </ul>
             </div>
 

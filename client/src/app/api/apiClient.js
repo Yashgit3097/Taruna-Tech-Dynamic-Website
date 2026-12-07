@@ -66,10 +66,12 @@ export const api = {
   getHome: () => request('/api/home'),
   getAbout: () => request('/api/about'),
   getServices: () => request('/api/services'),
+  getServiceBySlug: (slug) => request(`/api/services/${encodeURIComponent(slug)}`),
   getProducts: () => request('/api/products'),
   getProjects: () => request('/api/projects'),
   getProject: (slug) => request(`/api/projects/${encodeURIComponent(slug)}`),
   getEducation: () => request('/api/education'),
+  getGlobal: () => request('/api/global'),
   getBlog: () => request('/api/blog'),
   getBlogPost: (slug) => request(`/api/blog/${encodeURIComponent(slug)}`),
   getContact: () => request('/api/contact'),
@@ -122,6 +124,8 @@ export const api = {
     request(`/api/admin/projects/${id}`, { method: 'DELETE' }),
   patchEducationSettings: (patch) =>
     request('/api/admin/education/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
+  patchGlobalSettings: (patch) =>
+    request('/api/admin/global', { method: 'PATCH', body: JSON.stringify(patch) }),
   getAdminBlog: () => request('/api/admin/blog'),
   patchBlogSettings: (patch) =>
     request('/api/admin/blog/settings', { method: 'PATCH', body: JSON.stringify(patch) }),

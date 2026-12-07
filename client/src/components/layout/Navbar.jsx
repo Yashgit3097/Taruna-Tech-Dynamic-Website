@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 
 function normalizeHref(href, label = '') {
@@ -25,6 +27,15 @@ function normalizeHref(href, label = '') {
   if (lowerLabel === 'projects' || href === '#projects' || href === '/projects') {
     return '/projects';
   }
+  if (
+    lowerLabel === 'global' ||
+    lowerLabel === 'global reach' ||
+    href === '#global-reach' ||
+    href === '/#global-reach' ||
+    href === '/global'
+  ) {
+    return '/global';
+  }
   if (lowerLabel === 'contact us' || href === '#contact' || href === '/contact') {
     return '/contact';
   }
@@ -35,9 +46,40 @@ function normalizeHref(href, label = '') {
 export default function Navbar({ settings, onNavigate }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  function isRouteActive(target) {
+    return (
+      (target === '/' && location.pathname === '/' && !location.hash) ||
+      (target === '/about' && location.pathname === '/about') ||
+      (target === '/services' && (location.pathname === '/services' || location.pathname.startsWith('/services/'))) ||
+      (target === '/products' && location.pathname === '/products') ||
+      (target === '/projects' && (location.pathname === '/projects' || location.pathname.startsWith('/projects/'))) ||
+      (target === '/education' && location.pathname === '/education') ||
+      (target === '/global' && location.pathname === '/global') ||
+      (target === '/blog' && (location.pathname === '/blog' || location.pathname.startsWith('/blog/'))) ||
+      (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1))
+    );
+  }
 
   function handleNavClick(e, rawHref, label = '') {
     e.preventDefault();
+    setMobileOpen(false);
     const target = normalizeHref(rawHref, label);
 
     if (onNavigate) {
@@ -62,57 +104,141 @@ export default function Navbar({ settings, onNavigate }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  const navLinks = settings.navLinks || [];
+
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-[#070615]/85 backdrop-blur-xl border-b border-purple-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a href="/" onClick={(e) => handleNavClick(e, '/')}>
-          <BrandLogo
-            brandName={settings.brandName}
-            brandSubtext={settings.brandSubtext}
-            brandTagline={settings.brandTagline}
-            logoUrl={settings.logoUrl}
-            compact
+    <>
+      <header className="fixed top-0 inset-x-0 z-40 bg-[#070615]/85 backdrop-blur-xl border-b border-purple-500/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+          <a href="/" onClick={(e) => handleNavClick(e, '/')} className="shrink-0">
+            <BrandLogo
+              brandName={settings.brandName}
+              brandSubtext={settings.brandSubtext}
+              brandTagline={settings.brandTagline}
+              logoUrl={settings.logoUrl}
+              compact
+            />
+          </a>
+
+          {/* Desktop Navigation with Smooth Hover Underline & Pill Glow */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            {navLinks.map((item) => {
+              const target = normalizeHref(item.href, item.label);
+              const isActive = isRouteActive(target);
+
+              return (
+                <a
+                  key={item.label}
+                  href={target}
+                  onClick={(e) => handleNavClick(e, item.href, item.label)}
+                  className={`px-3 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap border transition-all duration-200 ${
+                    isActive
+                      ? 'bg-white/10 border-white/20 text-white shadow-sm'
+                      : 'border-transparent text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-purple-400/30 hover:shadow-[0_0_18px_rgba(168,85,247,0.2)]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Desktop CTA + Mobile Hamburger */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href="/contact"
+              onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}
+              className="hidden sm:inline-flex items-center gap-1.5 btn-gradient px-4 lg:px-5 py-2.5 rounded-lg text-xs lg:text-sm font-semibold text-white shadow-lg shadow-pink-500/20 whitespace-nowrap"
+            >
+              {settings.navCtaLabel}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="lg:hidden relative w-10 h-10 rounded-xl glass-card border border-white/15 flex items-center justify-center text-slate-200 hover:text-white hover:border-purple-400/50 transition-all cursor-pointer"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5 text-pink-300" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Responsive Mobile & Tablet Slide-Over Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-[#04030c]/75 backdrop-blur-sm transition-opacity"
+            onClick={() => setMobileOpen(false)}
           />
-        </a>
 
-        <nav className="hidden lg:flex items-center gap-1">
-          {(settings.navLinks || []).map((item) => {
-            const target = normalizeHref(item.href, item.label);
-            const isActive =
-              (target === '/' && location.pathname === '/' && !location.hash) ||
-              (target === '/about' && location.pathname === '/about') ||
-              (target === '/services' && location.pathname === '/services') ||
-              (target === '/products' && location.pathname === '/products') ||
-              (target === '/projects' && (location.pathname === '/projects' || location.pathname.startsWith('/projects/'))) ||
-              (target === '/education' && location.pathname === '/education') ||
-              (target === '/blog' && (location.pathname === '/blog' || location.pathname.startsWith('/blog/'))) ||
-              (target.startsWith('/#') && location.pathname === '/' && location.hash === target.slice(1));
+          {/* Drawer Panel */}
+          <aside className="relative z-10 w-80 max-w-[85vw] h-full bg-[#0b0820]/95 backdrop-blur-2xl border-l border-purple-500/25 p-6 flex flex-col justify-between shadow-2xl animate-fade-slide-up overflow-y-auto">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <BrandLogo
+                  brandName={settings.brandName}
+                  brandSubtext={settings.brandSubtext}
+                  brandTagline={settings.brandTagline}
+                  logoUrl={settings.logoUrl}
+                  compact
+                />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+                  aria-label="Close menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
 
-            return (
+              <nav className="space-y-1.5">
+                {navLinks.map((item) => {
+                  const target = normalizeHref(item.href, item.label);
+                  const isActive = isRouteActive(target);
+
+                  return (
+                    <a
+                      key={item.label}
+                      href={target}
+                      onClick={(e) => handleNavClick(e, item.href, item.label)}
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                        isActive
+                          ? 'bg-gradient-to-r from-purple-600/25 to-pink-600/20 border border-purple-400/35 text-white'
+                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className={`w-4 h-4 transition-transform ${
+                          isActive ? 'text-pink-300 translate-x-0.5' : 'text-slate-500'
+                        }`}
+                      />
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="pt-6 border-t border-white/10 space-y-3">
               <a
-                key={item.label}
-                href={target}
-                onClick={(e) => handleNavClick(e, item.href, item.label)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  isActive
-                    ? 'bg-white/10 border border-white/15 text-white shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
-                }`}
+                href="/contact"
+                onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}
+                className="w-full btn-gradient px-5 py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20"
               >
-                {item.label}
+                {settings.navCtaLabel} <ArrowRight className="w-4 h-4" />
               </a>
-            );
-          })}
-        </nav>
-
-        <a
-          href="/contact"
-          onClick={(e) => handleNavClick(e, '/contact', settings.navCtaLabel)}
-          className="btn-gradient px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow-lg shadow-pink-500/20"
-        >
-          {settings.navCtaLabel}
-        </a>
-      </div>
-    </header>
+              <p className="text-center text-[11px] tracking-[0.2em] uppercase text-slate-500">
+                {settings.brandTagline}
+              </p>
+            </div>
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

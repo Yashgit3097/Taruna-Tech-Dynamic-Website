@@ -9,3 +9,4 @@ export * from './contact.schema.js';
 export * from './leads.schema.js';
 export * from './blog.schema.js';
 export * from './projects.schema.js';
+export * from './global.schema.js';

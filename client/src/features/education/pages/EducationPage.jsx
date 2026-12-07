@@ -10,7 +10,8 @@ import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines } from '../../../components/ui/BackgroundEffects';
 import { Reveal } from '../../../components/ui/Reveal';
 import SpotlightCourseCard from '../components/SpotlightCourseCard';
-import RequestDemoModal from '../../products/components/RequestDemoModal';
+import CourseEnrollmentModal from '../components/CourseEnrollmentModal';
+import { toCourseSlug } from '../data/courseDetails';
 
 const HERO_SKILLS = [
   { label: 'Full Stack', color: 'border-purple-400/30 text-purple-300 bg-purple-500/10' },
@@ -230,7 +231,10 @@ export default function EducationPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {courses.map((course, idx) => (
               <Reveal key={course.id} delay={(idx % 4) * 70}>
-                <SpotlightCourseCard course={course} onExplore={(c) => setSelectedCourse(c)} />
+                <SpotlightCourseCard
+                  course={course}
+                  onExplore={(c) => navigateWithLoader(`/education/${toCourseSlug(c.title)}`)}
+                />
               </Reveal>
             ))}
           </div>
@@ -276,11 +280,9 @@ export default function EducationPage() {
       <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
 
       {selectedCourse && (
-        <RequestDemoModal
-          product={selectedCourse}
-          heading="Apply for Course"
-          contextLabel="Course"
-          submitLabel="Submit Application"
+        <CourseEnrollmentModal
+          initialCourse={selectedCourse.title}
+          courses={courses}
           onClose={() => setSelectedCourse(null)}
         />
       )}

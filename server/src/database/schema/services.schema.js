@@ -28,8 +28,11 @@ export const servicesSettings = pgTable('services_settings', {
 
 export const services = pgTable('services', {
   id: serial('id').primaryKey(),
+  slug: text('slug').default(''),
   title: text('title').notNull(),
+  subtitle: text('subtitle').default('Professional IT Service — Taruna Technology'),
   description: text('description').notNull(),
+  offers: jsonb('offers').notNull().default([]),
   icon: text('icon').notNull(),
   color: text('color').notNull().default('purple'),
   link: text('link').notNull().default('#consultation'),

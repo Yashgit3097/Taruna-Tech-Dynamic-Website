@@ -35,30 +35,36 @@ function Input({ label, value, onChange, type = 'text', placeholder = '' }) {
   );
 }
 
-export default function BlogPostsEditor({ items = [], onCreate, onUpdate, onDelete, onNotify }) {
-  const [editingId, setEditingId] = useState(null);
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+function buildDraftFromPost(post) {
+  if (!post) return EMPTY_DRAFT;
+  return {
+    title: post.title || '',
+    slug: post.slug || '',
+    category: post.category || 'Engineering',
+    readTime: post.readTime || '5 min read',
+    publishedAt: post.publishedAt || new Date().toISOString().slice(0, 10),
+    authorName: post.authorName || 'Taruna Editorial',
+    authorRole: post.authorRole || 'Engineering Team',
+    color: post.color || 'purple',
+    sortOrder: post.sortOrder ?? 0,
+    isFeatured: Boolean(post.isFeatured),
+    isPublished: post.isPublished !== false,
+    coverImageUrl: post.coverImageUrl || '',
+    tagsText: Array.isArray(post.tags) ? post.tags.join(', ') : '',
+    excerpt: post.excerpt || '',
+    content: post.content || '',
+  };
+}
+
+export default function BlogPostsEditor({ items = [], initialEditId = null, onCreate, onUpdate, onDelete, onNotify }) {
+  const initialItem = initialEditId ? items.find((p) => p.id === initialEditId) : null;
+  const [editingId, setEditingId] = useState(initialItem ? initialItem.id : null);
+  const [draft, setDraft] = useState(() => buildDraftFromPost(initialItem));
   const [uploading, setUploading] = useState(false);
 
   function startEdit(post) {
     setEditingId(post.id);
-    setDraft({
-      title: post.title || '',
-      slug: post.slug || '',
-      category: post.category || 'Engineering',
-      readTime: post.readTime || '5 min read',
-      publishedAt: post.publishedAt || new Date().toISOString().slice(0, 10),
-      authorName: post.authorName || 'Taruna Editorial',
-      authorRole: post.authorRole || 'Engineering Team',
-      color: post.color || 'purple',
-      sortOrder: post.sortOrder ?? 0,
-      isFeatured: Boolean(post.isFeatured),
-      isPublished: post.isPublished !== false,
-      coverImageUrl: post.coverImageUrl || '',
-      tagsText: Array.isArray(post.tags) ? post.tags.join(', ') : '',
-      excerpt: post.excerpt || '',
-      content: post.content || '',
-    });
+    setDraft(buildDraftFromPost(post));
   }
 
   function resetForm() {

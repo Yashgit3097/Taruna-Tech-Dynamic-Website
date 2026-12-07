@@ -251,13 +251,13 @@ export default function ServicesPage() {
                       <h3 className="text-lg font-bold text-white mb-2.5">{svc.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">{svc.description}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => navigateWithLoader('/#consultation')}
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${style.link} group-hover:gap-2.5 transition-all cursor-pointer`}
+                    <Link
+                      to={`/services/${svc.slug || svc.id}`}
+                      onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${style.link} group-hover:gap-2.5 transition-all`}
                     >
                       Learn More <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </div>
                 </Reveal>
               );

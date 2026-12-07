@@ -491,7 +491,7 @@ export default function BlogPage() {
         </section>
       </main>
 
-      <Footer settings={contact} services={footerServices} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
       <ConsultationModal open={consultOpen} onClose={() => setConsultOpen(false)} />
     </div>
   );

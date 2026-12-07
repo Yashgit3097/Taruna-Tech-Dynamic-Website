@@ -1,6 +1,8 @@
+import http from 'http';
 import app from './app.js';
 import { env } from './config/env.js';
 import { seedDatabase } from './database/seed.js';
+import { initSocket } from './realtime/socket.js';
 
 async function start() {
   try {
@@ -9,8 +11,11 @@ async function start() {
     console.error('Database seed warning (check DATABASE_URL in server/.env):', err.message);
   }
 
-  app.listen(env.port, () => {
-    console.log(`Server running on http://localhost:${env.port}`);
+  const httpServer = http.createServer(app);
+  initSocket(httpServer);
+
+  httpServer.listen(env.port, () => {
+    console.log(`Server + Socket.IO running on http://localhost:${env.port}`);
   });
 }
 

@@ -215,7 +215,7 @@ export default function BlogPostPage() {
         </article>
       </main>
 
-      <Footer settings={contact} services={footerServices} onNavigate={navigateWithLoader} />
+      <Footer settings={{ ...brand, ...contact }} services={footerServices} onNavigate={navigateWithLoader} />
     </div>
   );
 }
