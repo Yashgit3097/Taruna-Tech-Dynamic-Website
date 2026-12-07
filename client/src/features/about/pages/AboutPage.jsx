@@ -7,6 +7,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines, ParticleConstellation } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
@@ -55,13 +56,8 @@ export default function AboutPage() {
       {/* 1. ABOUT HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
         {settings.aboutHeroBgVideoUrl ? (
-          <video
-            key={settings.aboutHeroBgVideoUrl}
+          <OptimizedBackgroundVideo
             src={resolveMediaUrl(settings.aboutHeroBgVideoUrl)}
-            autoPlay
-            muted
-            loop
-            playsInline
             className="absolute inset-0 w-full h-full object-cover opacity-55 brightness-110"
           />
         ) : null}

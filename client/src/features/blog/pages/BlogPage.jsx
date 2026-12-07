@@ -18,6 +18,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { Reveal } from '../../../components/ui/Reveal';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import ConsultationModal from '../../../components/feedback/ConsultationModal';
 
 const COLOR_STYLES = {
@@ -150,13 +151,8 @@ export default function BlogPage() {
         {/* 1. BLOG HERO SECTION */}
         <section className="relative min-h-[72vh] flex items-center justify-center pt-28 pb-16 overflow-hidden">
           {settings.blogHeroBgVideoUrl ? (
-            <video
-              key={settings.blogHeroBgVideoUrl}
+            <OptimizedBackgroundVideo
               src={resolveMediaUrl(settings.blogHeroBgVideoUrl)}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
             />
           ) : null}

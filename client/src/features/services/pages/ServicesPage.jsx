@@ -8,6 +8,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
@@ -88,13 +89,8 @@ export default function ServicesPage() {
       <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
         {settings.servicesHeroBgVideoUrl ? (
           <>
-            <video
-              key={settings.servicesHeroBgVideoUrl}
+            <OptimizedBackgroundVideo
               src={resolveMediaUrl(settings.servicesHeroBgVideoUrl)}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />

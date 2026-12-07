@@ -8,6 +8,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { Reveal } from '../../../components/ui/Reveal';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import IconResolver from '../../../components/common/IconResolver';
 import RequestDemoModal from '../components/RequestDemoModal';
 
@@ -95,13 +96,8 @@ export default function ProductsPage() {
       {/* 1. PRODUCTS HERO SECTION */}
       <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
         {settings.productsHeroBgVideoUrl ? (
-          <video
-            key={settings.productsHeroBgVideoUrl}
+          <OptimizedBackgroundVideo
             src={resolveMediaUrl(settings.productsHeroBgVideoUrl)}
-            autoPlay
-            muted
-            loop
-            playsInline
             className="absolute inset-0 w-full h-full object-cover opacity-65 brightness-110"
           />
         ) : null}

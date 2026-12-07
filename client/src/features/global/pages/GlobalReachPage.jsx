@@ -9,6 +9,7 @@ import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import { CircuitLines, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import IconResolver from '../../../components/common/IconResolver';
 import ServicesGrid from '../../../components/common/ServicesGrid';
 import ConsultationModal from '../../../components/feedback/ConsultationModal';
@@ -103,13 +104,8 @@ export default function GlobalReachPage() {
         {/* 1. HERO SECTION */}
         <section className="relative min-h-[88vh] flex items-center pt-28 pb-20 overflow-hidden">
           {settings.heroBgVideoUrl ? (
-            <video
-              key={settings.heroBgVideoUrl}
+            <OptimizedBackgroundVideo
               src={resolveMediaUrl(settings.heroBgVideoUrl)}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="absolute inset-0 w-full h-full object-cover opacity-55 brightness-110"
             />
           ) : null}

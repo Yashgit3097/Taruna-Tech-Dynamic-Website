@@ -20,6 +20,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { Reveal } from '../../../components/ui/Reveal';
 import GlossyCard from '../../education/components/GlossyCard';
 import CareerApplyModal from '../components/CareerApplyModal';
@@ -116,13 +117,8 @@ export default function CareersPage() {
         {/* 1. HERO SECTION */}
         <section className="relative pt-32 pb-20 overflow-hidden">
           {settings.careersHeroBgVideoUrl ? (
-            <video
-              key={settings.careersHeroBgVideoUrl}
+            <OptimizedBackgroundVideo
               src={resolveMediaUrl(settings.careersHeroBgVideoUrl)}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
             />
           ) : null}

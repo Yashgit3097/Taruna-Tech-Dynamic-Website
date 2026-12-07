@@ -22,6 +22,7 @@ import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitTMark } from '../../../components/common/BrandLogo';
 import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
 
@@ -159,14 +160,9 @@ export default function Home() {
       {/* 2. HERO SECTION */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         {settings.heroBgVideoUrl ? (
-          <video
-            key={settings.heroBgVideoUrl}
+          <OptimizedBackgroundVideo
             src={resolveMediaUrl(settings.heroBgVideoUrl)}
             poster={resolveMediaUrl(settings.heroBgPosterUrl) || undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
             className="absolute inset-0 w-full h-full object-cover opacity-70 brightness-110"
           />
         ) : null}

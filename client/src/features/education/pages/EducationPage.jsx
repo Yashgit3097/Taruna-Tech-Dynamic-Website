@@ -8,6 +8,7 @@ import Footer from '../../../components/layout/Footer';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitLines } from '../../../components/ui/BackgroundEffects';
+import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { Reveal } from '../../../components/ui/Reveal';
 import SpotlightCourseCard from '../components/SpotlightCourseCard';
 import CourseEnrollmentModal from '../components/CourseEnrollmentModal';
@@ -71,13 +72,8 @@ export default function EducationPage() {
       {/* 1. EDUCATION HERO + INTERACTIVE TERMINAL */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
         {settings.eduHeroBgVideoUrl ? (
-          <video
-            key={settings.eduHeroBgVideoUrl}
+          <OptimizedBackgroundVideo
             src={resolveMediaUrl(settings.eduHeroBgVideoUrl)}
-            autoPlay
-            muted
-            loop
-            playsInline
             className="absolute inset-0 w-full h-full object-cover opacity-55 brightness-110"
           />
         ) : null}

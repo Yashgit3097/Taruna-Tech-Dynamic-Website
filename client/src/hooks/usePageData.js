@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../app/api/apiClient';
+import { useNavigationLoader } from '../app/navigation/NavigationLoaderContext';
 import { FALLBACK_DATA } from '../data/fallbackData';
 
 function inferDomainKey(fetcher, pathname) {
@@ -54,6 +55,7 @@ function resolveFallbackForRoute(domainKey, pathname) {
 export function usePageData(fetcher) {
   const navigate = useNavigate();
   const location = useLocation();
+  const navLoader = useNavigationLoader();
 
   const domainKey = inferDomainKey(fetcher, location.pathname);
   const isDetailPage =
@@ -80,6 +82,10 @@ export function usePageData(fetcher) {
 
   const navigateWithLoader = useCallback(
     (target) => {
+      if (navLoader?.navigateWithLoader) {
+        navLoader.navigateWithLoader(target);
+        return;
+      }
       if (!target) return;
       if (target.startsWith('/#')) {
         const hash = target.slice(1);
@@ -96,7 +102,7 @@ export function usePageData(fetcher) {
       navigate(target);
       window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [location.pathname, navigate]
+    [location.pathname, navLoader, navigate]
   );
 
   const loading = pageQuery.isLoading || brandQuery.isLoading || contactQuery.isLoading;
