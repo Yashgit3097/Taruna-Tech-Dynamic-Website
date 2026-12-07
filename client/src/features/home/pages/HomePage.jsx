@@ -241,7 +241,7 @@ export default function Home() {
             </text>
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <CircuitTMark className="w-9 h-10" />
+            <img src="/logo1.png" alt="Taruna Technology" className="w-11 h-11 object-contain" />
           </div>
         </div>
       </section>
