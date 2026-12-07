@@ -25,7 +25,7 @@ const TAB_TO_DOMAINS = {
   global: ['home'],
   analytics: ['home'],
   testimonials: ['home'],
-  contact: ['contact'],
+  contact: ['brand', 'contact'],
   leads: ['consultations'],
   'demo-requests': ['demo-requests'],
   security: [],

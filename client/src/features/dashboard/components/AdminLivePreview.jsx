@@ -600,6 +600,18 @@ export default function AdminLivePreview({ tab, settings, content, livePath = '/
           <div className="rounded-xl bg-[#0b091e] border border-white/10 p-4 space-y-1.5 text-[11px] text-slate-400">
             <p className="text-slate-200 font-semibold">{settings.footerTagline}</p>
             <p className="line-clamp-2">{settings.footerDescription}</p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {(settings.socialLinks || [])
+                .filter((s) => s?.url && String(s.url).trim() !== '')
+                .map((s, idx) => (
+                  <span
+                    key={s.platform || idx}
+                    className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-purple-300 capitalize"
+                  >
+                    {s.platform}
+                  </span>
+                ))}
+            </div>
             <p className="pt-1 text-slate-500">{settings.footerCopyright}</p>
           </div>
         </div>

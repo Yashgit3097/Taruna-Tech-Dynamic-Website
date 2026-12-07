@@ -55,6 +55,21 @@ import {
 } from '../components/AdminFormUI';
 import { useAdminTabData } from '../hooks/useAdminData';
 
+function getSocialUrl(socialLinks, platform) {
+  const list = Array.isArray(socialLinks) ? socialLinks : [];
+  const found = list.find((s) => String(s?.platform || '').toLowerCase() === platform);
+  return found?.url || '';
+}
+
+function setSocialUrl(socialLinks, platform, url) {
+  const list = Array.isArray(socialLinks) ? socialLinks : [];
+  const idx = list.findIndex((s) => String(s?.platform || '').toLowerCase() === platform);
+  if (idx >= 0) {
+    return list.map((item, i) => (i === idx ? { ...item, url } : item));
+  }
+  return [...list, { platform, url }];
+}
+
 const NAV_GROUPS = [
   {
     group: 'Start Here',
@@ -1227,6 +1242,44 @@ export default function AdminDashboard() {
                         <Field label="Footer Tagline" value={settings.footerTagline} onChange={(v) => setSettings({ ...settings, footerTagline: v })} />
                       </div>
                       <TextArea label="Footer Description" value={settings.footerDescription} onChange={(v) => setSettings({ ...settings, footerDescription: v })} />
+                    </FormSection>
+
+                    <FormSection title="Social Media Links" badge="Footer (All Pages)" defaultOpen>
+                      <div className="grid sm:grid-cols-3 gap-4">
+                        <Field
+                          label="LinkedIn URL"
+                          value={getSocialUrl(settings.socialLinks, 'linkedin')}
+                          onChange={(v) =>
+                            setSettings({
+                              ...settings,
+                              socialLinks: setSocialUrl(settings.socialLinks, 'linkedin', v),
+                            })
+                          }
+                          placeholder="https://linkedin.com/company/..."
+                        />
+                        <Field
+                          label="Instagram URL"
+                          value={getSocialUrl(settings.socialLinks, 'instagram')}
+                          onChange={(v) =>
+                            setSettings({
+                              ...settings,
+                              socialLinks: setSocialUrl(settings.socialLinks, 'instagram', v),
+                            })
+                          }
+                          placeholder="https://instagram.com/..."
+                        />
+                        <Field
+                          label="Facebook URL"
+                          value={getSocialUrl(settings.socialLinks, 'facebook')}
+                          onChange={(v) =>
+                            setSettings({
+                              ...settings,
+                              socialLinks: setSocialUrl(settings.socialLinks, 'facebook', v),
+                            })
+                          }
+                          placeholder="https://facebook.com/..."
+                        />
+                      </div>
                     </FormSection>
 
                     <FormSection title="Legal Policies" badge="Privacy & Terms" defaultOpen={false}>

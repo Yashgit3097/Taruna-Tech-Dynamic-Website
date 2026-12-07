@@ -119,19 +119,25 @@ export default function Footer({ settings, services = [], onNavigate }) {
                 {settings.footerDescription}
               </p>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                {(settings.socialLinks || []).map((s, idx) => (
-                  <a
-                    key={idx}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={s.platform}
-                    title={s.platform}
-                    className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-300 hover:text-white hover:border-purple-400/50 transition-all"
-                  >
-                    <SocialIcon platform={s.platform} />
-                  </a>
-                ))}
+                {(settings.socialLinks || [])
+                  .filter((s) => s?.url && String(s.url).trim() !== '')
+                  .map((s, idx) => {
+                    const rawUrl = String(s.url).trim();
+                    const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+                    return (
+                      <a
+                        key={s.platform || idx}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={s.platform}
+                        title={s.platform}
+                        className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-300 hover:text-white hover:border-purple-400/50 transition-all"
+                      >
+                        <SocialIcon platform={s.platform} />
+                      </a>
+                    );
+                  })}
               </div>
             </div>
 
