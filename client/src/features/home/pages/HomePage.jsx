@@ -17,6 +17,7 @@ import { api, resolveMediaUrl } from '../../../app/api/apiClient';
 import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
+import ConsultationModal from '../../../components/feedback/ConsultationModal';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitTMark } from '../../../components/common/BrandLogo';
@@ -70,6 +71,7 @@ const COLOR_STYLES = {
 export default function Home() {
   const { data, brand, contact, loading, error, navigateWithLoader } = usePageData(api.getHome);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [consultOpen, setConsultOpen] = useState(false);
 
   // Consultation form state
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', service: '', message: '' });
@@ -192,13 +194,14 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={240}>
-            <a
-              href={settings.heroCtaHref}
-              className="inline-flex items-center gap-2.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-all hover:scale-[1.02] shadow-[0_0_30px_rgba(16,185,129,0.4)]"
+            <button
+              type="button"
+              onClick={() => setConsultOpen(true)}
+              className="inline-flex items-center gap-2.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-all hover:scale-[1.02] shadow-[0_0_30px_rgba(16,185,129,0.4)] cursor-pointer"
             >
               {settings.heroCtaLabel}
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </button>
           </Reveal>
 
           <Reveal delay={300}>
@@ -846,6 +849,7 @@ export default function Home() {
 
       {/* 13. FOOTER */}
       <Footer settings={{ ...brand, ...contact }} services={services} onNavigate={navigateWithLoader} />
+      <ConsultationModal open={consultOpen} onClose={() => setConsultOpen(false)} services={services} />
     </div>
   );
 }

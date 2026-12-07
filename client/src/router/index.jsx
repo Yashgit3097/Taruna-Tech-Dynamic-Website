@@ -12,6 +12,7 @@ const ProjectsPage = lazy(() => import('../features/projects/pages/ProjectsPage'
 const ProjectDetailPage = lazy(() => import('../features/projects/pages/ProjectDetailPage'));
 const EducationPage = lazy(() => import('../features/education/pages/EducationPage'));
 const CourseDetailPage = lazy(() => import('../features/education/pages/CourseDetailPage'));
+const CareersPage = lazy(() => import('../features/careers/pages/CareersPage'));
 const GlobalReachPage = lazy(() => import('../features/global/pages/GlobalReachPage'));
 const BlogPage = lazy(() => import('../features/blog/pages/BlogPage'));
 const BlogPostPage = lazy(() => import('../features/blog/pages/BlogPostPage'));
@@ -33,6 +34,7 @@ export default function AppRouter() {
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/education" element={<EducationPage />} />
           <Route path="/education/:slug" element={<CourseDetailPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/global" element={<GlobalReachPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />

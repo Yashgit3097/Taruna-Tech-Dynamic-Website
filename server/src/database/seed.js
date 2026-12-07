@@ -24,6 +24,7 @@ import {
   projectsSettings,
   projects,
   globalSettings,
+  careerJobs,
 } from './schema/index.js';
 
 export async function seedDatabase() {
@@ -37,6 +38,46 @@ export async function seedDatabase() {
   await db.execute(
     sql`ALTER TABLE contact_settings ADD COLUMN IF NOT EXISTS privacy_policy jsonb NOT NULL DEFAULT '{}'::jsonb`
   );
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS career_jobs (
+      id serial PRIMARY KEY,
+      title text NOT NULL,
+      department text NOT NULL DEFAULT 'Engineering',
+      location text NOT NULL DEFAULT 'Vadodara / Hybrid',
+      employment_type text NOT NULL DEFAULT 'Full-time',
+      experience text NOT NULL DEFAULT '1–3 Years',
+      salary_range text DEFAULT '',
+      description text NOT NULL,
+      requirements jsonb NOT NULL DEFAULT '[]'::jsonb,
+      skills jsonb NOT NULL DEFAULT '[]'::jsonb,
+      is_active boolean NOT NULL DEFAULT true,
+      sort_order integer NOT NULL DEFAULT 0,
+      created_at timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS career_applications (
+      id serial PRIMARY KEY,
+      job_id integer,
+      job_title text NOT NULL,
+      full_name text NOT NULL,
+      email text NOT NULL,
+      phone text NOT NULL,
+      experience text DEFAULT '',
+      portfolio_url text DEFAULT '',
+      cover_letter text DEFAULT '',
+      resume_path text NOT NULL DEFAULT '',
+      resume_original_name text NOT NULL DEFAULT '',
+      resume_size_bytes integer NOT NULL DEFAULT 0,
+      resume_compressed_bytes integer NOT NULL DEFAULT 0,
+      is_compressed boolean NOT NULL DEFAULT false,
+      status text NOT NULL DEFAULT 'new',
+      reviewed_at timestamp,
+      resume_expires_at timestamp,
+      resume_deleted_at timestamp,
+      created_at timestamp NOT NULL DEFAULT now()
+    )
+  `);
 
   // 1. Admin (admin / 123456)
   const [{ value: adminCount }] = await db.select({ value: count() }).from(admins);
@@ -605,6 +646,7 @@ export async function seedDatabase() {
 
     ensureLink('Projects', '/projects');
     ensureLink('Blog', '/blog');
+    ensureLink('Careers', '/careers');
     ensureLink('Global Reach', '/global');
 
     if (changed) {
@@ -1157,5 +1199,83 @@ Businesses launching mobile apps for field operations, logistics, or customer po
           .where(eq(globalSettings.id, 1));
       }
     }
+  }
+
+  const [{ value: careerCount }] = await db.select({ value: count() }).from(careerJobs);
+  if (careerCount === 0) {
+    await db.insert(careerJobs).values([
+      {
+        title: 'Full Stack MERN / PostgreSQL Developer',
+        department: 'Engineering',
+        location: 'Vadodara / Hybrid',
+        employmentType: 'Full-time',
+        experience: '1–3 Years',
+        salaryRange: 'Competitive + Performance Bonus',
+        description:
+          'Build scalable web applications, REST APIs, and modern React interfaces for our global enterprise and SaaS clients.',
+        requirements: [
+          'Strong proficiency in React.js, Node.js, and Express.js',
+          'Hands-on experience with PostgreSQL / MongoDB and schema design',
+          'Understanding of RESTful APIs, JWT authentication, and Git workflows',
+        ],
+        skills: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'REST APIs'],
+        isActive: true,
+        sortOrder: 1,
+      },
+      {
+        title: 'AI / Machine Learning Engineer',
+        department: 'AI & Data',
+        location: 'Remote / Vadodara',
+        employmentType: 'Full-time',
+        experience: '1–4 Years',
+        salaryRange: 'Competitive + Research Allowance',
+        description:
+          'Design, train, and deploy production AI/ML models, LLM workflows, and intelligent automation pipelines.',
+        requirements: [
+          'Strong Python skills with TensorFlow, PyTorch, or Scikit-learn',
+          'Experience building and deploying FastAPI / Node inference endpoints',
+          'Familiarity with RAG pipelines, embeddings, and prompt engineering',
+        ],
+        skills: ['Python', 'TensorFlow', 'LLMs', 'FastAPI', 'Vector DBs'],
+        isActive: true,
+        sortOrder: 2,
+      },
+      {
+        title: 'UI / UX Product Designer',
+        department: 'Design',
+        location: 'Vadodara / Hybrid',
+        employmentType: 'Full-time',
+        experience: '1–3 Years',
+        salaryRange: 'Competitive',
+        description:
+          'Craft intuitive user journeys, design systems, and high-craft interfaces for web and mobile products.',
+        requirements: [
+          'Portfolio demonstrating web & mobile product design in Figma',
+          'Strong grasp of design systems, typography, and micro-interactions',
+          'Ability to collaborate closely with frontend engineers',
+        ],
+        skills: ['Figma', 'Design Systems', 'Prototyping', 'UX Research'],
+        isActive: true,
+        sortOrder: 3,
+      },
+      {
+        title: 'Software Engineering Intern',
+        department: 'Engineering',
+        location: 'Vadodara (On-site / Hybrid)',
+        employmentType: 'Internship',
+        experience: '0–1 Year',
+        salaryRange: 'Stipend + PPO Opportunity',
+        description:
+          'Work alongside senior engineers on live client projects, learn production engineering practices, and grow into a full-time role.',
+        requirements: [
+          'Solid fundamentals in JavaScript, HTML/CSS, or Python',
+          'Eagerness to learn React, Node.js, and relational databases',
+          'Strong problem-solving mindset and team communication',
+        ],
+        skills: ['JavaScript', 'React', 'Node.js', 'Git'],
+        isActive: true,
+        sortOrder: 4,
+      },
+    ]);
   }
 }

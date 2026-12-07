@@ -1,5 +1,7 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { corsMiddleware } from './config/cors.js';
 import { errorHandler } from './common/errors/AppError.js';
 import { realtimeSyncMiddleware } from './realtime/socket.js';
@@ -17,12 +19,31 @@ import mediaRoutes from './modules/media/routes/mediaRoutes.js';
 import blogRoutes from './modules/blog/routes/blogRoutes.js';
 import projectsRoutes from './modules/projects/routes/projectsRoutes.js';
 import globalRoutes from './modules/global/routes/globalRoutes.js';
+import careersRoutes from './modules/careers/routes/careersRoutes.js';
+import { resumeUploadDir } from './common/middleware/uploadMiddleware.js';
 
 const app = express();
 
 app.use(corsMiddleware);
 app.use(express.json({ limit: '10mb' }));
 app.use(realtimeSyncMiddleware);
+
+// Serve compressed (.pdf.gz) or plain PDFs from /uploads/resume/
+app.get('/uploads/resume/:filename', (req, res, next) => {
+  const safeName = path.basename(req.params.filename || '');
+  const fullPath = path.join(resumeUploadDir, safeName);
+  if (!safeName || !fs.existsSync(fullPath)) {
+    return next();
+  }
+  if (safeName.endsWith('.gz')) {
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${safeName.replace(/\.gz$/, '')}"`);
+    return fs.createReadStream(fullPath).pipe(zlib.createGunzip()).pipe(res);
+  }
+  res.setHeader('Content-Type', 'application/pdf');
+  return res.sendFile(fullPath);
+});
+
 app.use('/uploads', express.static(path.resolve('uploads')));
 
 app.get('/api/health', (_req, res) => {
@@ -43,6 +64,7 @@ app.use('/api', mediaRoutes);
 app.use('/api', blogRoutes);
 app.use('/api', projectsRoutes);
 app.use('/api', globalRoutes);
+app.use('/api', careersRoutes);
 app.use(errorHandler);
 
 export default app;

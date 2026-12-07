@@ -10,3 +10,4 @@ export * from './leads.schema.js';
 export * from './blog.schema.js';
 export * from './projects.schema.js';
 export * from './global.schema.js';
+export * from './careers.schema.js';

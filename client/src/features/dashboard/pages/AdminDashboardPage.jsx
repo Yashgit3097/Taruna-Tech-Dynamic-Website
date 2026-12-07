@@ -33,6 +33,7 @@ import SeoHead from '../../../components/common/SeoHead';
 import BlogPostsEditor from '../components/BlogPostsEditor';
 import ProjectsEditor from '../components/ProjectsEditor';
 import CoursesEditor from '../components/CoursesEditor';
+import CareersEditor from '../components/CareersEditor';
 import LegalPoliciesEditor from '../components/LegalPoliciesEditor';
 import AdminOverview from '../components/AdminOverview';
 import AdminSectionBanner from '../components/AdminSectionBanner';
@@ -57,6 +58,7 @@ const NAV_GROUPS = [
       { id: 'education', label: 'Education', icon: GraduationCap },
       { id: 'global-page', label: 'Global Reach Page', icon: Globe },
       { id: 'blog', label: 'Blog & Articles', icon: BookOpen },
+      { id: 'careers', label: 'Careers & Resumes', icon: Briefcase },
       { id: 'contact', label: 'Contact & Footer', icon: Phone },
     ],
   },
@@ -130,6 +132,12 @@ const TAB_INFO = {
     description: 'Write and publish articles with cover images, categories, and tags, or save them as drafts.',
     locationLabel: 'Blog Page (/blog) & Article Pages',
     livePath: '/blog',
+  },
+  careers: {
+    title: 'Careers & Resume Manager',
+    description: 'Manage open positions, view compressed PDF resumes, and track 30-day post-review auto-deletion.',
+    locationLabel: 'Careers Page (/careers)',
+    livePath: '/careers',
   },
   'why-stats': {
     title: 'Why Choose Us & Key Numbers',
@@ -1429,6 +1437,8 @@ export default function AdminDashboard() {
               />
             </div>
           )}
+
+          {tab === 'careers' && <CareersEditor onNotify={notify} />}
 
           {tab === 'leads' && (
             <div className="glass-card rounded-2xl p-6 space-y-4">

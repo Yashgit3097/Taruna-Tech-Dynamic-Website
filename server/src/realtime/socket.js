@@ -17,6 +17,7 @@ function resolveDomainFromPath(path = '') {
   if (clean.includes('/contact')) return 'contact';
   if (clean.includes('/consultations')) return 'consultations';
   if (clean.includes('/demo-requests')) return 'demo-requests';
+  if (clean.includes('/careers')) return 'careers';
   return 'all';
 }
 

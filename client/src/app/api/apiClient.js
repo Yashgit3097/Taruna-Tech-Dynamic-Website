@@ -179,4 +179,33 @@ export const api = {
     request(`/api/admin/demo-requests/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   deleteDemoRequest: (id) =>
     request(`/api/admin/demo-requests/${id}`, { method: 'DELETE' }),
+
+  // Careers (Public + Admin)
+  getCareers: () => request('/api/careers'),
+  submitCareerApplication: (formData) =>
+    request('/api/careers/apply', { method: 'POST', body: formData }),
+  getAdminCareers: () => request('/api/admin/careers'),
+  createCareerJob: (payload) =>
+    request('/api/admin/careers/jobs', { method: 'POST', body: JSON.stringify(payload) }),
+  updateCareerJob: (id, payload) =>
+    request(`/api/admin/careers/jobs/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteCareerJob: (id) =>
+    request(`/api/admin/careers/jobs/${id}`, { method: 'DELETE' }),
+  updateCareerApplicationStatus: (id, status) =>
+    request(`/api/admin/careers/applications/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  deleteCareerResume: (id) =>
+    request(`/api/admin/careers/applications/${id}/resume`, { method: 'DELETE' }),
+  deleteCareerApplication: (id) =>
+    request(`/api/admin/careers/applications/${id}`, { method: 'DELETE' }),
+  async fetchCareerResumeBlob(id) {
+    const token = getToken();
+    const res = await fetch(`${env.apiBaseUrl}/api/admin/careers/applications/${id}/resume`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Unable to load resume PDF');
+    }
+    return res.blob();
+  },
 };
