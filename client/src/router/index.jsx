@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import PageLoader from '../components/feedback/PageLoader';
+import InitialConsultationModal from '../components/feedback/InitialConsultationModal';
 import ProtectedRoute from '../features/auth/components/ProtectedRoute';
 
 const HomePage = lazy(() => import('../features/home/pages/HomePage'));
@@ -23,6 +24,7 @@ const AdminDashboardPage = lazy(() => import('../features/dashboard/pages/AdminD
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <InitialConsultationModal />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
