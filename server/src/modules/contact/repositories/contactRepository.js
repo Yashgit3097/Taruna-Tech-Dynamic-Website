@@ -7,7 +7,16 @@ export const contactRepository = {
     const [[settings], countriesList, servicesList] = await Promise.all([
       db.select().from(contactSettings).where(eq(contactSettings.id, 1)),
       db.select().from(countries).orderBy(asc(countries.sortOrder), asc(countries.id)),
-      db.select({ id: services.id, title: services.title }).from(services).orderBy(asc(services.sortOrder), asc(services.id)),
+      db.select({
+        id: services.id,
+        slug: services.slug,
+        title: services.title,
+        description: services.description,
+        icon: services.icon,
+        color: services.color,
+      })
+        .from(services)
+        .orderBy(asc(services.sortOrder), asc(services.id)),
     ]);
     return { settings: settings || null, countries: countriesList, services: servicesList };
   },

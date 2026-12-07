@@ -354,9 +354,20 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((svc, idx) => {
               const style = COLOR_STYLES[svc.color] || COLOR_STYLES.purple;
+              const serviceSlug =
+                svc.slug ||
+                String(svc.title || svc.id)
+                  .toLowerCase()
+                  .trim()
+                  .replace(/[^a-z0-9\s-]/g, '')
+                  .replace(/\s+/g, '-');
               return (
                 <Reveal key={svc.id} delay={(idx % 4) * 80}>
-                  <div className={`glass-card rounded-2xl p-6 h-full flex flex-col justify-between group hover:-translate-y-1 ${style.hover}`}>
+                  <Link
+                    to={`/services/${serviceSlug}`}
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+                    className={`glass-card rounded-2xl p-6 h-full flex flex-col justify-between group hover:-translate-y-1 ${style.hover}`}
+                  >
                     <div>
                       <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5`}>
                         <IconResolver name={svc.icon} className="w-5 h-5" />
@@ -364,13 +375,12 @@ export default function Home() {
                       <h3 className="text-base font-bold text-white mb-2">{svc.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">{svc.description}</p>
                     </div>
-                    <a
-                      href={svc.link || '#consultation'}
+                    <span
                       className={`inline-flex items-center gap-1.5 text-xs font-semibold ${style.link} group-hover:gap-2.5 transition-all`}
                     >
-                      Learn more <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
+                      View Details <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
                 </Reveal>
               );
             })}
