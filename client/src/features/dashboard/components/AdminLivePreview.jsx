@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { resolveMediaUrl } from '../../../app/api/apiClient';
+import TechWheelCarousel from '../../../components/common/TechWheelCarousel';
 
 function PreviewFrame({ route = '/', label, children }) {
   return (
@@ -197,6 +198,8 @@ export default function AdminLivePreview({ tab, settings, content, livePath = '/
                   <span>{settings.heroBottomStat2}</span>
                 </div>
               )}
+
+              <TechWheelCarousel items={settings.techStack || []} compact />
             </div>
           </div>
         </div>

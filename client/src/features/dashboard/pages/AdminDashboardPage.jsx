@@ -20,6 +20,7 @@ import {
   Menu,
   MessageSquare,
   Phone,
+  Plus,
   Quote,
   RotateCcw,
   Save,
@@ -799,6 +800,121 @@ export default function AdminDashboard() {
                         uploading={uploadingField === 'heroBgVideoUrl'}
                         uploadButtonText="Upload Video"
                       />
+                    </FormSection>
+
+                    <FormSection
+                      title="Hero Technologies Wheel Carousel"
+                      subtitle="Edit technologies (MERN, PERN, Next.js, etc.), hover labels, and logo images"
+                      badge="Below Hero Stats"
+                      defaultOpen={false}
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-xs text-slate-400">
+                          {(settings.techStack || []).length} technologies configured
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSettings((s) => ({
+                              ...s,
+                              techStack: [
+                                ...(s.techStack || []),
+                                { name: 'New Tech', label: 'New Technology Stack', logoUrl: '' },
+                              ],
+                            }))
+                          }
+                          className="btn-gradient px-3.5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Add Tech
+                        </button>
+                      </div>
+
+                      <div className="space-y-3">
+                        {(settings.techStack || []).map((tech, idx) => (
+                          <div
+                            key={idx}
+                            className="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-3"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-purple-300">
+                                #{idx + 1} {tech.name || 'Technology'}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSettings((s) => ({
+                                    ...s,
+                                    techStack: (s.techStack || []).filter((_, i) => i !== idx),
+                                  }))
+                                }
+                                className="p-1.5 rounded-lg bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                                title="Remove technology"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                            <div className="grid sm:grid-cols-2 gap-3">
+                              <Field
+                                label="Short Name"
+                                placeholder="e.g. MERN"
+                                value={tech.name}
+                                onChange={(v) =>
+                                  setSettings((s) => ({
+                                    ...s,
+                                    techStack: (s.techStack || []).map((item, i) =>
+                                      i === idx ? { ...item, name: v } : item
+                                    ),
+                                  }))
+                                }
+                              />
+                              <Field
+                                label="Hover Label"
+                                placeholder="e.g. MERN Stack (MongoDB, Express, React, Node.js)"
+                                value={tech.label}
+                                onChange={(v) =>
+                                  setSettings((s) => ({
+                                    ...s,
+                                    techStack: (s.techStack || []).map((item, i) =>
+                                      i === idx ? { ...item, label: v } : item
+                                    ),
+                                  }))
+                                }
+                              />
+                            </div>
+                            <MediaUploadField
+                              label="Technology Logo / Icon"
+                              description="Upload PNG/SVG or paste an icon URL"
+                              urlValue={tech.logoUrl}
+                              onUrlChange={(v) =>
+                                setSettings((s) => ({
+                                  ...s,
+                                  techStack: (s.techStack || []).map((item, i) =>
+                                    i === idx ? { ...item, logoUrl: v } : item
+                                  ),
+                                }))
+                              }
+                              onUploadFile={(file) =>
+                                handleFileUpload(
+                                  file,
+                                  tech.logoUrl,
+                                  (url) =>
+                                    setSettings((s) => ({
+                                      ...s,
+                                      techStack: (s.techStack || []).map((item, i) =>
+                                        i === idx ? { ...item, logoUrl: url } : item
+                                      ),
+                                    })),
+                                  `techStack-${idx}`
+                                )
+                              }
+                              uploading={uploadingField === `techStack-${idx}`}
+                              accept="image/*"
+                              mediaType="image"
+                              uploadButtonText="Upload Icon"
+                            />
+                          </div>
+                        ))}
+                      </div>
                     </FormSection>
                   </form>
                 )}

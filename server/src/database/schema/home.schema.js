@@ -18,6 +18,7 @@ export const homeSettings = pgTable('home_settings', {
   heroBottomStat1: text('hero_bottom_stat1').notNull(),
   heroBottomStat2: text('hero_bottom_stat2').notNull(),
   heroBadgeText: text('hero_badge_text').notNull(),
+  techStack: jsonb('tech_stack').notNull().default([]),
 
   aboutEyebrow: text('about_eyebrow').notNull(),
   aboutTitle: text('about_title').notNull(),

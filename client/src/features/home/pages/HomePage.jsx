@@ -21,6 +21,7 @@ import ConsultationModal from '../../../components/feedback/ConsultationModal';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitTMark } from '../../../components/common/BrandLogo';
+import TechWheelCarousel from '../../../components/common/TechWheelCarousel';
 import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
@@ -173,7 +174,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.16),transparent_65%)]" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-8 sm:py-10">
           <Reveal immediate>
             <p className="text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-slate-300 mb-6">
               {settings.heroEyebrow}
@@ -214,7 +215,7 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={300}>
-            <div className="mt-14 pt-6 border-t border-white/10 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm text-slate-300">
+            <div className="mt-8 pt-5 border-t border-white/10 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm text-slate-300">
               <span className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-purple-400" />
                 {settings.heroBottomStat1}
@@ -230,6 +231,8 @@ export default function Home() {
                 99.8% Client Satisfaction
               </span>
             </div>
+
+            <TechWheelCarousel items={settings.techStack || []} />
           </Reveal>
         </div>
 

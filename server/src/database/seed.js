@@ -27,6 +27,25 @@ import {
   careerJobs,
 } from './schema/index.js';
 
+const DEFAULT_TECH_STACK = [
+  { name: 'React.js', label: 'React.js', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+  { name: 'Node.js', label: 'Node.js', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+  { name: 'Express.js', label: 'Express.js', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
+  { name: 'MongoDB', label: 'MongoDB', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
+  { name: 'JavaScript', label: 'JavaScript', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
+  { name: 'TypeScript', label: 'TypeScript', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+  { name: 'Next.js', label: 'Next.js', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+  { name: 'Tailwind CSS', label: 'Tailwind CSS', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'HTML5', label: 'HTML5', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+  { name: 'CSS3', label: 'CSS3', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+  { name: 'PostgreSQL', label: 'PostgreSQL', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
+  { name: 'Git', label: 'Git', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
+  { name: 'GitHub', label: 'GitHub', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg' },
+  { name: 'Docker', label: 'Docker', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
+  { name: 'Socket.IO', label: 'Socket.IO', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg' },
+  { name: 'Vite', label: 'Vite', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg' },
+];
+
 export async function seedDatabase() {
   // Ensure new JSONB columns exist on existing databases before querying
   await db.execute(
@@ -46,6 +65,9 @@ export async function seedDatabase() {
   );
   await db.execute(
     sql`ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS seo_keywords text DEFAULT ''`
+  );
+  await db.execute(
+    sql`ALTER TABLE home_settings ADD COLUMN IF NOT EXISTS tech_stack jsonb NOT NULL DEFAULT '[]'::jsonb`
   );
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS career_jobs (
@@ -131,6 +153,12 @@ export async function seedDatabase() {
 
   // 3. Home Settings
   const [{ value: homeCount }] = await db.select({ value: count() }).from(homeSettings);
+  if (homeCount > 0) {
+    const [existingHome] = await db.select({ techStack: homeSettings.techStack }).from(homeSettings).where(eq(homeSettings.id, 1));
+    if (!Array.isArray(existingHome?.techStack) || existingHome.techStack.length === 0) {
+      await db.update(homeSettings).set({ techStack: DEFAULT_TECH_STACK }).where(eq(homeSettings.id, 1));
+    }
+  }
   if (homeCount === 0) {
     await db.insert(homeSettings).values({
       id: 1,
@@ -151,6 +179,7 @@ export async function seedDatabase() {
       heroBottomStat1: '15+ Years Experience',
       heroBottomStat2: '35+ Countries Served',
       heroBadgeText: 'DECADES OF HANDS-ON EXPERTISE • DECADES OF HANDS-ON EXPERTISE • ',
+      techStack: DEFAULT_TECH_STACK,
 
       aboutEyebrow: 'ABOUT TARUNA TECHNOLOGY',
       aboutTitle: 'Innovating the Future with',

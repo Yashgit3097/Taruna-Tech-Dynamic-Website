@@ -259,10 +259,10 @@ export default function Footer({ settings, services = [], onNavigate }) {
       <button
         type="button"
         onClick={() => setConsultOpen(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 group cursor-pointer"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 group cursor-pointer overflow-visible"
         aria-label="Open Consultation Form"
       >
-        <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-[#120f28] border border-white/10 text-xs font-semibold text-white shadow-lg">
+        <span className="pointer-events-none px-3 py-1.5 rounded-lg bg-[#120f28]/95 border border-purple-400/35 text-xs font-semibold text-white shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200">
           Consultation
         </span>
         <span className="w-12 h-12 rounded-full btn-gradient flex items-center justify-center text-white shadow-xl shadow-purple-500/30 group-hover:scale-110 transition-transform">

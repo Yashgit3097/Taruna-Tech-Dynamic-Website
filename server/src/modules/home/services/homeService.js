@@ -19,6 +19,7 @@ const ALLOWED_KEYS = [
   'heroBottomStat1',
   'heroBottomStat2',
   'heroBadgeText',
+  'techStack',
   'aboutEyebrow',
   'aboutTitle',
   'aboutTitleHighlight',

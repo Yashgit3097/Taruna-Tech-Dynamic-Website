@@ -140,6 +140,7 @@ export default function Navbar({ settings, onNavigate, onApplyNow }) {
                 <a
                   key={item.label}
                   href={target}
+                  data-glossy="true"
                   onClick={(e) => handleNavClick(e, item.href, item.label)}
                   className={`px-3 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap border transition-all duration-200 ${
                     isActive
