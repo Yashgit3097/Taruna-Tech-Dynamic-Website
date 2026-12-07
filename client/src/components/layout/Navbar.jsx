@@ -125,7 +125,7 @@ export default function Navbar({ settings, onNavigate, onApplyNow }) {
               brandName={settings.brandName}
               brandSubtext={settings.brandSubtext}
               brandTagline={settings.brandTagline}
-              logoUrl={settings.logoUrl}
+              logoUrl="/logo.png"
               compact
             />
           </a>

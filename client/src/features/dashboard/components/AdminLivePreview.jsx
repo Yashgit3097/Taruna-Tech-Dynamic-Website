@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { resolveMediaUrl } from '../../../app/api/apiClient';
+import PartnerLogo from '../../../components/common/PartnerLogo';
 import TechWheelCarousel from '../../../components/common/TechWheelCarousel';
 
 function PreviewFrame({ route = '/', label, children }) {
@@ -491,11 +492,7 @@ export default function AdminLivePreview({ tab, settings, content, livePath = '/
               {(content.partners || []).slice(0, 6).map((p) => (
                 <div key={p.id} className="rounded-xl bg-white/[0.03] border border-white/10 p-2.5 flex items-center gap-2.5">
                   {p.logoUrl ? (
-                    <img
-                      src={resolveMediaUrl(p.logoUrl)}
-                      alt={p.name}
-                      className="h-7 w-7 object-contain rounded bg-white/5 p-0.5 shrink-0"
-                    />
+                    <PartnerLogo logoUrl={p.logoUrl} name={p.name} compact />
                   ) : (
                     <div className="w-7 h-7 rounded-lg bg-purple-500/20 flex items-center justify-center text-[10px] font-bold text-purple-200 shrink-0">
                       {(p.name || 'P').slice(0, 2).toUpperCase()}

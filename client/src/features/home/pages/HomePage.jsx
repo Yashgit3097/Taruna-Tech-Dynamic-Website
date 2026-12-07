@@ -25,6 +25,7 @@ import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../co
 import OptimizedBackgroundVideo from '../../../components/ui/OptimizedBackgroundVideo';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
+import PartnerLogo from '../../../components/common/PartnerLogo';
 
 const COLOR_STYLES = {
   purple: {
@@ -467,7 +468,7 @@ export default function Home() {
                   className="glass-card rounded-2xl w-64 h-40 p-5 flex flex-col items-center justify-center gap-3 shrink-0"
                 >
                   {p.logoUrl ? (
-                    <img src={resolveMediaUrl(p.logoUrl)} alt={p.name} className="h-14 w-auto object-contain rounded" />
+                    <PartnerLogo logoUrl={p.logoUrl} name={p.name} />
                   ) : (
                     <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/30 to-pink-500/30 border border-white/10 flex items-center justify-center font-display font-bold text-lg text-white">
                       {p.name.slice(0, 2).toUpperCase()}
@@ -490,7 +491,7 @@ export default function Home() {
                   className="glass-card rounded-2xl w-64 h-40 p-5 flex flex-col items-center justify-center gap-3 shrink-0"
                 >
                   {p.logoUrl ? (
-                    <img src={resolveMediaUrl(p.logoUrl)} alt={p.name} className="h-14 w-auto object-contain rounded" />
+                    <PartnerLogo logoUrl={p.logoUrl} name={p.name} />
                   ) : (
                     <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center font-display font-bold text-lg text-white">
                       {p.name.slice(0, 2).toUpperCase()}

@@ -135,20 +135,6 @@ export default function ProductsPage() {
             </div>
           </Reveal>
         </div>
-
-        {/* Right Edge Quick Jump Pills */}
-        <div className="hidden xl:flex flex-col gap-2.5 absolute right-6 top-1/2 -translate-y-1/2 z-20">
-          {products.slice(0, 4).map((p, idx) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => scrollToProduct(idx)}
-              className="px-3.5 py-2 rounded-xl glass-card text-[11px] font-semibold text-slate-200 hover:text-white hover:border-purple-400/40 text-left cursor-pointer"
-            >
-              {p.title}
-            </button>
-          ))}
-        </div>
       </section>
 
       {/* 2. CORE SOFTWARE SOLUTIONS */}

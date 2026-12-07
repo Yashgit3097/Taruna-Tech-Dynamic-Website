@@ -1,5 +1,3 @@
-import { CircuitTMark } from '../common/BrandLogo';
-
 export default function PageLoader({ message = 'Loading Experience...' }) {
   return (
     <div
@@ -21,8 +19,12 @@ export default function PageLoader({ message = 'Loading Experience...' }) {
           <div className="absolute inset-2 rounded-full border-2 border-transparent border-t-pink-500 border-r-purple-500/70 border-b-cyan-400/60 animate-spin" />
 
           {/* Center frosted emblem */}
-          <div className="w-20 h-20 rounded-full bg-[#100d24]/90 border border-white/15 backdrop-blur-xl flex items-center justify-center shadow-[0_0_35px_rgba(168,85,247,0.35)]">
-            <CircuitTMark className="w-10 h-11 drop-shadow-[0_0_12px_rgba(236,72,153,0.45)]" />
+          <div className="w-20 h-20 rounded-full bg-[#100d24]/90 border border-white/15 backdrop-blur-xl flex items-center justify-center shadow-[0_0_35px_rgba(168,85,247,0.35)] p-3">
+            <img
+              src="/logo.png"
+              alt="Taruna Technology"
+              className="w-full h-full object-contain drop-shadow-[0_0_12px_rgba(236,72,153,0.45)]"
+            />
           </div>
         </div>
 

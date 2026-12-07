@@ -62,11 +62,13 @@ export default function BrandLogo({
   logoUrl = '',
   compact = false,
 }) {
-  if (logoUrl) {
+  const resolvedLogo = logoUrl ? resolveMediaUrl(logoUrl) : '/logo.png';
+
+  if (resolvedLogo) {
     return (
       <div className="inline-flex items-center justify-center">
         <img
-          src={resolveMediaUrl(logoUrl)}
+          src={resolvedLogo}
           alt={brandName}
           className={
             compact
