@@ -1,8 +1,22 @@
 import { and, asc, desc, eq, isNull, lte, ne } from 'drizzle-orm';
 import { db } from '../../../database/db.js';
-import { careerApplications, careerJobs } from '../../../database/schema/index.js';
+import { careerApplications, careerJobs, careerSettings } from '../../../database/schema/index.js';
 
 export const careersRepository = {
+  async getSettings() {
+    const [settings] = await db.select().from(careerSettings).where(eq(careerSettings.id, 1));
+    return settings || { id: 1, careersHeroBgVideoUrl: '' };
+  },
+
+  async patchSettings(patch) {
+    const [updated] = await db
+      .update(careerSettings)
+      .set({ ...patch, updatedAt: new Date() })
+      .where(eq(careerSettings.id, 1))
+      .returning();
+    return updated;
+  },
+
   async getPublicJobs() {
     return db
       .select()

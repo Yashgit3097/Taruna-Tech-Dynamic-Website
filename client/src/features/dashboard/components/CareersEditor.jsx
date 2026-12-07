@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../../../app/api/apiClient';
+import { MediaUploadField } from './AdminFormUI';
 
 function formatBytes(bytes = 0) {
   if (!bytes) return '0 B';
@@ -41,6 +42,9 @@ export default function CareersEditor({ onNotify }) {
   const [loading, setLoading] = useState(true);
   const [jobs, setJobs] = useState([]);
   const [applications, setApplications] = useState([]);
+  const [heroVideoUrl, setHeroVideoUrl] = useState('');
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [savingVideo, setSavingVideo] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
 
   // PDF Viewer Modal state
@@ -58,6 +62,7 @@ export default function CareersEditor({ onNotify }) {
       const res = await api.getAdminCareers();
       setJobs(res.jobs || []);
       setApplications(res.applications || []);
+      setHeroVideoUrl(res.settings?.careersHeroBgVideoUrl || '');
       const map = {};
       (res.jobs || []).forEach((j) => {
         map[j.id] = {
@@ -245,6 +250,58 @@ export default function CareersEditor({ onNotify }) {
             Open Positions ({jobs.length})
           </button>
         </div>
+      </div>
+
+      {/* Careers Page Hero Background Video */}
+      <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-base sm:text-lg font-bold text-white">Careers Page Hero Background Video</h3>
+            <p className="text-xs text-slate-400">Upload an MP4/WebM or paste a URL for the /careers hero background</p>
+          </div>
+          <button
+            type="button"
+            disabled={savingVideo}
+            onClick={async () => {
+              setSavingVideo(true);
+              try {
+                await api.patchCareersSettings({ careersHeroBgVideoUrl: heroVideoUrl });
+                onNotify?.('Careers hero video saved!', 'success');
+              } catch (err) {
+                onNotify?.(`Error: ${err.message}`, 'error');
+              } finally {
+                setSavingVideo(false);
+              }
+            }}
+            className="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+          >
+            {savingVideo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+            {savingVideo ? 'Saving...' : 'Save Video'}
+          </button>
+        </div>
+
+        <MediaUploadField
+          label="Careers Hero Video (MP4 / WebM)"
+          description="Displayed behind the Careers hero headline"
+          urlValue={heroVideoUrl}
+          onUrlChange={setHeroVideoUrl}
+          onUploadFile={async (file) => {
+            setUploadingVideo(true);
+            try {
+              const res = await api.uploadFile(file, heroVideoUrl);
+              setHeroVideoUrl(res.url);
+              onNotify?.('Video uploaded! Click Save Video to publish.', 'success');
+            } catch (err) {
+              onNotify?.(`Upload error: ${err.message}`, 'error');
+            } finally {
+              setUploadingVideo(false);
+            }
+          }}
+          uploading={uploadingVideo}
+          accept="video/mp4,video/webm"
+          mediaType="video"
+          uploadButtonText="Upload Video"
+        />
       </div>
 
       {subTab === 'applications' ? (

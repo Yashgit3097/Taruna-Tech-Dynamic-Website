@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { resolveMediaUrl } from '../../../app/api/apiClient';
+import IconPickerField from './IconPickerField';
 
 export function Field({
   label,
@@ -449,17 +450,28 @@ export function CollectionPanel({
                     <div className="grid sm:grid-cols-2 gap-3.5">
                       {fields
                         .filter((f) => f.type !== 'image')
-                        .map((f) => (
-                          <Field
-                            key={f.key}
-                            label={f.label}
-                            type={f.type || 'text'}
-                            hint={f.hint}
-                            placeholder={f.placeholder}
-                            value={draft[f.key]}
-                            onChange={(val) => updateDraftField(item.id, f.key, val)}
-                          />
-                        ))}
+                        .map((f) =>
+                          f.type === 'icon' ? (
+                            <IconPickerField
+                              key={f.key}
+                              label={f.label}
+                              hint={f.hint}
+                              placeholder={f.placeholder}
+                              value={draft[f.key]}
+                              onChange={(val) => updateDraftField(item.id, f.key, val)}
+                            />
+                          ) : (
+                            <Field
+                              key={f.key}
+                              label={f.label}
+                              type={f.type || 'text'}
+                              hint={f.hint}
+                              placeholder={f.placeholder}
+                              value={draft[f.key]}
+                              onChange={(val) => updateDraftField(item.id, f.key, val)}
+                            />
+                          )
+                        )}
                     </div>
                     {fields
                       .filter((f) => f.type === 'image')
@@ -685,7 +697,7 @@ export function ProductsEditor({ items, onCreate, onUpdate, onDelete }) {
                     <Field label="Title" value={draft.title} onChange={(v) => setDraft(item.id, { title: v })} />
                     <Field label="Badge" hint="e.g. Most Popular" value={draft.badge} onChange={(v) => setDraft(item.id, { badge: v })} />
                     <Field label="Subtitle Pill" value={draft.subtitle} onChange={(v) => setDraft(item.id, { subtitle: v })} />
-                    <Field label="Icon" hint="LayoutGrid, Users, Code2, Globe" value={draft.icon} onChange={(v) => setDraft(item.id, { icon: v })} />
+                    <IconPickerField label="Icon" value={draft.icon} onChange={(v) => setDraft(item.id, { icon: v })} />
                     <Field label="Color" hint="purple, pink, blue, amber, cyan" value={draft.color} onChange={(v) => setDraft(item.id, { color: v })} />
                     <Field label="Sort Order" type="number" value={draft.sortOrder} onChange={(v) => setDraft(item.id, { sortOrder: v })} />
                   </div>

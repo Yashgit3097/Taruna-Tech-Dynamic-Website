@@ -70,6 +70,18 @@ export async function seedDatabase() {
     sql`ALTER TABLE home_settings ADD COLUMN IF NOT EXISTS tech_stack jsonb NOT NULL DEFAULT '[]'::jsonb`
   );
   await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS career_settings (
+      id integer PRIMARY KEY DEFAULT 1,
+      careers_hero_bg_video_url text DEFAULT '',
+      updated_at timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    INSERT INTO career_settings (id, careers_hero_bg_video_url)
+    VALUES (1, '')
+    ON CONFLICT (id) DO NOTHING
+  `);
+  await db.execute(sql`
     CREATE TABLE IF NOT EXISTS career_jobs (
       id serial PRIMARY KEY,
       title text NOT NULL,

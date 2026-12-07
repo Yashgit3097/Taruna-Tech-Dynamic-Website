@@ -653,9 +653,9 @@ export default function Home() {
             {visibleTestimonials.map((t, idx) => (
               <div
                 key={`${t.id}-${idx}`}
-                className={`glass-card rounded-2xl p-7 flex flex-col justify-between ${
-                  idx === 1 ? 'md:-translate-y-2 border-purple-500/35' : ''
-                }`}
+                className={`glass-card rounded-2xl p-7 flex-col justify-between ${
+                  idx === 0 ? 'flex' : 'hidden md:flex'
+                } ${idx === 1 ? 'md:-translate-y-2 border-purple-500/35' : ''}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">

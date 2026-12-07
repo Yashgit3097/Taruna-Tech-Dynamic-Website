@@ -185,6 +185,8 @@ export const api = {
   submitCareerApplication: (formData) =>
     request('/api/careers/apply', { method: 'POST', body: formData }),
   getAdminCareers: () => request('/api/admin/careers'),
+  patchCareersSettings: (patch) =>
+    request('/api/admin/careers/settings', { method: 'PATCH', body: JSON.stringify(patch) }),
   createCareerJob: (payload) =>
     request('/api/admin/careers/jobs', { method: 'POST', body: JSON.stringify(payload) }),
   updateCareerJob: (id, payload) =>

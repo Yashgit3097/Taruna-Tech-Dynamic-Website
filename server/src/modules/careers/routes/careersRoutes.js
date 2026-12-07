@@ -11,6 +11,7 @@ router.post('/careers/apply', uploadResumePdf, careersController.apply);
 
 // Admin
 router.get('/admin/careers', requireAuth, careersController.getAdmin);
+router.patch('/admin/careers/settings', requireAuth, careersController.patchSettings);
 router.post('/admin/careers/jobs', requireAuth, careersController.createJob);
 router.put('/admin/careers/jobs/:id', requireAuth, careersController.updateJob);
 router.delete('/admin/careers/jobs/:id', requireAuth, careersController.removeJob);

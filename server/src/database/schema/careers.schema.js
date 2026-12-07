@@ -1,5 +1,11 @@
 import { boolean, integer, jsonb, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
 
+export const careerSettings = pgTable('career_settings', {
+  id: integer('id').primaryKey().default(1),
+  careersHeroBgVideoUrl: text('careers_hero_bg_video_url').default(''),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
 export const careerJobs = pgTable('career_jobs', {
   id: serial('id').primaryKey(),
   title: text('title').notNull(),

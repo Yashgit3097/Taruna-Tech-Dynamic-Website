@@ -3,6 +3,7 @@ import path from 'path';
 import zlib from 'zlib';
 import { promisify } from 'util';
 import { AppError } from '../../../common/errors/AppError.js';
+import { buildPartialPatch } from '../../../common/utils/patchHelper.js';
 import { resumeUploadDir } from '../../../common/middleware/uploadMiddleware.js';
 import { careersRepository } from '../repositories/careersRepository.js';
 
@@ -27,16 +28,24 @@ async function safeUnlinkResume(resumePath) {
 
 export const careersService = {
   async getPublicPageData() {
-    const jobs = await careersRepository.getPublicJobs();
-    return { jobs };
+    const [settings, jobs] = await Promise.all([
+      careersRepository.getSettings(),
+      careersRepository.getPublicJobs(),
+    ]);
+    return { settings, jobs };
   },
 
   async getAdminData() {
-    const [jobs, applications] = await Promise.all([
+    const [settings, jobs, applications] = await Promise.all([
+      careersRepository.getSettings(),
       careersRepository.getAllJobs(),
       careersRepository.getAllApplications(),
     ]);
-    return { jobs, applications };
+    return { settings, jobs, applications };
+  },
+
+  patchSettings(body) {
+    return careersRepository.patchSettings(buildPartialPatch(body, ['careersHeroBgVideoUrl']));
   },
 
   createJob(body) {

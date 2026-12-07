@@ -26,6 +26,14 @@ export const careersController = {
     }
   },
 
+  async patchSettings(req, res, next) {
+    try {
+      res.json({ settings: await careersService.patchSettings(req.body) });
+    } catch (err) {
+      next(err);
+    }
+  },
+
   async createJob(req, res, next) {
     try {
       res.status(201).json({ item: await careersService.createJob(req.body) });

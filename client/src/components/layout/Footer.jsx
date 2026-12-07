@@ -105,20 +105,20 @@ export default function Footer({ settings, services = [], onNavigate }) {
 
   return (
     <>
-      <footer className="border-t border-purple-500/20 bg-[#050411] pt-16 pb-8">
+      <footer className="border-t border-purple-500/20 bg-[#050411] pt-12 sm:pt-16 pb-20 sm:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-4 space-y-4">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 sm:gap-10 pb-10 sm:pb-12 border-b border-white/10">
+            <div className="col-span-2 lg:col-span-4 space-y-4">
               <BrandLogo
                 brandName={settings.brandName}
                 brandSubtext={settings.brandSubtext}
                 brandTagline={settings.brandTagline}
                 logoUrl={settings.logoUrl}
               />
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
                 {settings.footerDescription}
               </p>
-              <div className="flex items-center gap-2.5 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 {(settings.socialLinks || []).map((s, idx) => (
                   <a
                     key={idx}
@@ -135,11 +135,11 @@ export default function Footer({ settings, services = [], onNavigate }) {
               </div>
             </div>
 
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+            <div className="col-span-1 lg:col-span-3">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-4 sm:mb-5">
                 — SERVICES
               </h3>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
+              <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-slate-400">
                 {services.map((s) => {
                   const sSlug =
                     s.slug ||
@@ -153,7 +153,7 @@ export default function Footer({ settings, services = [], onNavigate }) {
                       <Link
                         to={`/services/${sSlug}`}
                         onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                        className="hover:text-white transition-colors"
+                        className="hover:text-white transition-colors inline-block py-0.5"
                       >
                         {s.title}
                       </Link>
@@ -163,14 +163,18 @@ export default function Footer({ settings, services = [], onNavigate }) {
               </ul>
             </div>
 
-            <div className="lg:col-span-2">
-              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-4 sm:mb-5">
                 — QUICK LINKS
               </h3>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
+              <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-slate-400">
                 {(settings.navLinks || []).map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} onClick={(e) => go(e, item.href, item.label)} className="hover:text-white transition-colors">
+                    <a
+                      href={item.href}
+                      onClick={(e) => go(e, item.href, item.label)}
+                      className="hover:text-white transition-colors inline-block py-0.5"
+                    >
                       {item.label}
                     </a>
                   </li>
@@ -178,75 +182,85 @@ export default function Footer({ settings, services = [], onNavigate }) {
               </ul>
             </div>
 
-            <div className="lg:col-span-3 space-y-4">
-              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+            <div className="col-span-2 lg:col-span-3 space-y-4">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-4 sm:mb-5">
                 — CONTACT US
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-purple-400 shrink-0" />
-                {settings.consultPhone}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                {settings.consultEmail}
-              </p>
-              <div className="text-xs text-slate-400 space-y-1 pt-1">
-                <p className="font-semibold text-white flex items-center gap-2">
-                  <svg className="w-4 h-3 rounded-[2px] shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="5.33" y="0" fill="#FF9933" />
-                    <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-                    <rect width="24" height="5.33" y="10.67" fill="#138808" />
-                    <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
-                    <circle cx="12" cy="8" r="0.4" fill="#000080" />
-                  </svg>
-                  <span>India</span>
-                </p>
-                <p className="leading-relaxed">{settings.footerIndiaAddress}</p>
-                <p className="text-pink-400">{settings.footerIndiaPhone}</p>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 sm:gap-5 lg:gap-2.5">
+                <a
+                  href={`tel:${String(settings.consultPhone || '').replace(/\s+/g, '')}`}
+                  className="text-xs sm:text-sm text-slate-300 hover:text-white flex items-center gap-2.5 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-purple-400 shrink-0" />
+                  <span>{settings.consultPhone}</span>
+                </a>
+                <a
+                  href={`mailto:${settings.consultEmail || ''}`}
+                  className="text-xs sm:text-sm text-slate-300 hover:text-white flex items-center gap-2.5 transition-colors break-all"
+                >
+                  <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                  <span>{settings.consultEmail}</span>
+                </a>
               </div>
-              <div className="text-xs text-slate-400 space-y-1 pt-1">
-                <p className="font-semibold text-white flex items-center gap-2">
-                  <svg className="w-4 h-3 rounded-[2px] shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="16" fill="#FFFFFF" />
-                    <rect width="24" height="2.28" y="0" fill="#B22234" />
-                    <rect width="24" height="2.28" y="4.57" fill="#B22234" />
-                    <rect width="24" height="2.28" y="9.14" fill="#B22234" />
-                    <rect width="24" height="2.28" y="13.72" fill="#B22234" />
-                    <rect width="10.5" height="9.14" x="0" y="0" fill="#3C3B6E" />
-                    <circle cx="2.5" cy="2.3" r="0.6" fill="#FFFFFF" />
-                    <circle cx="5.2" cy="2.3" r="0.6" fill="#FFFFFF" />
-                    <circle cx="7.9" cy="2.3" r="0.6" fill="#FFFFFF" />
-                    <circle cx="3.8" cy="4.6" r="0.6" fill="#FFFFFF" />
-                    <circle cx="6.6" cy="4.6" r="0.6" fill="#FFFFFF" />
-                    <circle cx="2.5" cy="6.9" r="0.6" fill="#FFFFFF" />
-                    <circle cx="5.2" cy="6.9" r="0.6" fill="#FFFFFF" />
-                    <circle cx="7.9" cy="6.9" r="0.6" fill="#FFFFFF" />
-                  </svg>
-                  <span>USA</span>
-                </p>
-                <p className="leading-relaxed">{settings.footerUsaAddress}</p>
-                <p className="text-pink-400">{settings.footerUsaPhone}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pt-1">
+                <div className="text-xs text-slate-400 space-y-1 rounded-xl bg-white/[0.02] border border-white/5 p-3 lg:p-0 lg:bg-transparent lg:border-0">
+                  <p className="font-semibold text-white flex items-center gap-2">
+                    <svg className="w-4 h-3 rounded-[2px] shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                      <rect width="24" height="5.33" y="0" fill="#FF9933" />
+                      <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+                      <rect width="24" height="5.33" y="10.67" fill="#138808" />
+                      <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
+                      <circle cx="12" cy="8" r="0.4" fill="#000080" />
+                    </svg>
+                    <span>India</span>
+                  </p>
+                  <p className="leading-relaxed">{settings.footerIndiaAddress}</p>
+                  <p className="text-pink-400">{settings.footerIndiaPhone}</p>
+                </div>
+                <div className="text-xs text-slate-400 space-y-1 rounded-xl bg-white/[0.02] border border-white/5 p-3 lg:p-0 lg:bg-transparent lg:border-0">
+                  <p className="font-semibold text-white flex items-center gap-2">
+                    <svg className="w-4 h-3 rounded-[2px] shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                      <rect width="24" height="16" fill="#FFFFFF" />
+                      <rect width="24" height="2.28" y="0" fill="#B22234" />
+                      <rect width="24" height="2.28" y="4.57" fill="#B22234" />
+                      <rect width="24" height="2.28" y="9.14" fill="#B22234" />
+                      <rect width="24" height="2.28" y="13.72" fill="#B22234" />
+                      <rect width="10.5" height="9.14" x="0" y="0" fill="#3C3B6E" />
+                      <circle cx="2.5" cy="2.3" r="0.6" fill="#FFFFFF" />
+                      <circle cx="5.2" cy="2.3" r="0.6" fill="#FFFFFF" />
+                      <circle cx="7.9" cy="2.3" r="0.6" fill="#FFFFFF" />
+                      <circle cx="3.8" cy="4.6" r="0.6" fill="#FFFFFF" />
+                      <circle cx="6.6" cy="4.6" r="0.6" fill="#FFFFFF" />
+                      <circle cx="2.5" cy="6.9" r="0.6" fill="#FFFFFF" />
+                      <circle cx="5.2" cy="6.9" r="0.6" fill="#FFFFFF" />
+                      <circle cx="7.9" cy="6.9" r="0.6" fill="#FFFFFF" />
+                    </svg>
+                    <span>USA</span>
+                  </p>
+                  <p className="leading-relaxed">{settings.footerUsaAddress}</p>
+                  <p className="text-pink-400">{settings.footerUsaPhone}</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-slate-400">
             <span>{settings.footerCopyright}</span>
-            <span className="tracking-[0.22em] uppercase text-slate-400">
+            <span className="tracking-[0.18em] sm:tracking-[0.22em] uppercase text-slate-300">
               • {settings.footerTagline} •
             </span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-center gap-5">
               <button
                 type="button"
                 onClick={() => setLegalType('privacy')}
-                className="hover:text-slate-300 transition-colors cursor-pointer"
+                className="hover:text-white transition-colors cursor-pointer"
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => setLegalType('terms')}
-                className="hover:text-slate-300 transition-colors cursor-pointer"
+                className="hover:text-white transition-colors cursor-pointer"
               >
                 Terms of Service
               </button>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, Plus, Save, Sparkles, Trash2 } from 'lucide-react';
 import { getSuggestedCourseDetails } from '../../education/data/courseDetails';
+import IconPickerField from './IconPickerField';
 
 function toDraft(item) {
   const suggested = getSuggestedCourseDetails(item);
@@ -169,7 +170,7 @@ export default function CoursesEditor({ items, onCreate, onUpdate, onDelete }) {
                 <SmallField label="Badge (Most Popular, Hot, Trending)" value={draft.badge} onChange={(v) => setDraft({ badge: v })} />
                 <SmallField label="Duration" value={draft.duration} onChange={(v) => setDraft({ duration: v })} />
                 <SmallField label="Level" value={draft.level} onChange={(v) => setDraft({ level: v })} />
-                <SmallField label="Icon (Code2, Sparkles, Smartphone, Globe, Zap, TrendingUp, Layout)" value={draft.icon} onChange={(v) => setDraft({ icon: v })} />
+                <IconPickerField label="Icon" hint="Type to search" value={draft.icon} onChange={(v) => setDraft({ icon: v })} />
                 <SmallField label="Color (purple, violet, blue, cyan, emerald, sky, amber, pink)" value={draft.color} onChange={(v) => setDraft({ color: v })} />
                 <SmallField label="Card Tags (comma-separated)" value={draft.tagsText} onChange={(v) => setDraft({ tagsText: v })} />
                 <SmallField label="Order" type="number" value={draft.sortOrder} onChange={(v) => setDraft({ sortOrder: Number(v) })} />

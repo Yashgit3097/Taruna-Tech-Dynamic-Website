@@ -13,7 +13,7 @@ import {
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
-import { api } from '../../../app/api/apiClient';
+import { api, resolveMediaUrl } from '../../../app/api/apiClient';
 import { usePageData } from '../../../hooks/usePageData';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
@@ -53,6 +53,7 @@ export default function CareersPage() {
   const [expandedJob, setExpandedJob] = useState(null);
   const [applyModalJob, setApplyModalJob] = useState(null);
 
+  const settings = data?.settings || {};
   const jobs = data?.jobs || [];
   const departments = useMemo(() => {
     const unique = Array.from(new Set(jobs.map((j) => j.department).filter(Boolean)));
@@ -114,6 +115,18 @@ export default function CareersPage() {
       <main>
         {/* 1. HERO SECTION */}
         <section className="relative pt-32 pb-20 overflow-hidden">
+          {settings.careersHeroBgVideoUrl ? (
+            <video
+              key={settings.careersHeroBgVideoUrl}
+              src={resolveMediaUrl(settings.careersHeroBgVideoUrl)}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(147,51,234,0.16),transparent_60%)]" />
           <CircuitLines />
 

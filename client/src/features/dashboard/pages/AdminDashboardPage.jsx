@@ -1052,7 +1052,7 @@ export default function AdminDashboard() {
                       fields={[
                         { key: 'title', label: 'Title' },
                         { key: 'description', label: 'Description' },
-                        { key: 'icon', label: 'Icon', hint: 'Code2, Smartphone, LayoutGrid, Users, TrendingUp, Server, Globe, Layout' },
+                        { key: 'icon', label: 'Icon', type: 'icon' },
                         { key: 'color', label: 'Color', hint: 'purple, blue, pink, emerald, amber, cyan, violet, sky' },
                         { key: 'sortOrder', label: 'Order', type: 'number' },
                       ]}
@@ -1073,7 +1073,7 @@ export default function AdminDashboard() {
                       items={content.whyChoose}
                       fields={[
                         { key: 'numberLabel', label: 'Number', hint: 'e.g. 01' },
-                        { key: 'icon', label: 'Icon', hint: 'Target, Zap, Users' },
+                        { key: 'icon', label: 'Icon', type: 'icon' },
                         { key: 'title', label: 'Title' },
                         { key: 'description', label: 'Description' },
                         { key: 'sortOrder', label: 'Order', type: 'number' },
@@ -1091,7 +1091,7 @@ export default function AdminDashboard() {
                       subtitle="Animated counter numbers on the homepage"
                       items={content.stats}
                       fields={[
-                        { key: 'icon', label: 'Icon', hint: 'Award, Package, RefreshCw, Globe' },
+                        { key: 'icon', label: 'Icon', type: 'icon' },
                         { key: 'value', label: 'Value', hint: 'e.g. 1,250+' },
                         { key: 'label', label: 'Label' },
                         { key: 'sortOrder', label: 'Order', type: 'number' },
