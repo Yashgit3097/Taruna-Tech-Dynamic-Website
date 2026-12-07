@@ -158,10 +158,10 @@ export default function Home() {
             muted
             loop
             playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-55"
+            className="absolute inset-0 w-full h-full object-cover opacity-70 brightness-110"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/80 via-[#0b0820]/65 to-[#070615]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.16),transparent_65%)]" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">

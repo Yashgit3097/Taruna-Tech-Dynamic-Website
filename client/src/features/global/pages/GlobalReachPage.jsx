@@ -110,10 +110,10 @@ export default function GlobalReachPage() {
               muted
               loop
               playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-35"
+              className="absolute inset-0 w-full h-full object-cover opacity-55 brightness-110"
             />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/85 via-[#0b0820]/75 to-[#070615]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/65 via-[#0b0820]/50 to-[#070615]" />
           <div className="absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-purple-600/15 blur-[130px] pointer-events-none" />
           <div className="absolute -right-24 top-1/2 -translate-y-1/2 hidden xl:block opacity-75">
             <WireframeGlobe />

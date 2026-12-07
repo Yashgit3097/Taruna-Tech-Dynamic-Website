@@ -95,9 +95,9 @@ export default function ServicesPage() {
               muted
               loop
               playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-40"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/80 via-[#0b0820]/70 to-[#070615]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />
           </>
         ) : null}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

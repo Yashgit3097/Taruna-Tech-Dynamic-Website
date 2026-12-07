@@ -91,7 +91,6 @@ export default function AdminLogin() {
           <Link to="/" className="inline-flex items-center gap-1.5 hover:text-white">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
           </Link>
-          <span>Default: admin / 123456</span>
         </div>
       </div>
     </div>

@@ -102,10 +102,10 @@ export default function ProductsPage() {
             muted
             loop
             playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-50"
+            className="absolute inset-0 w-full h-full object-cover opacity-65 brightness-110"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/75 via-[#0b0820]/60 to-[#070615]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/55 via-[#0b0820]/40 to-[#070615]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.16),transparent_65%)]" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">

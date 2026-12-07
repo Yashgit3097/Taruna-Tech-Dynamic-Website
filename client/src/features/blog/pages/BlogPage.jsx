@@ -149,10 +149,10 @@ export default function BlogPage() {
               muted
               loop
               playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-40"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 brightness-110"
             />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/80 via-[#0b0820]/70 to-[#070615]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070615]/60 via-[#0b0820]/45 to-[#070615]" />
           <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-purple-600/20 blur-[120px] animate-float-slow pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-pink-600/15 blur-[110px] animate-float-slow pointer-events-none" />
 

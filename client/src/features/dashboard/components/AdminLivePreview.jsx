@@ -67,7 +67,7 @@ function HeroSectionPreview({
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-40 brightness-110 pointer-events-none"
         />
       )}
       <div className="relative z-10 space-y-2.5">
@@ -140,7 +140,7 @@ export default function AdminLivePreview({ tab, settings, content, livePath = '/
                 muted
                 loop
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover opacity-40 brightness-110 pointer-events-none"
               />
             )}
             <div className="relative z-10 space-y-3">
