@@ -21,7 +21,6 @@ import ConsultationModal from '../../../components/feedback/ConsultationModal';
 import PageLoader from '../../../components/feedback/PageLoader';
 import SeoHead from '../../../components/common/SeoHead';
 import { CircuitTMark } from '../../../components/common/BrandLogo';
-import TechWheelCarousel from '../../../components/common/TechWheelCarousel';
 import { CircuitLines, ParticleConstellation, WireframeGlobe } from '../../../components/ui/BackgroundEffects';
 import { CountUpText, Reveal } from '../../../components/ui/Reveal';
 import IconResolver from '../../../components/common/IconResolver';
@@ -231,8 +230,6 @@ export default function Home() {
                 99.8% Client Satisfaction
               </span>
             </div>
-
-            <TechWheelCarousel items={settings.techStack || []} />
           </Reveal>
         </div>
 
@@ -321,7 +318,7 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-6">
             {whyChoose.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 100}>
-                <div className="glass-card rounded-2xl p-7 h-full relative overflow-hidden group">
+                <div className="glass-card rounded-2xl p-7 h-full relative overflow-hidden group transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5">
                   <div className="flex items-start justify-between mb-6">
                     <div className="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/25 flex items-center justify-center text-purple-300">
                       <IconResolver name={item.icon} className="w-5 h-5" />
@@ -369,20 +366,15 @@ export default function Home() {
                   <Link
                     to={`/services/${serviceSlug}`}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                    className={`glass-card rounded-2xl p-6 h-full flex flex-col justify-between group hover:-translate-y-1 ${style.hover}`}
+                    className={`glass-card rounded-2xl p-6 h-full flex flex-col group transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:z-10 cursor-pointer ${style.hover}`}
                   >
                     <div>
-                      <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5`}>
+                      <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                         <IconResolver name={svc.icon} className="w-5 h-5" />
                       </div>
                       <h3 className="text-base font-bold text-white mb-2">{svc.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">{svc.description}</p>
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{svc.description}</p>
                     </div>
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${style.link} group-hover:gap-2.5 transition-all`}
-                    >
-                      View Details <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
                   </Link>
                 </Reveal>
               );
@@ -406,7 +398,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {stats.map((st, idx) => (
               <Reveal key={st.id} delay={idx * 90}>
-                <div className="glass-card rounded-2xl p-8 text-center">
+                <div className="glass-card rounded-2xl p-8 text-center transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5">
                   <div className="w-10 h-10 mx-auto rounded-xl bg-white/5 flex items-center justify-center text-amber-400 mb-4">
                     <IconResolver name={st.icon} className="w-5 h-5" />
                   </div>

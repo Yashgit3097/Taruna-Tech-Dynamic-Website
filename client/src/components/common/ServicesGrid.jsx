@@ -44,7 +44,7 @@ export default function ServicesGrid({ services = [], columns = 'sm:grid-cols-2 
         const c = COLOR_MAP[srv.color] || COLOR_MAP.purple;
         const card = (
           <div
-            className={`glass-card rounded-2xl p-6 h-full border border-white/10 transition-all duration-300 hover:-translate-y-1 ${c.glow}`}
+            className={`glass-card rounded-2xl p-6 h-full border border-white/10 transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 ${c.glow}`}
           >
             <div className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${c.icon}`}>
               <IconResolver name={srv.icon || 'Code2'} className="w-5 h-5" />

@@ -4,7 +4,14 @@ import pg from 'pg';
 const { Client } = pg;
 
 export async function ensureDatabase() {
-  const dbUrl = new URL(process.env.DATABASE_URL);
+  const rawUrl = process.env.DATABASE_URL;
+  const isLocalDb = rawUrl.includes('localhost') || rawUrl.includes('127.0.0.1');
+  if (!isLocalDb) {
+    console.log('Remote database configured; skipping local CREATE DATABASE check.');
+    return;
+  }
+
+  const dbUrl = new URL(rawUrl);
   const dbName = dbUrl.pathname.replace(/^\//, '');
   dbUrl.pathname = '/postgres';
 

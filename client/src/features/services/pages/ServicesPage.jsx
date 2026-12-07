@@ -243,22 +243,19 @@ export default function ServicesPage() {
               const style = COLOR_STYLES[svc.color] || COLOR_STYLES.purple;
               return (
                 <Reveal key={svc.id} delay={(idx % 3) * 80}>
-                  <div className="glass-card rounded-2xl p-7 h-full flex flex-col justify-between group hover:-translate-y-1">
+                  <Link
+                    to={`/services/${svc.slug || svc.id}`}
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+                    className="glass-card rounded-2xl p-7 h-full flex flex-col group transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:z-10 cursor-pointer"
+                  >
                     <div>
-                      <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5`}>
+                      <div className={`w-11 h-11 rounded-xl ${style.bg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                         <IconResolver name={svc.icon} className="w-5 h-5" />
                       </div>
                       <h3 className="text-lg font-bold text-white mb-2.5">{svc.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">{svc.description}</p>
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{svc.description}</p>
                     </div>
-                    <Link
-                      to={`/services/${svc.slug || svc.id}`}
-                      onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${style.link} group-hover:gap-2.5 transition-all`}
-                    >
-                      Learn More <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                  </Link>
                 </Reveal>
               );
             })}

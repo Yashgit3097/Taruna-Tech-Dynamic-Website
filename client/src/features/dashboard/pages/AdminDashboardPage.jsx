@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
@@ -248,7 +248,12 @@ function SaveButton({ saving, label = 'Save Changes' }) {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
+  const mainScrollRef = useRef(null);
   const [tab, setTab] = useState('overview');
+
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [tab]);
   const [editTarget, setEditTarget] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
@@ -507,11 +512,11 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070615] text-slate-200">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[#070615] text-slate-200">
       <SeoHead title="Admin CMS — Taruna Technology" description="Admin CMS Dashboard" path="/admin" noIndex />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#0b091e]/90 backdrop-blur-xl border-b border-purple-500/20">
+      <header className="sticky top-0 lg:static shrink-0 z-40 bg-[#0b091e]/90 backdrop-blur-xl border-b border-purple-500/20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -645,16 +650,18 @@ export default function AdminDashboard() {
       )}
 
       {/* Main Layout */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-8 grid lg:grid-cols-12 gap-6">
-        {/* Desktop Sticky Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 xl:col-span-2">
-          <div className="sticky top-24 glass-card rounded-2xl p-3.5 border border-white/10 max-h-[calc(100vh-7rem)] overflow-y-auto">
-            {renderSidebarNav(false)}
+      <div className="flex-1 min-h-0 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-6 grid lg:grid-cols-12 gap-6">
+        {/* Desktop Independent Scrollable Sidebar */}
+        <aside className="hidden lg:flex lg:flex-col lg:col-span-3 xl:col-span-2 min-h-0 h-full">
+          <div className="glass-card rounded-2xl border border-white/10 h-full flex flex-col min-h-0">
+            <div className="flex-1 min-h-0 overflow-y-auto p-3.5 pr-2">
+              {renderSidebarNav(false)}
+            </div>
           </div>
         </aside>
 
-        {/* Main Content Area */}
-        <main className="lg:col-span-9 xl:col-span-10 space-y-6 min-w-0">
+        {/* Main Independent Scrollable Content Area */}
+        <main ref={mainScrollRef} className="lg:col-span-9 xl:col-span-10 space-y-6 min-w-0 min-h-0 lg:h-full lg:overflow-y-auto lg:pr-2">
           {tab === 'overview' && (
             <AdminOverview
               content={content}
@@ -1774,7 +1781,7 @@ export default function AdminDashboard() {
 
               {/* Right Column: Live Visual Preview */}
               {hasPreview && showPreview && (
-                <div className="xl:col-span-5 xl:sticky xl:top-24 min-w-0">
+                <div className="xl:col-span-5 xl:sticky xl:top-0 min-w-0">
                   <AdminLivePreview
                     tab={tab}
                     settings={settings}
