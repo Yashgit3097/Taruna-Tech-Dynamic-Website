@@ -88,6 +88,26 @@ export default function CareersPage() {
         title="Careers — Taruna Technology | Join Our Engineering, AI & Design Teams"
         description="Explore open roles at Taruna Technology. Build next-gen software, AI/ML platforms, and digital products with a global engineering team."
         path="/careers"
+        keywords="Taruna Technology careers, software engineer jobs Vadodara, AI ML jobs, React developer jobs, IT jobs"
+        structuredData={jobs.map((job) => ({
+          '@context': 'https://schema.org',
+          '@type': 'JobPosting',
+          title: job.title,
+          description: job.description,
+          employmentType: job.employmentType || 'FULL_TIME',
+          hiringOrganization: {
+            '@type': 'Organization',
+            name: 'Taruna Technology',
+          },
+          jobLocation: {
+            '@type': 'Place',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: job.location || 'Vadodara',
+              addressCountry: 'IN',
+            },
+          },
+        }))}
       />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
 

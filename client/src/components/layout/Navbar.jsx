@@ -115,7 +115,12 @@ export default function Navbar({ settings, onNavigate, onApplyNow }) {
     <>
       <header className="fixed top-0 inset-x-0 z-40 bg-[#070615]/85 backdrop-blur-xl border-b border-purple-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <a href="/" onClick={(e) => handleNavClick(e, '/')} className="shrink-0">
+          <a
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
+            aria-label={`${settings.brandName || 'Taruna Technology'} Home`}
+            className="shrink-0"
+          >
             <BrandLogo
               brandName={settings.brandName}
               brandSubtext={settings.brandSubtext}
@@ -126,7 +131,7 @@ export default function Navbar({ settings, onNavigate, onApplyNow }) {
           </a>
 
           {/* Desktop Navigation with Smooth Hover Underline & Pill Glow */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navLinks.map((item) => {
               const target = normalizeHref(item.href, item.label);
               const isActive = isRouteActive(target);

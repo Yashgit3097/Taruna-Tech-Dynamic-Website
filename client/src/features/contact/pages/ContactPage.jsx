@@ -34,6 +34,7 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   if (loading) {
     return <PageLoader />;
@@ -96,7 +97,7 @@ export default function ContactPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <Reveal>
+            <Reveal immediate>
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-[11px] font-bold tracking-[0.2em] uppercase text-pink-300 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
                 CONTACT TARUNA TECHNOLOGY
@@ -263,49 +264,55 @@ export default function ContactPage() {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="contact-full-name" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Full Name <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="contact-full-name"
                     type="text"
                     required
                     value={form.fullName}
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                     placeholder="Your full name"
-                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-purple-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Email Address <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="your@email.com"
-                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-purple-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Phone Number</label>
+                <label htmlFor="contact-phone" className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Phone Number
+                </label>
                 <input
+                  id="contact-phone"
                   type="text"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+91 XXXXX XXXXX"
-                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-purple-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="contact-service" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Service Required <span className="text-rose-400">*</span>
                 </label>
                 <select
+                  id="contact-service"
                   required
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
@@ -321,16 +328,17 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Message <span className="text-rose-400">*</span>
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell us about your project or requirements..."
-                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-purple-400"
                 />
               </div>
 
@@ -376,17 +384,39 @@ export default function ContactPage() {
 
           <Reveal delay={100}>
             <div className="relative rounded-2xl overflow-hidden border border-purple-500/25 shadow-2xl h-[420px] bg-[#0b091e]">
-              <iframe
-                title="Taruna Technology Office Location"
-                src={
-                  settings.contactMapEmbedUrl ||
-                  'https://www.google.com/maps?q=Broadway+Empire+Nilamber+Circle+Vadodara+Gujarat+391410&output=embed'
-                }
-                className="w-full h-full border-0 grayscale-[20%] invert-[90%] contrast-[92%] hue-rotate-180"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              {mapLoaded ? (
+                <iframe
+                  title="Taruna Technology Office Location"
+                  src={
+                    settings.contactMapEmbedUrl ||
+                    'https://www.google.com/maps?q=Broadway+Empire+Nilamber+Circle+Vadodara+Gujarat+391410&output=embed'
+                  }
+                  className="w-full h-full border-0 grayscale-[20%] invert-[90%] contrast-[92%] hue-rotate-180"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.16),transparent_65%)]">
+                  <div className="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 mb-4">
+                    <MapPin className="w-7 h-7" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-white mb-1.5">
+                    Taruna Technology — Vadodara Office
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-md mb-6">
+                    {settings.footerIndiaAddress}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMapLoaded(true)}
+                    className="btn-gradient px-5 py-2.5 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    Load Interactive Map
+                  </button>
+                </div>
+              )}
               <a
                 href={
                   settings.contactMapLinkUrl ||

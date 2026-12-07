@@ -142,6 +142,15 @@ export default function Home() {
         title="Taruna Technology — Custom ERP, Software, Mobile Apps & AI Solutions"
         description="Taruna Technology helps businesses build faster and scale effortlessly with custom ERPs, mobile apps, CRM, web solutions, and intelligent AI software across 35+ countries."
         path="/"
+        keywords="Taruna Technology, Custom ERP, Enterprise Software, Mobile App Development, CRM Solutions, Web Development, AI Software, IT Consultancy"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Taruna Technology',
+          url: typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com',
+          description:
+            'Custom ERP systems, enterprise software, mobile apps, CRM, and AI solutions across 35+ countries.',
+        }}
       />
       {/* 1. NAVBAR */}
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
@@ -165,13 +174,13 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.16),transparent_65%)]" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
-          <Reveal>
+          <Reveal immediate>
             <p className="text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-slate-300 mb-6">
               {settings.heroEyebrow}
             </p>
           </Reveal>
 
-          <Reveal delay={100}>
+          <Reveal immediate>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold leading-[1.08] tracking-tight text-white mb-7">
               <span className="block">{settings.heroTitleLine1}</span>
               <span className="block">{settings.heroTitleLine2}</span>

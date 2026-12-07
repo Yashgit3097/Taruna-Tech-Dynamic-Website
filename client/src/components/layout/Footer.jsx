@@ -136,9 +136,9 @@ export default function Footer({ settings, services = [], onNavigate }) {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
                 — SERVICES
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
                 {services.map((s) => {
                   const sSlug =
@@ -164,9 +164,9 @@ export default function Footer({ settings, services = [], onNavigate }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
                 — QUICK LINKS
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
                 {(settings.navLinks || []).map((item) => (
                   <li key={item.label}>
@@ -179,9 +179,9 @@ export default function Footer({ settings, services = [], onNavigate }) {
             </div>
 
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
+              <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-white mb-5">
                 — CONTACT US
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-purple-400 shrink-0" />
                 {settings.consultPhone}

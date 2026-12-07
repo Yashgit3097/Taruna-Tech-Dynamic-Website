@@ -15,6 +15,9 @@ const EMPTY_DRAFT = {
   isFeatured: false,
   isPublished: true,
   coverImageUrl: '',
+  seoTitle: '',
+  seoDescription: '',
+  seoKeywords: '',
   tagsText: 'ERP, Architecture',
   excerpt: '',
   content: '',
@@ -50,6 +53,9 @@ function buildDraftFromPost(post) {
     isFeatured: Boolean(post.isFeatured),
     isPublished: post.isPublished !== false,
     coverImageUrl: post.coverImageUrl || '',
+    seoTitle: post.seoTitle || '',
+    seoDescription: post.seoDescription || '',
+    seoKeywords: post.seoKeywords || '',
     tagsText: Array.isArray(post.tags) ? post.tags.join(', ') : '',
     excerpt: post.excerpt || '',
     content: post.content || '',
@@ -101,6 +107,9 @@ export default function BlogPostsEditor({ items = [], initialEditId = null, onCr
       isFeatured: Boolean(draft.isFeatured),
       isPublished: Boolean(draft.isPublished),
       coverImageUrl: draft.coverImageUrl,
+      seoTitle: draft.seoTitle,
+      seoDescription: draft.seoDescription,
+      seoKeywords: draft.seoKeywords,
       tags: draft.tagsText
         .split(',')
         .map((t) => t.trim())
@@ -240,6 +249,41 @@ export default function BlogPostsEditor({ items = [], initialEditId = null, onCr
               />
               Published
             </label>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-3">
+          <div>
+            <p className="text-xs font-bold text-emerald-300">Search Engine Optimization (SEO)</p>
+            <p className="text-[11px] text-slate-400">
+              Optional custom meta tags for Google &amp; social sharing (defaults to Title, Excerpt, and Tags if left blank)
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <Input
+              label={`SEO Meta Title (${(draft.seoTitle || draft.title || '').length}/60 chars)`}
+              value={draft.seoTitle}
+              onChange={(v) => setDraft({ ...draft, seoTitle: v })}
+              placeholder="Custom search title (recommended <= 60 chars)"
+            />
+            <Input
+              label="SEO Keywords (comma separated)"
+              value={draft.seoKeywords}
+              onChange={(v) => setDraft({ ...draft, seoKeywords: v })}
+              placeholder="e.g. custom ERP India, enterprise AI, cloud migration"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              SEO Meta Description ({(draft.seoDescription || draft.excerpt || '').length}/160 chars)
+            </label>
+            <textarea
+              rows={2}
+              value={draft.seoDescription ?? ''}
+              onChange={(e) => setDraft({ ...draft, seoDescription: e.target.value })}
+              placeholder="Concise summary for Google search snippets (recommended 120–160 chars)"
+              className="w-full rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+            />
           </div>
         </div>
 

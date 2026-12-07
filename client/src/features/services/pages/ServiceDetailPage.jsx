@@ -80,6 +80,28 @@ export default function ServiceDetailPage() {
         title={`${service.title} — Taruna Technology | IT Services`}
         description={service.description}
         path={`/services/${service.slug}`}
+        keywords={`${service.title}, IT services, custom software development, enterprise solutions, Taruna Technology`}
+        structuredData={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+            provider: {
+              '@type': 'Organization',
+              name: 'Taruna Technology',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/` },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/services` },
+              { '@type': 'ListItem', position: 3, name: service.title, item: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/services/${service.slug}` },
+            ],
+          },
+        ]}
       />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
 

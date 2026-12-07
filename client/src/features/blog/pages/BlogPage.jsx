@@ -135,6 +135,14 @@ export default function BlogPage() {
         title="Blog — Taruna Technology | Engineering Insights, ERP & AI"
         description={settings.blogHeroDescription}
         path="/blog"
+        keywords="Taruna Technology blog, custom ERP insights, enterprise AI articles, software engineering, cloud architecture"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: 'Taruna Technology Blog',
+          description: settings.blogHeroDescription,
+          url: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/blog`,
+        }}
       />
       <Navbar settings={brand} onNavigate={navigateWithLoader} />
 

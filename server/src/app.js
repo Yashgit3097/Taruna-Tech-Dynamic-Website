@@ -20,6 +20,7 @@ import blogRoutes from './modules/blog/routes/blogRoutes.js';
 import projectsRoutes from './modules/projects/routes/projectsRoutes.js';
 import globalRoutes from './modules/global/routes/globalRoutes.js';
 import careersRoutes from './modules/careers/routes/careersRoutes.js';
+import seoRoutes from './modules/seo/seoRoutes.js';
 import { resumeUploadDir } from './common/middleware/uploadMiddleware.js';
 
 const app = express();
@@ -45,6 +46,7 @@ app.get('/uploads/resume/:filename', (req, res, next) => {
 });
 
 app.use('/uploads', express.static(path.resolve('uploads')));
+app.use('/', seoRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, timestamp: new Date().toISOString() });

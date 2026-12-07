@@ -38,6 +38,15 @@ export async function seedDatabase() {
   await db.execute(
     sql`ALTER TABLE contact_settings ADD COLUMN IF NOT EXISTS privacy_policy jsonb NOT NULL DEFAULT '{}'::jsonb`
   );
+  await db.execute(
+    sql`ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS seo_title text DEFAULT ''`
+  );
+  await db.execute(
+    sql`ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS seo_description text DEFAULT ''`
+  );
+  await db.execute(
+    sql`ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS seo_keywords text DEFAULT ''`
+  );
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS career_jobs (
       id serial PRIMARY KEY,

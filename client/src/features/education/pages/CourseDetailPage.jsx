@@ -71,6 +71,27 @@ export default function CourseDetailPage() {
         title={`${course.title} — TarunaTech Education | Taruna Technology`}
         description={course.description}
         path={`/education/${detail.slug}`}
+        keywords={[course.title, ...(Array.isArray(course.tags) ? course.tags : []), 'IT training', 'Taruna Technology'].join(', ')}
+        structuredData={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: course.title,
+            description: course.description,
+            provider: {
+              '@type': 'Organization',
+              name: 'Taruna Technology',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Education', item: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/education` },
+              { '@type': 'ListItem', position: 2, name: course.title, item: `${typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com'}/education/${detail.slug}` },
+            ],
+          },
+        ]}
       />
       <Navbar
         settings={brand}

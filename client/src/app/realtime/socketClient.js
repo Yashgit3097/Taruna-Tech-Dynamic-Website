@@ -17,7 +17,8 @@ export function getSocket() {
 
 export function useRealtimeSync() {
   useEffect(() => {
-    const socket = getSocket();
+    let socket = null;
+    let active = true;
 
     const handleUpdate = (event) => {
       const domain = event?.domain || 'all';
@@ -41,9 +42,17 @@ export function useRealtimeSync() {
       }
     };
 
-    socket.on('cms:updated', handleUpdate);
+    // Defer socket connection slightly so initial paint / LCP isn't delayed
+    const timer = setTimeout(() => {
+      if (!active) return;
+      socket = getSocket();
+      socket.on('cms:updated', handleUpdate);
+    }, 1000);
+
     return () => {
-      socket.off('cms:updated', handleUpdate);
+      active = false;
+      clearTimeout(timer);
+      if (socket) socket.off('cms:updated', handleUpdate);
     };
   }, []);
 }

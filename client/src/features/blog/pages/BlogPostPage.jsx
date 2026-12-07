@@ -71,9 +71,61 @@ export default function BlogPostPage() {
     );
   }
 
+  const coverImg = post?.coverImageUrl ? resolveMediaUrl(post.coverImageUrl) : '';
+  const blogKeywords =
+    post?.seoKeywords ||
+    [post?.category, ...(Array.isArray(post?.tags) ? post.tags : []), 'Taruna Technology'].filter(Boolean).join(', ');
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://tarunatechnology.com';
+  const blogStructuredData = post
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.seoTitle || post.title,
+          description: post.seoDescription || post.excerpt,
+          image: coverImg || undefined,
+          datePublished: post.publishedAt || post.createdAt,
+          dateModified: post.updatedAt || post.publishedAt,
+          author: {
+            '@type': 'Person',
+            name: post.authorName || 'Taruna Editorial',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Taruna Technology',
+            url: origin,
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${origin}/blog/${post.slug}`,
+          },
+          keywords: blogKeywords,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: `${origin}/blog/${post.slug}` },
+          ],
+        },
+      ]
+    : null;
+
   return (
     <div className="min-h-screen bg-[#070615] text-slate-200 relative overflow-x-hidden">
-      <SeoHead title={`${post.title} — Taruna Technology Blog`} description={post.excerpt} path={`/blog/${post.slug}`} />
+      <SeoHead
+        title={post.seoTitle || `${post.title} — Taruna Technology Blog`}
+        description={post.seoDescription || post.excerpt}
+        path={`/blog/${post.slug}`}
+        image={coverImg}
+        type="article"
+        keywords={blogKeywords}
+        author={post.authorName}
+        publishedTime={post.publishedAt}
+        structuredData={blogStructuredData}
+      />
 
       {/* Top Reading Progress Bar */}
       <div className="fixed top-20 left-0 right-0 h-1 bg-white/5 z-30">

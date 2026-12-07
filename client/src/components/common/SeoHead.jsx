@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 
 function setMeta(attr, key, content) {
-  if (!content) return;
   let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!content) {
+    if (el) el.remove();
+    return;
+  }
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);
@@ -18,13 +21,16 @@ export default function SeoHead({
   image = '',
   type = 'website',
   keywords = '',
+  author = '',
+  publishedTime = '',
   structuredData = null,
   noIndex = false,
 }) {
   useEffect(() => {
     if (title) document.title = title;
     setMeta('name', 'description', description);
-    if (keywords) setMeta('name', 'keywords', keywords);
+    setMeta('name', 'keywords', keywords);
+    setMeta('name', 'author', author || 'Taruna Technology');
     setMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
 
     setMeta('property', 'og:type', type);
@@ -36,10 +42,21 @@ export default function SeoHead({
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
 
+    if (type === 'article') {
+      setMeta('property', 'article:published_time', publishedTime);
+      setMeta('property', 'article:author', author || 'Taruna Technology');
+    } else {
+      setMeta('property', 'article:published_time', '');
+      setMeta('property', 'article:author', '');
+    }
+
     if (image) {
       const absImage = image.startsWith('http') ? image : `${window.location.origin}${image}`;
       setMeta('property', 'og:image', absImage);
       setMeta('name', 'twitter:image', absImage);
+    } else {
+      setMeta('property', 'og:image', '');
+      setMeta('name', 'twitter:image', '');
     }
 
     const canonicalUrl = `${window.location.origin}${path}`;
@@ -70,7 +87,7 @@ export default function SeoHead({
       const existing = document.getElementById(ldId);
       if (existing) existing.remove();
     };
-  }, [title, description, path, image, type, keywords, structuredData, noIndex]);
+  }, [title, description, path, image, type, keywords, author, publishedTime, structuredData, noIndex]);
 
   return null;
 }
