@@ -23,6 +23,7 @@ const SECTION_SHORTCUTS = [
   { tab: 'education', label: 'Education & Courses', hint: 'Training courses and spotlight' },
   { tab: 'global-page', label: 'Global Reach Page', hint: 'International hubs, global services, impact stats (/global)' },
   { tab: 'blog', label: 'Blog & Articles', hint: 'Articles, cover images, drafts' },
+  { tab: 'careers', label: 'Careers & Resumes', hint: 'Open positions, PDF resumes, hiring pipeline' },
   { tab: 'why-stats', label: 'Why Choose & Stats', hint: 'Trust pillars and animated counters' },
   { tab: 'global', label: 'Global & Partners', hint: 'Countries served and partner logos' },
   { tab: 'analytics', label: 'Visitor Analytics', hint: 'Regional traffic showcase' },
